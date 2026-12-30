@@ -43,7 +43,7 @@
 
 
 <script src="{$app_url}/ui/ui/scripts/plugins/select2.min.js"></script>
-<script src="{$app_url}/ui/ui/scripts/custom.js?2025.2.5"></script>
+<script src="{$app_url}/ui/ui/scripts/custom.js?2026.11.24.5"></script>
 
 {if isset($xfooter)}
 {$xfooter}
@@ -188,6 +188,183 @@
 <script>
     setCookie('user_language', '{$user_language}', 365);
 </script>
+<script>
+    const publicVapidKey = '{$_c['push_public_key']}';
+    // set once the customer presses "Yes": closing the modal after that is not a refusal
+    let pushChoiceMade = false;
+    const pushDeclineMs = 30 * 24 * 60 * 60 * 1000;
+
+    async function subscribeUser() {
+        try {
+            // 1. Check secure context and browser capability
+            if (!window.isSecureContext) {
+                throw new Error('Push notifications require a secure connection (HTTPS). Please ensure SSL is enabled on your cloud server.');
+            }
+            if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+                throw new Error('Push notifications are not supported on this browser.');
+            }
+            if (!publicVapidKey || publicVapidKey.trim() === '') {
+                throw new Error('Push notification service is not configured (missing VAPID key).');
+            }
+
+            console.log('Starting subscription process...');
+
+            // 2. Request Notification Permission explicitly (required by modern browsers)
+            const permission = await Notification.requestPermission();
+            if (permission !== 'granted') {
+                if (permission === 'denied') {
+                    throw new Error('Notification permission was blocked in your browser settings.');
+                } else {
+                    throw new Error('Notification permission was dismissed or not granted.');
+                }
+            }
+
+            // 3. Register Service Worker with safe protocol
+            const rawSwUrl = '{$app_url}/ui/ui/scripts/sw.js';
+            const swUrl = rawSwUrl.replace(/^http:\/\//i, window.location.protocol + '//');
+            const registration = await navigator.serviceWorker.register(swUrl);
+            console.log('Service worker registered:', registration);
+
+            // Wait until service worker is active
+            await navigator.serviceWorker.ready;
+
+            const existingSubscription = await registration.pushManager.getSubscription();
+            if (existingSubscription) {
+                console.log('Existing subscription found, unsubscribing...');
+                await existingSubscription.unsubscribe();
+                console.log('Unsubscribed existing subscription');
+            }
+
+            const subscription = await registration.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: urlBase64ToUint8Array(publicVapidKey),
+            });
+            console.log('Subscribed:', subscription);
+
+            const subscriptionData = subscription.toJSON();
+            subscriptionData.customer_id = '{$_user['id']}';
+            console.log('Subscription data to send:', subscriptionData);
+
+            const response = await fetch('?_route=push_subscribe', {
+                method: 'POST',
+                body: JSON.stringify(subscriptionData),
+                headers: { 'Content-Type': 'application/json' }
+            });
+
+            console.log('Fetch response:', response);
+
+            if (response.ok) {
+                const result = await response.json();
+                localStorage.setItem('push_subscribed', 'yes');
+                localStorage.removeItem('push_subscribed_timestamp');
+                Swal.fire({
+                    icon: 'success',
+                    title: result.title || 'Subscribed!',
+                    text: result.message || 'Subscribed successfully!',
+                    confirmButtonColor: '#4CAF50',
+                    timer: 2000,
+                    showConfirmButton: false
+                }).then(() => {
+                    $('#subscribeModal').modal('hide');
+                });
+            } else {
+                const result = await response.json().catch(() => ({}));
+                throw new Error(result.message || 'Failed to save subscription on server');
+            }
+        } catch (error) {
+            console.error('Subscription error:', error);
+            // Permission refused or dismissed: ask again in 30 days. A technical failure (no HTTPS, server error, offline) is not a
+            // refusal, so ask again tomorrow.
+            const refused = ('Notification' in window) && Notification.permission !== 'granted';
+            const stamp = refused ? Date.now() : Date.now() - (pushDeclineMs - 24 * 60 * 60 * 1000);
+            localStorage.setItem('push_subscribed', 'no');
+            localStorage.setItem('push_subscribed_timestamp', stamp.toString());
+
+            Swal.fire({
+                icon: 'error',
+                title: error.title || 'Oops!',
+                text: error.message,
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#f44336'
+            });
+        }
+    }
+
+    function urlBase64ToUint8Array(base64String) {
+        const padding = '='.repeat((4 - base64String.length % 4) % 4);
+        const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+        const rawData = atob(base64);
+        const outputArray = new Uint8Array(rawData.length);
+        for (let i = 0; i < rawData.length; ++i) {
+            outputArray[i] = rawData.charCodeAt(i);
+        }
+        return outputArray;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Do not prompt if environment does not support Web Push or is not HTTPS
+        if (!window.isSecureContext || !('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+            console.info('Push notifications not supported or not running on HTTPS.');
+            return;
+        }
+
+        // Do not prompt if VAPID key is missing
+        if (!publicVapidKey || publicVapidKey.trim() === '') {
+            console.info('Push notifications disabled: VAPID public key is not configured.');
+            return;
+        }
+
+        // Do not prompt if user has already permanently blocked notifications
+        if (Notification.permission === 'denied') {
+            console.info('Push notifications permission is denied.');
+            return;
+        }
+
+        const status = localStorage.getItem('push_subscribed');
+        const declineTimestamp = localStorage.getItem('push_subscribed_timestamp');
+        const oneMonthInMs = 30 * 24 * 60 * 60 * 1000; // 30 days in milliseconds
+
+        function showModal() {
+            $('#subscribeModal').modal({
+                backdrop: 'static',
+                keyboard: false
+            });
+
+            $('#confirmSubscribe').off('click').on('click', () => {
+                pushChoiceMade = true;
+                $('#subscribeModal').modal('hide');
+                subscribeUser();
+            });
+
+            $('#subscribeModal').off('hidden.bs.modal').on('hidden.bs.modal', () => {
+                if (!pushChoiceMade && localStorage.getItem('push_subscribed') !== 'yes') {
+                    localStorage.setItem('push_subscribed', 'no');
+                    localStorage.setItem('push_subscribed_timestamp', Date.now().toString());
+                }
+            });
+        }
+
+        if (status === null || status === undefined) {
+            showModal();
+        } else if (status === 'yes') {
+            console.log('Push subscription already handled:', status);
+        } else if (status === 'no') {
+            const currentTime = Date.now();
+            const declineTime = declineTimestamp ? parseInt(declineTimestamp, 10) : 0;
+            const timeSinceDecline = currentTime - declineTime;
+
+            if (timeSinceDecline >= oneMonthInMs) {
+                localStorage.removeItem('push_subscribed');
+                localStorage.removeItem('push_subscribed_timestamp');
+                showModal();
+            } else {
+                console.log('Push subscription declined, will prompt again in:', (oneMonthInMs - timeSinceDecline) / (24 * 60 * 60 * 1000), 'days');
+            }
+        }
+    });
+</script>
+
+
 </body>
 
 </html>

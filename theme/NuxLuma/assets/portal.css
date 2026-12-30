@@ -774,14 +774,17 @@ body.nux-tabler .nux-horizontal-nav .nux-group-list li > a.nav-link{
   display:flex;align-items:center;justify-content:flex-start;text-align:start;
   width:100%;min-width:0;gap:.75rem;
 }
-body.nux-tabler .nux-horizontal-nav .nux-group-list li > a.nav-link > :is(i,.nav-link-icon):first-child{
-  flex:0 0 1.3rem;width:1.3rem;margin:0;text-align:center;
+body.nux-tabler .nux-horizontal-nav .nux-group-list li > a.nav-link > :is(i,.nav-link-icon,svg,img,.icon):first-child{
+  flex:0 0 1.3rem;width:1.3rem;max-width:1.3rem;margin:0!important;text-align:center;
 }
 /* Mixed icon/text-only first-level groups align labels in a single column.
    Nested rows retain treeview indentation rather than a second icon gutter. */
-body.nux-tabler .nux-horizontal-nav .nux-group-list:has(> li > a > :is(i,.nav-link-icon):first-child)
-  > li > a.nav-link:not(:has(> :is(i,.nav-link-icon):first-child))::before{
+body.nux-tabler .nux-horizontal-nav .nux-group-list:has(> li > a > :is(i,.nav-link-icon,svg,img,.icon):first-child)
+  > li > a.nav-link:not(:has(> :is(i,.nav-link-icon,svg,img,.icon):first-child))::before{
   content:"";flex:0 0 1.3rem;width:1.3rem;
 }
 body.nux-tabler .nux-horizontal-nav .nux-group-list a.nav-link > .pull-right-container{margin-inline-start:auto;flex:none}
 body.nux-tabler .nux-horizontal-nav .nux-group-list a.nav-link > span:not(.pull-right-container){min-width:0;overflow-wrap:anywhere}
+
+body.nux-tabler .nux-horizontal-nav .nux-group-list li > a.nav-link > :is(svg,img):first-child{height:1.15rem;object-fit:contain;display:block;}
+body.nux-tabler .nux-horizontal-nav .nux-group-list li > a.nav-link > .text{margin-inline:0!important;flex:0 1 auto;text-align:start;}

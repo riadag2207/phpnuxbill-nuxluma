@@ -3,10 +3,10 @@
 {else}
     {include file="customer/header.tpl"}
 {/if}
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.4/jspdf.min.js"></script>
+<script src="{$app_url}/ui/ui/scripts/jspdf.min.js"></script>
 <div class="row">
-    <div class="col-md-6 col-md-offset-3 offset-md-3">
-        <div class="panel card panel-hovered panel-primary panel-stacked mb30 mb-4">
+    <div class="col-md-6 col-md-offset-3">
+        <div class="panel panel-hovered panel-primary panel-stacked mb30 card">
             <div class="panel-heading card-header">{$in['invoice']}</div>
             <div class="panel-body card-body">
                 {if !empty($logo)}
@@ -17,13 +17,13 @@
                         style="border: 0px; ;text-align: center; background-color: transparent; background-image: url('{$app_url}/system/uploads/paid.png');background-repeat:no-repeat;background-position: center">{$invoice}</pre>
                     <input type="hidden" name="id" value="{$in['id']}">
                     {if !empty($_user)}
-                        <a href="{Text::url('voucher/list-activated')}" class="btn btn-default btn-outline-secondary btn-sm"><i
-                            class="ion-reply-all ti ti-arrow-back-up-double"></i>{Lang::T('Finish')}</a>
+                        <a href="{Text::url('voucher/list-activated')}" class="btn btn-default btn-sm btn-outline-secondary"><i
+                            class="ion-reply-all"></i>{Lang::T('Finish')}</a>
                     {/if}
-                    <a href="javascript:download()" class="btn btn-success btn-sm text-black text-body">
-                        <i class="glyphicon glyphicon-share ti ti-share"></i> Download</a>
+                    <a href="javascript:download()" class="btn btn-success btn-sm text-black">
+                        <i class="glyphicon glyphicon-share"></i> Download</a>
                     <a href="https://api.whatsapp.com/send/?text={$whatsapp}" class="btn btn-primary btn-sm">
-                        <i class="glyphicon glyphicon-share ti ti-share"></i> WhatsApp</a>
+                        <i class="glyphicon glyphicon-share"></i> WhatsApp</a>
                         <br><br>
                         <input type="text" class="form-control form-sm" style="border: 0px; padding: 1px; background-color: white;" readonly onclick="this.select()" value="{$public_url}">
                 </form>

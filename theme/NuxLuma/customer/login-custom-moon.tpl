@@ -3,12 +3,16 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>{$_title} - {$_c['CompanyName']}</title>
-    <link rel="shortcut icon" href="./{$favicon}" type="image/x-icon" />
+    <link rel="icon" href="{if !empty($_c['login_page_favicon'])}./{$favicon}{else}{$_favicon}{/if}" />
+    <link rel="apple-touch-icon" href="{$_apple_touch_icon}" />
+    <link rel="manifest" href="{$_manifest}" />
+    {include file="theme-color.tpl"}
+    {include file="sw-register.tpl"}
     <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css' />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="{$app_url}/ui/ui/styles/sweetalert2.min.css" />
+    <script src="{$app_url}/ui/ui/scripts/sweetalert2.all.min.js"></script>
     <style>
         .login-fg .form-container {
             color: #ccc;
@@ -536,18 +540,16 @@
         }
     </style>
 <link rel="stylesheet" href="{$_theme|escape}/assets/tabler.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/fonts/font-awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/fonts/ionicons/css/ionicons.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/styles/select2.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/summernote-bs5.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/icons/tabler-icons.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/portal.css?v=12">
-    <script src="{$app_url}/ui/ui/scripts/jquery.min.js"></script>
-    <script src="{$_theme|escape}/assets/tabler.min.js"></script>
-    <script src="{$_theme|escape}/assets/portal.js?v=10"></script>
+<link rel="stylesheet" href="{$_theme|escape}/assets/portal.css?v=2.0.3">
+<link rel="stylesheet" href="{$_theme|escape}/assets/ultimate-components.css?v=2.0.5">
+<link rel="stylesheet" href="{$_theme|escape}/assets/icons/tabler-icons.min.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui/styles/fontawesome.css">
+<script src="{$app_url}/ui/ui/scripts/jquery.min.js"></script>
+<script src="{$_theme|escape}/assets/tabler.min.js"></script>
+<script src="{$_theme|escape}/assets/portal.js?v=11"></script>
 </head>
 
-<body>
+<body class="nux-tabler" >
     {if isset($notify)}
     <script>
         // Display SweetAlert toast notification
@@ -555,7 +557,7 @@
         Swal.fire({
             icon: '{if $notify_t == "s"}success{else}warning{/if}',
             title: '{if $notify_t == "s"}Success{else}Error{/if}',
-            text: '{$notify}',
+            html: {$notify|escape|replace:'&lt;br&gt;':'<br>'|replace:'&lt;b&gt;':'<b>'|replace:'&lt;/b&gt;':'</b>'|json_encode},
             backdrop: 'rgba(0, 0, 0, 0.5)',
         }).then(() => {
             document.body.style.overflow = '';
@@ -582,10 +584,10 @@
                         <h4>{Lang::T('Sign in into your account')}</h4>
                         <!-- <ul class="social">
                             <li><a href="#" class="facebook"><i
-                                        class="fa fa-facebook facebook-i ti ti-brand-facebook"></i><span>Facebook</span></a></li>
+                                        class="fa fa-facebook facebook-i"></i><span>Facebook</span></a></li>
                             <li><a href="#" class="twitter"><i
-                                        class="fa fa-twitter twitter-i ti ti-brand-twitter"></i><span>Twitter</span></a></li>
-                            <li><a href="#" class="google"><i class="fa fa-google google-i ti ti-brand-google"></i><span>Google</span></a>
+                                        class="fa fa-twitter twitter-i"></i><span>Twitter</span></a></li>
+                            <li><a href="#" class="google"><i class="fa fa-google google-i"></i><span>Google</span></a>
                             </li>
                         </ul>
                         <div class="or-login clearfix">
@@ -602,12 +604,6 @@
                                 <div>
                                     <input type="password" name="password" placeholder="{Lang::T('Password')}" required>
                                 </div>
-                                {if $_c['turnstile_client_enabled']=='1' && $_c['turnstile_site_key'] ne ''}
-                                    <div class="form-group mb-3">
-                                        <div class="cf-turnstile" data-sitekey="{$_c['turnstile_site_key']}" data-theme="auto" data-action="client_login"></div>
-                                    </div>
-                                    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-                                {/if}
                                 <div class="checkbox clearfix">
                                     <!-- <div class="form-check checkbox-fg">
                                         <input class="form-check-input" type="checkbox" value="" id="remember">
@@ -617,7 +613,10 @@
                                     </div> -->
                                     <a href="{Text::url('forgot')}">{Lang::T('Forgot Password')}?</a>
                                 </div>
-                                <div class="form-group mb-3 mt-2">
+                                {if !empty($captcha_widget)}
+                                    {$captcha_widget}
+                                {/if}
+                                <div class="form-group mt-2">
                                     <button id="login-btn" type="submit" class="submit-btn">
                                         <span id="login-text">{Lang::T('Login')}</span>
                                     </button>
@@ -630,8 +629,8 @@
                         {/if}
                         <footer>
                             © {$smarty.now|date_format:"%Y"} {$_c['CompanyName']}. All rights reserved. <br> <a
-                                href="pages/Privacy_Policy.html">Privacy</a> | <a
-                                href="pages/Terms_and_Conditions.html">Terms
+                                href="{Text::url('privacy')}" target="_blank" rel="noopener">Privacy</a> | <a
+                                href="{Text::url('terms')}" target="_blank" rel="noopener">Terms
                                 &amp;
                                 Conditions</a>
                         </footer>
@@ -660,8 +659,8 @@
                 if (!isLoggedIn) {
                     isLoggedIn = true;
                     window.Tawk_API.login({
-                        name: '{$_user['fullname']}',
-                        email: '{$_user['email']}',
+                        name: '{$_user['fullname']|escape:'javascript'}',
+                        email: '{$_user['email']|escape:'javascript'}',
                         userId: '{$_user['id']}'
                         }, function (error) {
                         //do something if there's an error
@@ -673,14 +672,14 @@
                     'service_type': '{$_user['service_type']}',
                     'balance': '{$_user['balance']}',
                     'account_type': '{$_user['account_type']}',
-                    'phone': '{$_user['phonenumber']}'
+                    'phone': '{$_user['phonenumber']|escape:'javascript'}'
                 }, function (error) { });
             }
         };
         var Tawk_LoadStart = new Date();
         Tawk_API.visitor = {
-            name: '{$_user['fullname']}',
-            email: '{$_user['email']}',
+            name: '{$_user['fullname']|escape:'javascript'}',
+            email: '{$_user['email']|escape:'javascript'}',
             userId: '{$_user['id']}'
         };
         (function () {
@@ -705,7 +704,7 @@
 
             document.querySelectorAll('input').forEach(input => {
                 input.addEventListener('focus', () => {
-                    metaViewport.content = 'width=device-width, initial-scale=1.0.0';
+                    metaViewport.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0' + (/viewport-fit\s*=\s*cover/.test(originalContent) ? ', viewport-fit=cover' : '');
                 });
 
                 input.addEventListener('blur', () => {

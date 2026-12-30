@@ -8,100 +8,16 @@
 </div></div>
 <script src="{$app_url}/ui/ui/scripts/plugins/select2.min.js"></script>
 <script src="{$_theme|escape}/assets/summernote-bs5.min.js"></script>
-<script src="{$app_url}/ui/ui/scripts/custom.js?2025.2.5"></script>
+<script src="{$app_url}/ui/ui/scripts/custom.js?2026.11.24.5"></script>
 
 <script>{literal}
-    (function () {
-        const overlay = document.getElementById('searchOverlay');
-        const input = document.getElementById('searchTerm');
-        const results = document.getElementById('searchResults');
-        document.body.appendChild(overlay);
-        let timer, request, generation = 0;
-        function status(text) {
-            results.replaceChildren();
-            const item = document.createElement('p');
-            item.className = 'text-secondary text-center py-3 mb-0';
-            item.textContent = text;
-            results.append(item);
-        }
-        function cancelPending() {
-            clearTimeout(timer);
-            generation++;
-            if(request) request.abort();
-        }
-        function render(data) {
-            const parsed = new DOMParser().parseFromString(data, 'text/html');
-            const list = document.createElement('div');
-            list.className = 'list-group list-group-flush';
-            for (const row of parsed.querySelectorAll('li')) {
-                const link = row.querySelector('a[href]');
-                if (!link) continue;
-                let url;
-                try { url = new URL(link.getAttribute('href'), document.baseURI); } catch(e) { continue; }
-                if (url.origin !== location.origin || !/^customers\/view\/\d+$/.test(url.searchParams.get('_route') || '')) continue;
-                const item = document.createElement('a');
-                item.href = url.href;
-                item.className = 'list-group-item list-group-item-action nux-search-row';
-                const avatar = document.createElement('span');
-                avatar.className = 'avatar avatar-sm bg-blue-lt';
-                const icon = document.createElement('i');
-                icon.className = 'ti ti-user';
-                icon.setAttribute('aria-hidden', 'true');
-                avatar.append(icon);
-                const info = document.createElement('span');
-                info.className = 'nux-search-info';
-                const name = document.createElement('span');
-                name.className = 'fw-medium';
-                const username = link.textContent.trim();
-                link.remove();
-                name.textContent = row.textContent.trim().replace(/^\(|\)$/g, '') || username;
-                info.append(name);
-                if (name.textContent !== username) {
-                    const secondary = document.createElement('small');
-                    secondary.className = 'text-secondary';
-                    secondary.textContent = username;
-                    info.append(secondary);
-                }
-                const arrow = document.createElement('i');
-                arrow.className = 'ti ti-chevron-right text-secondary';
-                arrow.setAttribute('aria-hidden', 'true');
-                item.append(avatar, info, arrow);
-                list.append(item);
-            }
-            results.replaceChildren();
-            if (list.children.length) results.append(list);
-            else status(parsed.querySelector('body > p')?.textContent.trim() || results.dataset.empty);
-        }
-        overlay.addEventListener('shown.bs.modal', function () {
-            input.focus();
-            if (!input.value.trim()) status(results.dataset.hint);
-        });
-        overlay.addEventListener('hidden.bs.modal', function () {
-            cancelPending();
-            input.value = '';
-            status(results.dataset.hint);
-        });
-        input.addEventListener('input', function () {
-            cancelPending();
-            const query = input.value.trim();
-            if (!query) { status(results.dataset.hint); return; }
-            const current = generation;
-            results.replaceChildren();
-            const spinner = document.createElement('div');
-            spinner.className = 'spinner-border spinner-border-sm text-primary d-block mx-auto my-3';
-            spinner.setAttribute('role', 'status');
-            results.append(spinner);
-            timer = setTimeout(function () {
-                request = $.ajax({
-                    url: '{/literal}{Text::url('search_user')}{literal}',
-                    type: 'GET',
-                    data: { query: query },
-                    success: function (data) { if (current === generation) render(data); },
-                    error: function (xhr, state) { if (current === generation && state !== 'abort') status(results.dataset.error); }
-                });
-            }, 200);
-        });
-    })();
+(function(){const overlay=document.getElementById('searchOverlay'),input=document.getElementById('searchTerm'),results=document.getElementById('searchResults');if(!overlay||!input||!results)return;document.body.appendChild(overlay);let timer,request,generation=0,selected=-1;
+function cancel(){clearTimeout(timer);generation++;if(request)request.abort();}
+function status(text){results.replaceChildren();let el=document.createElement('p');el.className='text-secondary text-center py-3 mb-0';el.textContent=text;results.append(el);}
+function render(data){const doc=new DOMParser().parseFromString(data,'text/html'),list=document.createElement('div');list.className='list-group list-group-flush';selected=-1;for(const row of doc.querySelectorAll('a.search-item[href]')){let url;try{url=new URL(row.getAttribute('href'),document.baseURI)}catch(e){continue}if(url.origin!==location.origin||!/^(https?:)$/.test(url.protocol)||!url.searchParams.get('_route'))continue;let item=document.createElement('a');item.className='list-group-item list-group-item-action nux-search-row';item.href=url.href;let icon=document.createElement('span');icon.className='avatar avatar-sm bg-blue-lt';let i=document.createElement('i');i.className='ti ti-search';i.setAttribute('aria-hidden','true');icon.append(i);let info=document.createElement('span');info.className='nux-search-info';let title=document.createElement('span');title.className='fw-medium';title.textContent=row.querySelector('.search-item-title')?.textContent.trim()||row.textContent.trim();info.append(title);let sub=row.querySelector('.search-item-sub');if(sub){let small=document.createElement('small');small.className='text-secondary';small.textContent=sub.textContent.trim();info.append(small)}let badge=row.querySelector('.search-item-badge');if(badge){let chip=document.createElement('span');chip.className='badge bg-blue-lt';chip.textContent=badge.textContent.trim();item.append(icon,info,chip)}else item.append(icon,info);list.append(item);}results.replaceChildren();if(list.children.length)results.append(list);else status(doc.querySelector('.search-empty-state')?.textContent.trim()||results.dataset.empty);}
+function fetchResults(immediate=false){cancel();const n=generation,query=input.value.trim();status('…');timer=setTimeout(()=>{request=$.ajax({url:'{/literal}{Text::url('global_search')}{literal}',type:'GET',data:{query},success(data){if(n===generation)render(data)},error(xhr,state){if(n===generation&&state!=='abort')status(results.dataset.error)}})},immediate?0:180);}
+overlay.addEventListener('shown.bs.modal',()=>{input.focus();fetchResults(true)});overlay.addEventListener('hidden.bs.modal',()=>{cancel();input.value='';results.replaceChildren()});input.addEventListener('input',()=>fetchResults());input.addEventListener('keydown',e=>{let items=[...results.querySelectorAll('a.nux-search-row')];if(!items.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();selected=(selected+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;items.forEach((el,i)=>el.classList.toggle('active',i===selected));items[selected].scrollIntoView({block:'nearest'})}else if(e.key==='Enter'&&selected>=0){e.preventDefault();items[selected].click()}});document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.getElementById('openSearch')?.click()}});
+})();
 {/literal}</script>
 
 

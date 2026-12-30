@@ -3,12 +3,12 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
     <title>Error - PHPNuxBill</title>
-    <link rel="shortcut icon" href="{$app_url}/ui/ui/images/logo.png" type="image/x-icon" />
+    <link rel="icon" href="{$_favicon}" />
 
-
-
+    <link rel="stylesheet" href="{$app_url}/ui/ui/fonts/ionicons/css/ionicons.min.css">
+    <link rel="stylesheet" href="{$app_url}/ui/ui/fonts/font-awesome/css/font-awesome.min.css">
 
     <style>
         ::-moz-selection {
@@ -24,24 +24,22 @@
     </style>
 
 <link rel="stylesheet" href="{$_theme|escape}/assets/tabler.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/fonts/font-awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/fonts/ionicons/css/ionicons.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/styles/select2.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/summernote-bs5.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/icons/tabler-icons.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/portal.css?v=12">
-    <script src="{$app_url}/ui/ui/scripts/jquery.min.js"></script>
-    <script src="{$_theme|escape}/assets/tabler.min.js"></script>
-    <script src="{$_theme|escape}/assets/portal.js?v=10"></script>
+<link rel="stylesheet" href="{$_theme|escape}/assets/portal.css?v=2.0.3">
+<link rel="stylesheet" href="{$_theme|escape}/assets/ultimate-components.css?v=2.0.5">
+<link rel="stylesheet" href="{$_theme|escape}/assets/icons/tabler-icons.min.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui/styles/fontawesome.css">
+<script src="{$app_url}/ui/ui/scripts/jquery.min.js"></script>
+<script src="{$_theme|escape}/assets/tabler.min.js"></script>
+<script src="{$_theme|escape}/assets/portal.js?v=11"></script>
 </head>
 
-<body class="hold-transition skin-blue">
+<body class="nux-tabler hold-transition skin-blue">
     <div class="container">
 
         <section class="content">
             <div class="row">
-                <div class="col-md-10 col-md-offset-1 offset-md-1">
-                    <div class="box card box-danger box-solid">
+                <div class="col-md-10 col-md-offset-1">
+                    <div class="box box-danger box-solid card">
                         <section class="content-header">
                             <h1 class="text-center">
                                 {$error_title}
@@ -49,7 +47,8 @@
                         </section>
                         <div class="box-body card-body" style="font-size: larger;">
                             <center>
-                            <img src="{$app_url}/ui/ui/images/error.png" class="img-responsive img-fluid hidden-sm d-sm-none d-md-inline hidden-xs d-none d-sm-inline"></center>
+                                <img src="{$app_url}/ui/ui/images/error.png" class="img-responsive hidden-sm hidden-xs img-fluid">
+                            </center>
                             <br>
                             {$error_message}
                             <br>
@@ -63,25 +62,28 @@
                             {Lang::T('If you just update PHPNuxBill from upload files, try click Update')} Database
                         </div>
                         <div class="box-footer card-footer">
-                            <div class="btn-group btn-group-justified w-100" role="group" aria-label="...">
-                                <a href="./update.php?step=4" style="color: black;" class="btn btn-info btn-sm btn-block w-100">{Lang::T('Update')} Database</a>
-                                <a href="{Text::url('community#update')}" style="color: black;" class="btn btn-success btn-sm btn-block w-100">{Lang::T('Update PHPNuxBill')}</a>
+                            <div class="btn-group btn-group-justified" role="group" aria-label="...">
+                                <a href="./update.php?step=4" style="color: black;"
+                                    class="btn btn-info btn-sm btn-block">{Lang::T('Update')} Database</a>
+                                <a href="{Text::url('community#update')}" style="color: black;"
+                                    class="btn btn-success btn-sm btn-block">{Lang::T('Update PHPNuxBill')}</a>
                             </div>
                             <br>
-                            <div class="btn-group btn-group-justified w-100" role="group" aria-label="...">
-                            <a href="https://github.com/hotspotbilling/phpnuxbill/discussions" target="_blank"
-                            class="btn btn-success btn-sm btn-block w-100" style="color: black;">{Lang::T('Ask Github Community')}</a>
+                            <div class="btn-group btn-group-justified" role="group" aria-label="...">
+                                <a href="https://github.com/hotspotbilling/phpnuxbill/discussions" target="_blank"
+                                    class="btn btn-success btn-sm btn-block" style="color: black;">{Lang::T('Ask Github
+                                    Community')}</a>
                                 <a href="https://t.me/phpnuxbill" target="_blank"
-                                    class="btn btn-primary btn-sm btn-block w-100">{Lang::T('Ask Telegram Community')}</a>
+                                    class="btn btn-primary btn-sm btn-block">{Lang::T('Ask Telegram Community')}</a>
                             </div>
                             <br><br>
                             <a href="javascript::history.back()" onclick="history.back()"
-                                class="btn btn-warning btn-block w-100">{Lang::T('Back')}</a>
+                                class="btn btn-warning btn-block">{Lang::T('Back')}</a>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <img src="{$app_url}/ui/ui/images/error.png" class="img-responsive img-fluid hidden-md d-md-none d-lg-inline hidden-lg d-lg-none">
+                    <img src="{$app_url}/ui/ui/images/error.png" class="img-responsive hidden-md hidden-lg img-fluid">
                 </div>
             </div>
         </section>

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{$_title}</title>
-    <link rel="shortcut icon" type="image/x-icon" href="{$app_url}/ui/ui/images/favicon.ico">
+    <link rel="icon" href="{$_favicon}">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -134,22 +134,20 @@
         }
     </script>
 <link rel="stylesheet" href="{$_theme|escape}/assets/tabler.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/fonts/font-awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/fonts/ionicons/css/ionicons.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/styles/select2.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/summernote-bs5.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/icons/tabler-icons.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/portal.css?v=12">
-    <script src="{$app_url}/ui/ui/scripts/jquery.min.js"></script>
-    <script src="{$_theme|escape}/assets/tabler.min.js"></script>
-    <script src="{$_theme|escape}/assets/portal.js?v=10"></script>
+<link rel="stylesheet" href="{$_theme|escape}/assets/portal.css?v=2.0.3">
+<link rel="stylesheet" href="{$_theme|escape}/assets/ultimate-components.css?v=2.0.5">
+<link rel="stylesheet" href="{$_theme|escape}/assets/icons/tabler-icons.min.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui/styles/fontawesome.css">
+<script src="{$app_url}/ui/ui/scripts/jquery.min.js"></script>
+<script src="{$_theme|escape}/assets/tabler.min.js"></script>
+<script src="{$_theme|escape}/assets/portal.js?v=11"></script>
 </head>
 
-<body {if !$nuxprint} onload="printpage()" {/if}>
+<body {if !$nuxprint} onload="printpage()" {/if} class="nux-tabler" >
     <div class="container">
         <div class="invoice">
             {if $content}
-                <pre style="border-style: none; background-color: white;">{$content}</pre>
+                <pre style="border-style: none; background-color: white;">{$content|escape}</pre>
             {else}
                 <div class="header">
                     <h1>{Lang::pad($_c['CompanyName'], ' ', 2)}</h1>
@@ -205,7 +203,7 @@
                     <p>{Lang::pad($_c['note'], ' ', 2)}</p>
                     {if $nuxprint}
                         <a href="{$nuxprint}" class="btn btn-success" name="nux" value="print">
-                            <i class="glyphicon glyphicon-print ti ti-printer"></i> Nux Print
+                            <i class="glyphicon glyphicon-print"></i> Nux Print
                         </a>
                     {/if}
                 </div>
@@ -213,6 +211,8 @@
         </div>
     </div>
 
+    <script src="{$app_url}/ui/ui/scripts/jquery.min.js"></script>
+    
     {if isset($xfooter)} {$xfooter} {/if}
 </body>
 

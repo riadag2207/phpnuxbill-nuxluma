@@ -3,12 +3,16 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>{$_title} - {$_c['CompanyName']}</title>
-    <link rel="shortcut icon" href="./{$favicon}" type="image/x-icon" />
+    <link rel="icon" href="{if !empty($_c['login_page_favicon'])}./{$favicon}{else}{$_favicon}{/if}" />
+    <link rel="apple-touch-icon" href="{$_apple_touch_icon}" />
+    <link rel="manifest" href="{$_manifest}" />
+    {include file="theme-color.tpl"}
+    {include file="sw-register.tpl"}
     <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css' />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="{$app_url}/ui/ui/styles/sweetalert2.min.css" />
+    <script src="{$app_url}/ui/ui/scripts/sweetalert2.all.min.js"></script>
     <style>
         .login-fg .form-container {
             color: #ccc;
@@ -312,21 +316,18 @@
                 font-size: 12px;
             }
         }
-        
     </style>
 <link rel="stylesheet" href="{$_theme|escape}/assets/tabler.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/fonts/font-awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/fonts/ionicons/css/ionicons.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/styles/select2.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/summernote-bs5.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/icons/tabler-icons.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/portal.css?v=12">
-    <script src="{$app_url}/ui/ui/scripts/jquery.min.js"></script>
-    <script src="{$_theme|escape}/assets/tabler.min.js"></script>
-    <script src="{$_theme|escape}/assets/portal.js?v=10"></script>
+<link rel="stylesheet" href="{$_theme|escape}/assets/portal.css?v=2.0.3">
+<link rel="stylesheet" href="{$_theme|escape}/assets/ultimate-components.css?v=2.0.5">
+<link rel="stylesheet" href="{$_theme|escape}/assets/icons/tabler-icons.min.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui/styles/fontawesome.css">
+<script src="{$app_url}/ui/ui/scripts/jquery.min.js"></script>
+<script src="{$_theme|escape}/assets/tabler.min.js"></script>
+<script src="{$_theme|escape}/assets/portal.js?v=11"></script>
 </head>
 
-<body>
+<body class="nux-tabler" >
     <!-- SweetAlert Notification -->
     {if isset($notify)}
     <script>
@@ -334,7 +335,7 @@
         Swal.fire({
             icon: '{if $notify_t == "s"}success{else}warning{/if}',
             title: '{if $notify_t == "s"}Success{else}Error{/if}',
-            html: '{$notify}',
+            html: {$notify|escape|replace:'&lt;br&gt;':'<br>'|replace:'&lt;b&gt;':'<b>'|replace:'&lt;/b&gt;':'</b>'|json_encode},
             backdrop: 'rgba(0, 0, 0, 0.5)',
         }).then(() => {
             document.body.style.overflow = '';
@@ -366,25 +367,24 @@
 
                                 <!-- Basic Information (Initially Visible) -->
                                 <div id="basicFields">
-                                    <div class="form-group mb-3">
+                                    <div class="form-group">
                                         <input type="text" name="username"
                                             placeholder="{if $_c['country_code_phone']!= '' || $_c['registration_username'] == 'phone'}{$_c['country_code_phone']} {Lang::T('Phone Number')}{elseif $_c['registration_username'] == 'email'}{Lang::T('Email')}{else}{Lang::T('Usernames')}{/if}">
                                     </div>
                                     {if $_c['photo_register'] == 'yes'}
-                                    <div class="form-group mb-3">
-                                        <input type="file" required id="photo" name="photo"
-                                            accept="image/*">
+                                    <div class="form-group">
+                                        <input type="file" required id="photo" name="photo" accept="image/*">
                                     </div>
                                     {/if}
-                                    <div class="form-group mb-3">
-                                        <input type="text" name="fullname" placeholder="{Lang::T('Full Name')}"
-                                        {if $_c['man_fields_fname'] neq 'no'}required{/if} >
+                                    <div class="form-group">
+                                        <input type="text" name="fullname" placeholder="{Lang::T('Full Name')}" {if
+                                            $_c['man_fields_fname'] neq 'no' }required{/if}>
                                     </div>
-                                    <div class="form-group mb-3">
-                                        <input type="email" name="email" placeholder="{Lang::T('Email Address')}"
-                                        {if $_c['man_fields_email'] neq 'no'}required{/if}>
+                                    <div class="form-group">
+                                        <input type="email" name="email" placeholder="{Lang::T('Email Address')}" {if
+                                            $_c['man_fields_email'] neq 'no' }required{/if}>
                                     </div>
-                                    <div class="form-group mb-3">
+                                    <div class="form-group">
                                         <button type="button" onclick="toggleFields()" class="submit-btn">
                                             {Lang::T('Next Step')}
                                         </button>
@@ -393,19 +393,33 @@
 
                                 <!-- Password Fields (Initially Hidden) -->
                                 <div id="passwordFields" style="display: none;">
-                                    <div class="form-group mb-3">
-                                        <input type="text" name="address" placeholder="{Lang::T('Home Address')}"
-                                        {if $_c['man_fields_address'] neq 'no'}required{/if}>
+                                    <div class="form-group">
+                                        <input type="text" name="address" placeholder="{Lang::T('Home Address')}" {if
+                                            $_c['man_fields_address'] neq 'no' }required{/if}>
                                     </div>
-                                    <div class="form-group mb-3">
+                                    {if $_c.referral_enabled neq 'no'}
+                                    <div class="form-group">
+                                        {if isset($referral_code) && !empty($referral_code)}
+                                        <input readonly type="text" name="referral_code" value="{$referral_code|escape}">
+                                        {else}
+                                        <input type="text" name="referral_code"
+                                            placeholder="{Lang::T('Referral Code')} ({Lang::T('Optional')})">
+                                        {/if}
+                                    </div>
+                                    {/if}
+                                    <div class="form-group">
                                         <input type="password" name="password" placeholder="{Lang::T('Password')}"
                                             required>
                                     </div>
-                                    <div class="form-group mb-3">
+                                    <div class="form-group">
                                         <input type="password" name="cpassword"
                                             placeholder="{Lang::T('Confirm Password')}" required>
                                     </div>
-                                    <div class="form-group mb-3">
+{include file="customer/terms-gate.tpl"}
+                                    {if !empty($captcha_widget)}
+                                        {$captcha_widget}
+                                    {/if}
+                                    <div class="form-group">
                                         <button id="register-btn" type="submit" class="submit-btn">
                                             <span id="register-text">{Lang::T('Register')}</span>
                                         </button>
@@ -417,8 +431,8 @@
                                 class="linkButton">{Lang::T('Login')}</a></p>
                         <footer>
                             © {$smarty.now|date_format:"%Y"} {$_c['CompanyName']}. All rights reserved. <br> <a
-                                href="pages/Privacy_Policy.html">Privacy</a> | <a
-                                href="pages/Terms_and_Conditions.html">Terms &amp; Conditions</a>
+                                href="{Text::url('privacy')}" target="_blank" rel="noopener">Privacy</a> | <a
+                                href="{Text::url('terms')}" target="_blank" rel="noopener">Terms &amp; Conditions</a>
                         </footer>
                     </div>
                 </div>
@@ -441,6 +455,7 @@
             document.getElementById('passwordFields').style.display = 'block';
 
             const backButton = document.createElement('button');
+            backButton.type = 'button'; // a plain button: inside the form it would otherwise submit the registration
             backButton.className = 'submit-btn';
             backButton.textContent = '← Back';
             backButton.style.marginBottom = '15px';

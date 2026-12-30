@@ -1,0 +1,35 @@
+/* Payment gateway Settings, not checkout or provider-specific configuration. */
+.nux-gateway-settings{max-width:920px;margin:0 auto}
+.nux-gateway-settings .card-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:1rem 1.25rem}
+.nux-gateway-settings .card-title-wrap{min-width:0}
+.nux-gateway-settings .card-actions .btn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.nux-gateway-settings .nux-gateway-row{display:grid;grid-template-columns:minmax(140px,1fr) minmax(126px,auto) auto;align-items:center;gap:18px;padding:1rem 1.25rem}
+.nux-gateway-settings .nux-gateway-identity{display:flex;align-items:center;gap:12px;min-width:0}
+.nux-gateway-settings .nux-gateway-identity .avatar{flex:none;width:42px;height:42px;border:1px solid var(--tblr-border-color);border-radius:var(--tblr-border-radius)}
+.nux-gateway-settings .nux-gateway-identity .ti{font-size:1.3rem}
+.nux-gateway-settings .nux-gateway-name{min-width:0;overflow-wrap:anywhere}
+.nux-gateway-settings .nux-gateway-name a{font-size:.94rem;text-decoration:none}
+.nux-gateway-settings .nux-gateway-name a:hover{text-decoration:underline}
+.nux-gateway-settings .nux-gateway-toggle{display:flex;align-items:center;gap:8px;padding:0;margin:0;min-width:0;cursor:pointer}
+.nux-gateway-settings .nux-gateway-toggle .form-check-input{float:none;margin:0;flex:none;cursor:pointer}
+.nux-gateway-settings .nux-gateway-toggle .form-check-input:checked~.nux-gateway-inactive,
+.nux-gateway-settings .nux-gateway-toggle .form-check-input:not(:checked)~.nux-gateway-active{display:none}
+.nux-gateway-settings .nux-gateway-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
+.nux-gateway-settings .nux-gateway-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;white-space:nowrap}
+.nux-gateway-settings .nux-gateway-actions .btn-icon{min-width:34px}
+.nux-gateway-settings .nux-gateway-footer{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:.9rem 1.25rem}
+.nux-gateway-settings .nux-gateway-footer>button{min-width:140px}
+@media(max-width:680px){
+ .nux-gateway-settings .nux-gateway-row{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:1rem}
+ .nux-gateway-settings .nux-gateway-actions{grid-column:1/-1;justify-content:stretch}
+ .nux-gateway-settings .nux-gateway-actions .btn:not(.btn-icon){flex:1;white-space:normal}
+ .nux-gateway-settings .nux-gateway-actions .btn{min-height:40px}
+ .nux-gateway-settings .nux-gateway-footer>button{width:100%}
+ .nux-gateway-settings .card-header{padding:1rem}
+}
+@media(max-width:340px){
+ .nux-gateway-settings .nux-gateway-row{padding:.8rem;gap:9px}
+ .nux-gateway-settings .nux-gateway-identity{gap:8px}
+ .nux-gateway-settings .nux-gateway-identity .avatar{width:34px;height:34px}
+ .nux-gateway-settings .nux-gateway-actions .btn{font-size:12px;padding:5px}
+}

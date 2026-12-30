@@ -1,21 +1,21 @@
 {include file="sections/header.tpl"}
-<form class="form-horizontal" method="post" role="form" action="" enctype="multipart/form-data">
+<form class="form-horizontal st" method="post" role="form" action="" enctype="multipart/form-data">
     <div class="row">
         <div class="col-sm-12 col-md-12">
-            <div class="panel card panel-primary panel-hovered panel-stacked mb30 mb-4">
+            <div class="panel panel-primary panel-hovered panel-stacked mb30 card">
                 <div class="panel-heading card-header">
                     <div class="btn-group pull-right float-end">
-                        <button class="btn btn-primary btn-xs btn-sm" title="save" name="save" value="save" type="submit"><span
-                                class="glyphicon glyphicon-floppy-disk ti ti-device-floppy" aria-hidden="true"></span></button>
+                        <button class="btn btn-primary btn-xs" title="save" name="save" value="save" type="submit"><span
+                                class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span></button>
                     </div>
                     {Lang::T('Miscellaneous')}
                 </div>
                 <div class="panel-body card-body">
                     <input type="hidden" name="csrf_token" value="{$csrf_token}">
-                    <div class="form-group mb-3">
-                        <label class="col-md-3 control-label form-label">{Lang::T('New Version Notification')}</label>
+                    <div class="form-group">
+                        <label class="col-md-3 control-label">{Lang::T('New Version Notification')}</label>
                         <div class="col-md-5">
-                            <select name="new_version_notify" id="new_version_notify" class="form-control form-select">
+                            <select name="new_version_notify" id="new_version_notify" class="form-control">
                                 <option value="enable" {if $_c['new_version_notify']=='enable' }selected="selected"
                                     {/if}>
                                     {Lang::T('Enabled')}
@@ -26,35 +26,22 @@
                                 </option>
                             </select>
                         </div>
-                        <p class="help-block form-hint col-md-4"><small>
+                        <p class="help-block col-md-4 form-hint"><small>
                                 {Lang::T('This is to notify you when new updates is
                                 available')}</small>
                         </p>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-3 control-label form-label">{Lang::T('Router Check')}</label>
+                    <div class="form-group">
+                        <label class="col-md-3 control-label">{Lang::T('Routers')}</label>
                         <div class="col-md-5">
-                            <select name="router_check" id="router_check" class="form-control form-select">
-                                <option value="0" {if $_c['router_check']=='0' }selected="selected" {/if}>
-                                    {Lang::T('Disabled')}
-                                </option>
-                                <option value="1" {if $_c['router_check']=='1' }selected="selected" {/if}>
-                                    {Lang::T('Enabled')}
-                                </option>
-                            </select>
+                            <a class="btn btn-default btn-outline-secondary" href="{Text::url('routers/settings')}"><i class="fa fa-server" aria-hidden="true"></i> {Lang::T('Router Settings')}</a>
                         </div>
-                        <p class="help-block form-hint col-md-4"><small>
-                                {Lang::T('If enabled, the system will notify Admin when router goes Offline,
-                                If admin
-                                have 10 or more router and many customers, it will get overlapping, you can
-                                disabled')}
-                            </small>
-                        </p>
+                        <p class="help-block col-md-4 form-hint"><small>{Lang::T('Router Check, live health, history, alerts and nightly backups are now in Network > Routers > Settings.')}</small></p>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-3 control-label form-label">{Lang::T('Phone OTP Required')}</label>
+                    <div class="form-group">
+                        <label class="col-md-3 control-label">{Lang::T('Phone OTP Required')}</label>
                         <div class="col-md-5">
-                            <select name="allow_phone_otp" id="allow_phone_otp" class="form-control form-select">
+                            <select name="allow_phone_otp" id="allow_phone_otp" class="form-control">
                                 <option value="no" {if $_c['allow_phone_otp']=='no' }selected="selected" {/if}>
                                     {Lang::T('No')}</option>
                                 <option value="yes" {if $_c['allow_phone_otp']=='yes' }selected="selected" {/if}>
@@ -62,15 +49,15 @@
                                 </option>
                             </select>
                         </div>
-                        <p class="help-block form-hint col-md-4"><small>
+                        <p class="help-block col-md-4 form-hint"><small>
                                 {Lang::T('OTP is required when user want to change phone number and
                                 registration')}</small>
                         </p>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-3 control-label form-label">{Lang::T('OTP Method')}</label>
+                    <div class="form-group">
+                        <label class="col-md-3 control-label">{Lang::T('OTP Method')}</label>
                         <div class="col-md-5">
-                            <select name="phone_otp_type" id="phone_otp_type" class="form-control form-select">
+                            <select name="phone_otp_type" id="phone_otp_type" class="form-control">
                                 <option value="sms" {if $_c['phone_otp_type']=='sms' }selected="selected" {/if}>
                                     {Lang::T('By SMS')}
                                 <option value="whatsapp" {if $_c['phone_otp_type']=='whatsapp' }selected="selected"
@@ -81,14 +68,14 @@
                                 </option>
                             </select>
                         </div>
-                        <p class="help-block form-hint col-md-4"><small>{Lang::T('The method which OTP will be sent to
+                        <p class="help-block col-md-4 form-hint"><small>{Lang::T('The method which OTP will be sent to
                                 user')}<br>
                                 {Lang::T('For Registration and Update Phone Number')}</small></p>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-3 control-label form-label">{Lang::T('Email OTP Required')}</label>
+                    <div class="form-group">
+                        <label class="col-md-3 control-label">{Lang::T('Email OTP Required')}</label>
                         <div class="col-md-5">
-                            <select name="allow_email_otp" id="allow_email_otp" class="form-control form-select">
+                            <select name="allow_email_otp" id="allow_email_otp" class="form-control">
                                 <option value="no" {if $_c['allow_email_otp']=='no' }selected="selected" {/if}>
                                     {Lang::T('No')}</option>
                                 <option value="yes" {if $_c['allow_email_otp']=='yes' }selected="selected" {/if}>
@@ -96,28 +83,28 @@
                                 </option>
                             </select>
                         </div>
-                        <p class="help-block form-hint col-md-4"><small>
+                        <p class="help-block col-md-4 form-hint"><small>
                                 {Lang::T('OTP is required when user want to change Email Address')}
                             </small>
                         </p>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-3 control-label form-label">{Lang::T('Show Bandwidth Plan')}</label>
+                    <div class="form-group">
+                        <label class="col-md-3 control-label">{Lang::T('Show Bandwidth Plan')}</label>
                         <div class="col-md-5">
-                            <select name="show_bandwidth_plan" id="show_bandwidth_plan" class="form-control form-select">
+                            <select name="show_bandwidth_plan" id="show_bandwidth_plan" class="form-control">
                                 <option value="no" {if $_c['show_bandwidth_plan']=='no' }selected="selected" {/if}>
                                     {Lang::T('No')}</option>
                                 <option value="yes" {if $_c['show_bandwidth_plan']=='yes' }selected="selected" {/if}>
                                     {Lang::T('Yes')}</option>
                             </select>
                         </div>
-                        <p class="help-block form-hint col-md-4"><small>
+                        <p class="help-block col-md-4 form-hint"><small>
                                 {Lang::T('Display bandwidth plan for customer')}</small></p>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-3 control-label form-label">{Lang::T('Hotspot Auth Method')}</label>
+                    <div class="form-group">
+                        <label class="col-md-3 control-label">{Lang::T('Hotspot Auth Method')}</label>
                         <div class="col-md-5">
-                            <select name="hs_auth_method" id="auth_method" class="form-control form-select">
+                            <select name="hs_auth_method" id="auth_method" class="form-control">
                                 <option value="api" {if $_c['hs_auth_method']=='api' }selected="selected" {/if}>
                                     {Lang::T('Api')}
                                 </option>
@@ -126,7 +113,7 @@
                                 </option>
                             </select>
                         </div>
-                        <p class="help-block form-hint col-md-4"><small>
+                        <p class="help-block col-md-4 form-hint"><small>
                                 {Lang::T('Hotspot Authentication Method. Make sure you have changed your
                                 hotspot login
                                 page.')} <a href="https://github.com/agstrxyz/phpnuxbill-login-hotspot"
@@ -134,20 +121,10 @@
                                     phpnuxbill-login-hotspot</a></small>
                         </p>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-3 control-label form-label">{Lang::T('Radius Rest Interim-Update')}</label>
+                    <div class="form-group">
+                        <label class="col-md-3 control-label">{Lang::T('Check if Customer Online')}</label>
                         <div class="col-md-5">
-                            <input type="number" class="form-control" id="frrest_interim_update" name="frrest_interim_update"
-                                value="{if $_c['frrest_interim_update']}{$_c['frrest_interim_update']}{else}0{/if}">
-                        </div>
-                        <p class="help-block form-hint col-md-4"><small>
-                                {Lang::T('in minutes, leave 0 to disable this feature.')}</small>
-                        </p>
-                    </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-3 control-label form-label">{Lang::T('Check if Customer Online')}</label>
-                        <div class="col-md-5">
-                            <select name="check_customer_online" id="check_customer_online" class="form-control form-select">
+                            <select name="check_customer_online" id="check_customer_online" class="form-control">
                                 <option value="no">
                                     {Lang::T('No')}
                                 </option>
@@ -156,21 +133,21 @@
                                 </option>
                             </select>
                         </div>
-                        <p class="help-block form-hint col-md-4"><small>
+                        <p class="help-block col-md-4 form-hint"><small>
                                 {Lang::T('This will show is Customer currently is online or not')}</small>
                         </p>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-3 control-label form-label">{Lang::T('Extend Package Expiry')}</label>
+                    <div class="form-group">
+                        <label class="col-md-3 control-label">{Lang::T('Extend Package Expiry')}</label>
                         <div class="col-md-5">
-                            <select name="extend_expiry" id="extend_expiry" class="form-control form-select">
+                            <select name="extend_expiry" id="extend_expiry" class="form-control">
                                 <option value="yes" {if $_c['extend_expiry']!='no' }selected="selected" {/if}>
                                     {Lang::T('Yes')}</option>
                                 <option value="no" {if $_c['extend_expiry']=='no' }selected="selected" {/if}>
                                     {Lang::T('No')}</option>
                             </select>
                         </div>
-                        <p class="help-block form-hint col-md-4">
+                        <p class="help-block col-md-4 form-hint">
                             <small> {Lang::T('If user buy same internet plan, expiry date will
                                 extend')}</small>
                         </p>
@@ -179,8 +156,8 @@
             </div>
 
             <div class="panel-body card-body">
-                <div class="form-group mb-3">
-                    <button class="btn btn-success btn-block w-100" name="save" value="save" type="submit">
+                <div class="form-group">
+                    <button class="btn btn-success btn-block" name="save" value="save" type="submit">
                         {Lang::T('Save Changes')}
                     </button>
                 </div>

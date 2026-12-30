@@ -2,26 +2,26 @@
 
 <!-- user-phone-update -->
 
-<div class="box card box-danger">
-    <div class="box-header card-header with-border">
-        <h3 class="box-title card-title">{Lang::T('Change Phone Number')}</h3>
+<div class="box box-danger card">
+    <div class="box-header with-border card-header">
+        <h3 class="box-title">{Lang::T('Change Phone Number')}</h3>
     </div>
     <div class="box-body card-body">
         <div class="form-horizontal">
-            <div class="form-group mb-3">
-                <label class="col-md-2 control-label form-label">{Lang::T('Current Number')}</label>
+            <div class="form-group">
+                <label class="col-md-2 control-label">{Lang::T('Current Number')}</label>
                 <div class="col-md-6">
                     <div class="input-group">
                         <span class="input-group-addon input-group-text" id="basic-addon1">+</span>
                         <input type="text" class="form-control" name="phonenumber" id="phonenumber"
-                            value="{$_user['phonenumber']}" readonly placeholder="{Lang::T('Phone Number')}">
+                            value="{$_user['phonenumber']|escape}" readonly placeholder="{Lang::T('Phone Number')}">
                     </div>
                 </div>
             </div>
             <form method="post" role="form" action="{Text::url('accounts/phone-update-otp')}">
                 <input type="hidden" name="csrf_token" value="{$csrf_token}">
-                <div class="form-group mb-3">
-                    <label class="col-md-2 control-label form-label">{Lang::T('New Number')}</label>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">{Lang::T('New Number')}</label>
                     <div class="col-md-6">
                         <div class="input-group">
                             <span class="input-group-addon input-group-text" id="basic-addon1">+</span>
@@ -37,8 +37,8 @@
             <form method="post" role="form" action="{Text::url('accounts/phone-update-post')}">
                 <input type="hidden" name="csrf_token" value="{$csrf_token}">
                 <!-- Form 2 -->
-                <div class="form-group mb-3">
-                    <label class="col-md-2 control-label form-label">{Lang::T('OTP')}</label>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">{Lang::T('OTP')}</label>
                     <div class="col-md-6">
                         <input type="number" class="form-control" id="otp" name="otp"
                             placeholder="{Lang::T('Enter OTP that was sent to your phone')}" required>
@@ -48,8 +48,8 @@
                 <!-- Hidden field to store the phone number value -->
                 <input type="hidden" name="phone" id="hidden_phone" required>
 
-                <div class="form-group mb-3">
-                    <div class="col-md-offset-3 offset-md-3 col-m2-6">
+                <div class="form-group">
+                    <div class="col-md-offset-3 col-m2-6">
                         <button class="btn btn-success" type="submit"
                             onclick="return validateForm()">{Lang::T('Update')}</button>
                         Or <a href="{Text::url('home')}">{Lang::T('Cancel')}</a>

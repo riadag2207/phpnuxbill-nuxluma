@@ -1,44 +1,31 @@
-# NuxLuma for PHPNuxBill
+# NuxLuma for PHPNuxBill Ultimate
 
-An independent, free community theme built with open-source Tabler UI. A clean, responsive admin and customer experience, without changes to the PHPNuxBill core or requiring extra plugins.
+Free independent community theme built with Tabler. This branch contains NuxLuma **2.0.7** for PHPNuxBill Ultimate 2027.1.1+ (PHP 8.2+). Legacy users should use [the master branch and v1.0.0 release](https://github.com/riadag2207/phpnuxbill-nuxluma/tree/master).
 
-![NuxLuma dashboard in light mode, synthetic demonstration data](docs/dashboard-light.png)
+![Classic dashboard - synthetic demo data](docs/ultimate-dashboard-light.png)
 
-<details><summary>Dark mode</summary>
+<details><summary>More previews (synthetic demo data)</summary>
 
-![NuxLuma dashboard in dark mode, synthetic demonstration data](docs/dashboard-dark.png)
+![Dark mode](docs/ultimate-dashboard-dark.png)
+![Customer dashboard](docs/ultimate-customer-home.png)
+![Marketplace](docs/ultimate-marketplace.png)
 
 </details>
 
-## Highlights
+## Features
+- Native Tabler horizontal desktop navigation and responsive mobile menu.
+- Light and dark modes, classic and dynamic dashboards, native widgets and Arrange controls.
+- 204 adapted Smarty templates, including Marketplace, payment gateway settings, customer dashboard, Inbox, package selection, Data Usage and My WiFi styling.
+- No core files, database migrations, or extra plugins required. Optional plugin pages retain their original functionality.
 
-- Horizontal desktop navigation and responsive mobile menu.
-- Light and dark modes, accessible controls, dashboard charts and clear status cards.
-- Full set of 159 adapted Smarty templates for admin and customer views.
-- Local theme assets. Uses existing PHPNuxBill menus, permissions and billing logic.
+## Installation (Ultimate)
+1. Download [NuxLuma-2.0.7-Ultimate-Installer.zip](https://github.com/riadag2207/phpnuxbill-nuxluma/releases/download/v2.0.7/NuxLuma-2.0.7-Ultimate-Installer.zip).
+2. Open Marketplace > Themes & Skins > Upload Theme, select the ZIP, and install.
+3. Activate NuxLuma, then refresh the dashboard and bypass your browser cache (Ctrl+F5).
 
-## Installation
+Do not install the Ultimate package on Legacy. The default GitHub repository branch remains Legacy-compatible. Manual installation: copy only theme/NuxLuma from the **ultimate** branch to ui/themes/NuxLuma. Test on a disposable instance before production.
 
-**Compatibility:** Developed and locally tested with PHPNuxBill 2025.10.25 (legacy installer). Installation through the built-in ZIP installer was also confirmed on two user test installations using the original theme and the renamed package was confirmed by the maintainer. Other PHPNuxBill versions are not yet certified. Extra plugins shown in screenshots are optional; the theme does not install or require them.
+SHA-256: `0d99c3e5b79327b9e4b9907c6d06a5e69d72c1d7f1c3528fae77930c3df44624`
 
-1. Download the `NuxLuma-1.0.0-Installer.zip` release asset.
-2. Open Settings > Plugin Manager, upload the ZIP, and wait for installation to complete.
-3. In Settings > General Settings, choose **NuxLuma** as the theme, save, and refresh.
-
-If using the legacy install-from-GitHub URL field, the repository URL must contain the `master` branch with the `theme/NuxLuma/` directory. GitHub URL installation must be validated on the release repository after publishing. Do not upload GitHub's automatically generated Source code ZIP as a substitute for the installer release asset.
-
-### Manual installation
-
-Copy only `theme/NuxLuma` from this repository into your PHPNuxBill installation's `ui/themes/` directory. Then select NuxLuma in General Settings. Do not overwrite `ui/ui`, other themes, core files, or database contents.
-
-### Troubleshooting
-
-The legacy installer checks permissions of its cache, plugin, device and theme directories even when the archive contains only a theme. If it reports `Folder plugin/ is not writable`, check the PHP process's actual access or ask your server administrator. Do not make the application files world-writable or bypass authentication. An existing `ui/ui_custom` override can take precedence over the selected theme. Refresh with your browser cache bypassed if styles are stale. To roll back, select your previous theme.
-
-## Source and licenses
-
-NuxLuma is an independent community adaptation, not an official Tabler or PHPNuxBill product. PHPNuxBill-derived templates and integration use GPL-2.0-or-later; upstream assets retain their own licenses. See [LICENSE](LICENSE) and [NOTICE](NOTICE.md). Credits: [PHPNuxBill](https://github.com/hotspotbilling/phpnuxbill), [Tabler](https://tabler.io/), and the other upstream projects listed in NOTICE. Preview uses synthetic data, not real customer information.
-
-## Version
-
-1.0.0 (based on Tabler 1.8.5). Full history and details in [theme/NuxLuma/README.md](theme/NuxLuma/README.md).
+## Credits & licensing
+An independent community adaptation, not an official PHPNuxBill or Tabler product. PHPNuxBill-derived templates use GPL-2.0-or-later; upstream assets retain their respective licenses. See [LICENSE](LICENSE), [NOTICE](theme/NuxLuma/NOTICE.md), and [theme changelog](theme/NuxLuma/README.md).

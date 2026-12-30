@@ -58,15 +58,15 @@
     }
 </style>
 
-<form class="form-horizontal" method="post" autocomplete="off" role="form" action="">
+<form class="form-horizontal st" method="post" autocomplete="off" role="form" action="">
     <input type="hidden" name="csrf_token" value="{$csrf_token}">
     <div class="row">
         <div class="col-sm-12 col-md-12">
-            <div class="panel card panel-primary panel-hovered panel-stacked mb30 mb-4">
+            <div class="panel panel-primary panel-hovered panel-stacked mb30 card">
                 <div class="panel-heading card-header">{Lang::T('Maintenance Mode')}</div>
                 <div class="panel-body card-body">
-                    <div class="form-group mb-3">
-                        <label class="col-md-2 control-label form-label">{Lang::T('Status:')}</label>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">{Lang::T('Status:')}</label>
                         <div class="col-md-6">
                             <label class="switch">
                                 <input type="checkbox" id="maintenance_mode" value="1" name="maintenance_mode" {if
@@ -75,8 +75,8 @@
                             </label>
                         </div>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-2 control-label form-label">{Lang::T('Force Logout:')}</label>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">{Lang::T('Force Logout:')}</label>
                         <div class="col-md-6">
                             <label class="switch">
                                 <input type="checkbox" id="maintenance_mode_logout" value="1"
@@ -85,15 +85,18 @@
                             </label>
                         </div>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-2 control-label form-label">{Lang::T('End Date:')}</label>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label" for="start_date">{Lang::T('End Date and Time:')}</label>
                         <div class="col-md-6">
-                            <input class="form-control" value="{$_c['maintenance_date']}" type="date" id="start_date"
+                            {* a date saved before the time was added (2026-12-01) shows as midnight *}
+                            {$md = $_c['maintenance_date']|default:''|replace:' ':'T'}
+                            <input class="form-control" value="{if strlen($md) == 10}{$md}T00:00{else}{$md}{/if}" type="datetime-local" id="start_date"
                                 name="maintenance_date">
+                            <span class="help-block form-hint">{Lang::T('Shown on the maintenance page as the time the site is back. Leave empty for none.')}</span>
                         </div>
                     </div>
-                    <div class="form-group mb-3">
-                        <div class="col-lg-offset-2 offset-lg-2 col-lg-10">
+                    <div class="form-group">
+                        <div class="col-lg-offset-2 col-lg-10">
                             <button class="btn btn-primary waves-effect waves-light" name="save" value="save"
                                 type="submit">{Lang::T('Save')}</button>
                         </div>

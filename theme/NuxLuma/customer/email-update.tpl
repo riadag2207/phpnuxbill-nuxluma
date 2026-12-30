@@ -2,30 +2,30 @@
 
 <!-- user-phone-update -->
 
-<div class="box card box-danger">
-    <div class="box-header card-header with-border">
-        <h3 class="box-title card-title">{Lang::T('Change Email Address')}</h3>
+<div class="box box-danger card">
+    <div class="box-header with-border card-header">
+        <h3 class="box-title">{Lang::T('Change Email Address')}</h3>
     </div>
     <div class="box-body card-body">
         <div class="form-horizontal">
-            <div class="form-group mb-3">
-                <label class="col-md-2 control-label form-label">{Lang::T('Current Email')}</label>
+            <div class="form-group">
+                <label class="col-md-2 control-label">{Lang::T('Current Email')}</label>
                 <div class="col-md-6">
                     <div class="input-group">
                         <span class="input-group-addon input-group-text" id="basic-addon1">+</span>
-                        <input type="text" class="form-control" name="email" value="{$_user['email']}" readonly
+                        <input type="text" class="form-control" name="email" value="{$_user['email']|escape}" readonly
                             placeholder="{Lang::T('Email')}">
                     </div>
                 </div>
             </div>
             <form method="post" role="form" action="{Text::url('accounts/email-update-otp')}">
                 <input type="hidden" name="csrf_token" value="{$csrf_token}">
-                <div class="form-group mb-3">
-                    <label class="col-md-2 control-label form-label">{Lang::T('New Email')}</label>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">{Lang::T('New Email')}</label>
                     <div class="col-md-6">
                         <div class="input-group">
                             <span class="input-group-addon input-group-text" id="basic-addon1">+</span>
-                            <input type="text" class="form-control" name="email" id="email" value="{$new_email}"
+                            <input type="text" class="form-control" name="email" id="email" value="{$new_email|escape}"
                                 required placeholder="{Lang::T('Input your Email')}">
                             <span class="input-group-btn">
                                 <button type="submit" class="btn btn-info btn-flat">{Lang::T('Request OTP')}</button>
@@ -37,8 +37,8 @@
             <form method="post" role="form" action="{Text::url('accounts/email-update-post')}">
                 <input type="hidden" name="csrf_token" value="{$csrf_token}">
                 <!-- Form 2 -->
-                <div class="form-group mb-3">
-                    <label class="col-md-2 control-label form-label">{Lang::T('OTP')}</label>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">{Lang::T('OTP')}</label>
                     <div class="col-md-6">
                         <input type="number" class="form-control" id="otp" name="otp"
                             placeholder="{Lang::T('Enter OTP that was sent to your email')}" required>

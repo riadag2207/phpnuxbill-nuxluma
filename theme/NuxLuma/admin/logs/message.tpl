@@ -1,78 +1,65 @@
 {include file="sections/header.tpl"}
-<div class="card nux-message-log">
-    <div class="card-header">
-        <h3 class="card-title">{Lang::T('Message Log')}</h3>
-        {if in_array($_admin['user_type'],['SuperAdmin','Admin'])}
-        <div class="card-actions">
-            <a class="btn btn-primary btn-sm" title="save" href="{Text::url('logs/message-csv')}" onclick="return ask(this, '{Lang::T('This will export to CSV')}?')"><i class="ti ti-download" aria-hidden="true"></i> CSV</a>
-        </div>
-        {/if}
-    </div>
-    <div class="card-body nux-message-log-controls">
-        <form id="site-search" method="post" action="{Text::url('logs/message/')}">
-            <label for="message-log-search" class="form-label">{Lang::T('Search')}</label>
-            <div class="input-group">
-                <span class="input-group-text"><i class="ti ti-search" aria-hidden="true"></i></span>
-                <input type="text" name="q" id="message-log-search" class="form-control" value="{$q|escape:'html'}" placeholder="{Lang::T('Search')}...">
-                <button class="btn btn-primary" type="submit">{Lang::T('Search')}</button>
-            </div>
-        </form>
-        <form class="nux-message-retention" method="post" action="{Text::url('')}logs/message/">
-            <div class="nux-message-retention-field">
-                <label for="message-log-keep" class="form-label">{Lang::T('Keep Logs')}</label>
-                <div class="input-group">
-                    <input type="text" inputmode="numeric" id="message-log-keep" name="keep" class="form-control" placeholder="90" value="90">
-                    <span class="input-group-text">{Lang::T('Days')}</span>
-                </div>
-            </div>
-            <button type="submit" class="btn btn-outline-danger" onclick="return ask(this, '{Lang::T("Clear old logs?")}')"><i class="ti ti-trash" aria-hidden="true"></i> {Lang::T('Clean up Logs')}</button>
-        </form>
-    </div>
-    <div class="nux-message-log-list list-group list-group-flush">
-        <div class="nux-message-log-heading" aria-hidden="true">
-            <span>{Lang::T('ID')}</span><span>{Lang::T('Date Sent')}</span><span>{Lang::T('Type')}</span><span>{Lang::T('Status')}</span><span class="text-end">{Lang::T('Details')}</span>
-        </div>
-        {if $d}
-            {foreach $d as $ds}
-            <details class="list-group-item nux-message-entry">
-                <summary class="nux-message-log-row">
-                    <span class="nux-message-id text-secondary">#{$ds['id']|escape:'html'}</span>
-                    <span class="nux-message-date">{Lang::dateTimeFormat($ds['sent_at'])}</span>
-                    <span class="nux-message-type fw-medium">{$ds['message_type']|escape:'html'}</span>
-                    <span class="nux-message-status">
-                        {if $ds['status'] == 'Success'}
-                        <span class="badge bg-green-lt text-green">{$ds['status']|escape:'html'}</span>
-                        {else}
-                        <span class="badge bg-red-lt text-red">{$ds['status']|escape:'html'}</span>
-                        {/if}
-                    </span>
-                    <span class="nux-message-expand"><span class="nux-message-more">{Lang::T('View')}</span><i class="ti ti-chevron-down" aria-hidden="true"></i></span>
-                </summary>
-                <div class="nux-message-log-detail">
-                    {if $ds['message_content']}
-                    <div class="nux-message-payload">
-                        <div class="nux-message-detail-label"><i class="ti ti-message" aria-hidden="true"></i> {Lang::T('Message')}</div>
-                        <div class="nux-message-text">{$ds['message_content']|escape:'html'}</div>
-                    </div>
-                    {/if}
-                    {if $ds['error_message']}
-                    <div class="nux-message-payload">
-                        <div class="nux-message-detail-label"><i class="ti ti-info-circle" aria-hidden="true"></i> {Lang::T('Response')}</div>
-                        <pre class="nux-message-response">{$ds['error_message']|escape:'html'}</pre>
-                    </div>
-                    {/if}
-                    {if !$ds['message_content'] && !$ds['error_message']}<span class="text-secondary">-</span>{/if}
-                </div>
-            </details>
-            {/foreach}
-        {else}
-            <div class="empty py-5">
-                <div class="empty-icon"><i class="ti ti-message-off" aria-hidden="true"></i></div>
-                <p class="empty-title">{Lang::T('No logs found.')}</p>
-            </div>
-        {/if}
-    </div>
-    {include file="pagination.tpl"}
-</div>
-{include file="sections/footer.tpl"}
 
+<div class="ls">
+    <div class="ls-top">
+        <div></div>
+        <div class="ls-actions">
+            {if in_array($_admin['user_type'],['SuperAdmin','Admin'])}<a class="ls-btn" title="{Lang::T('This will export to CSV')}" href="{Text::url('logs/message-csv')}" onclick="return ask(this, '{Lang::T('This will export to CSV')}?')"><i class="fa fa-download" aria-hidden="true"></i> CSV</a>{/if}
+        </div>
+    </div>
+
+    <div class="ls-card">
+        <form id="site-search" class="ls-bar" method="post" action="{Text::url('logs/message/')}">
+            <div class="ls-search">
+                <i class="fa fa-search" aria-hidden="true"></i>
+                <input type="search" autocomplete="off" name="q" value="{$q|escape}" placeholder="{Lang::T('Search')}..." aria-label="{Lang::T('Search')}...">
+            </div>
+            <button class="ls-btn ls-btn--primary" type="submit"><i class="fa fa-search" aria-hidden="true"></i> {Lang::T('Search')}</button>
+            <a class="ls-btn" title="{Lang::T('Clear Search Query')}" href="{Text::url('logs/message/')}"><i class="fa fa-undo" aria-hidden="true"></i> {Lang::T('Reset')}</a>
+        </form>
+
+        <form class="ls-bar" method="post" action="{Text::url('logs/message/')}">
+            <label class="ls-field"><span>{Lang::T('Keep Logs')}</span>
+                <input type="hidden" name="csrf_token" value="{$csrf_token}">
+                <input type="text" name="keep" value="90" inputmode="numeric" size="4" aria-label="{Lang::T('Keep Logs')}">
+                <span>{Lang::T('Days')}</span>
+            </label>
+            <button type="button" class="ls-btn ls-btn--danger" onclick="return ask(this, '{Lang::T('Clear old logs?')}')"><i class="fa fa-trash" aria-hidden="true"></i> {Lang::T('Clean up Logs')}</button>
+        </form>
+
+        <div class="ls-scroll">
+            <table class="ls-table">
+                <thead>
+                    <tr>
+                        <th>{Lang::T('ID')}</th>
+                        <th>{Lang::T('Date Sent')}</th>
+                        <th>{Lang::T('Recipient')}</th>
+                        <th>{Lang::T('Type')}</th>
+                        <th>{Lang::T('Status')}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {foreach $d as $ds}
+                    <tr>
+                        <td data-label="{Lang::T('ID')}" class="ls-dim">{$ds['id']}</td>
+                        <td data-label="{Lang::T('Date Sent')}" class="ls-dim ls-when">{Lang::dateTimeFormat($ds['sent_at'])}</td>
+                        <td data-label="{Lang::T('Recipient')}">{if $ds['recipient']}{$ds['recipient']|escape}{else}<span class="ls-dim">&ndash;</span>{/if}</td>
+                        <td data-label="{Lang::T('Type')}"><em class="ls-chip">{$ds['message_type']|escape}</em></td>
+                        <td data-label="{Lang::T('Status')}"><span class="ls-pill{if in_array($ds['status'], ['Success', 'Delivered'])} ls-pill--active{elseif $ds['status'] != 'Sent'} ls-pill--banned{/if}">{$ds['status']|escape}</span></td>
+                    </tr>
+                    {if $ds['message_content']}<tr class="ls-subrow"><td colspan="5">{$ds['message_content']|escape|nl2br}</td></tr>{/if}
+                    {if $ds['error_message']}<tr class="ls-subrow{if !in_array($ds['status'], ['Success', 'Sent', 'Delivered'])} ls-subrow--error{/if}"><td colspan="5">{$ds['error_message']|escape|nl2br}</td></tr>{/if}
+                    {foreachelse}
+                    <tr class="ls-none"><td colspan="5">
+                        <div class="ls-empty"><b>{Lang::T('No logs found.')}</b>
+                        </div>
+                    </td></tr>
+                    {/foreach}
+                </tbody>
+            </table>
+        </div>
+        {include file="pagination.tpl"}
+    </div>
+</div>
+
+{include file="sections/footer.tpl"}

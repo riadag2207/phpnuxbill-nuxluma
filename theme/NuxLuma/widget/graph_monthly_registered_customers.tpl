@@ -31,7 +31,7 @@
             for (var i = 1; i <= 12; i++) {
                 var month = counts.find(count => Number(count.date) === i);
                 labels.push(month ? monthNames[i - 1] : monthNames[i - 1].substring(0, 3));
-                data.push(month ? month.count : 0);
+                data.push(month ? Number(month.count) || 0 : 0);
             }
 
             var ctx = document.getElementById('chart').getContext('2d');

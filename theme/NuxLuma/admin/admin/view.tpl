@@ -3,15 +3,15 @@
 
 <form class="form-horizontal">
     <div class="row">
-        {if $d['user_type'] == "Sales"}<div class="col-sm-6 col-md-6">{else}<div class="col-md-6 col-md-offset-3 offset-md-3">{/if}
+        {if $d['user_type'] == "Sales"}<div class="col-sm-6 col-md-6">{else}<div class="col-md-6 col-md-offset-3">{/if}
                 <div
-                    class="panel card panel-{if $d['status'] != 'Active'}danger{else}primary{/if} panel-hovered panel-stacked mb30">
-                    <div class="panel-heading card-header">{$d['fullname']}</div>
+                    class="panel panel-{if $d['status'] != 'Active'}danger{else}primary{/if} panel-hovered panel-stacked mb30">
+                    <div class="panel-heading card-header">{$d['fullname']|escape}</div>
                     <div class="panel-body card-body">
                         <center>
                             <a href="{$app_url}/{$UPLOAD_PATH}{$d['photo']}" target="foto">
                                 <img src="{$app_url}/{$UPLOAD_PATH}{$d['photo']}.thumb.jpg" width="200"
-                                    onerror="this.src='{$app_url}/{$UPLOAD_PATH}/admin.default.png'" class="img-circle rounded-circle img-responsive img-fluid" alt="Foto">
+                                    onerror="this.src='https://www.gravatar.com/avatar/{$d['email']|default:'user@example.com'|md5}?d=mp'" class="img-circle img-responsive img-fluid" alt="Foto">
                             </a>
                         </center><br>
                         <ul class="list-group list-group-unbordered">
@@ -22,7 +22,7 @@
                                 <b>{Lang::T('Phone Number')}</b> <span class="pull-right float-end">{$d['phone']}</span>
                             </li>
                             <li class="list-group-item">
-                                <b>{Lang::T('Email')}</b> <span class="pull-right float-end">{$d['email']}</span>
+                                <b>{Lang::T('Email')}</b> <span class="pull-right float-end">{$d['email']|escape}</span>
                             </li>
                             <li class="list-group-item">
                                 <b>{Lang::T('City')}</b> <span class="pull-right float-end">{$d['city']}</span>
@@ -40,16 +40,16 @@
                     </div>
                     <div class="panel-footer card-footer">
                         <center><a href="{Text::url('settings/users-edit/', $d['id'])}"
-                                class="btn btn-outline-primary btn-block w-100">{Lang::T('Edit')}</a>
-                            <a href="{Text::url('settings/users')}" class="btn btn-link btn-block w-100">{Lang::T('Cancel')}</a>
+                                class="btn btn-info btn-block">{Lang::T('Edit')}</a>
+                            <a href="{Text::url('settings/users')}" class="btn btn-link btn-block">{Lang::T('Cancel')}</a>
                         </center>
                     </div>
                 </div>
             </div>
             {if $d['user_type'] == "Sales" && $d['root'] neq ''}
                 <div class="col-sm-6 col-md-6">
-                    <div class="panel card panel-success">
-                        <div class="panel-heading card-header">Agent - {$agent['fullname']}</div>
+                    <div class="panel panel-success card">
+                        <div class="panel-heading card-header">Agent - {$agent['fullname']|escape}</div>
                         <div class="panel-body card-body">
                             <ul class="list-group list-group-unbordered">
                                 <li class="list-group-item">
@@ -58,7 +58,7 @@
                                 </li>
                                 <li class="list-group-item">
                                     <b>{Lang::T('Email')}</b> <span class="pull-right float-end"><a
-                                            href="mailto:{$agent['email']}">{$agent['email']}</a></span>
+                                            href="mailto:{$agent['email']|escape}">{$agent['email']|escape}</a></span>
                                 </li>
                                 <li class="list-group-item">
                                     <b>{Lang::T('City')}</b> <span class="pull-right float-end">{$agent['city']}</span>

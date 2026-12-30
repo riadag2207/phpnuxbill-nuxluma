@@ -1,22 +1,47 @@
-<div class="box card box-primary box-solid">
+<div class="card nux-home-account">
     <div class="box-header card-header">
-        <h3 class="box-title card-title">{Lang::T('Your Account Information')}</h3>
+        <h3 class="box-title">{Lang::T('Your Account Information')}</h3>
     </div>
-    <div class="table-responsive nux-plan-details">
-        <table class="table table-vcenter nux-customer-details-table mb-0 table-hover nux-data-table" style="margin-bottom: 0px;">
+    <div class="table-responsive nux-home-details">
+        <table class="table table-sm table-vcenter mb-0 nux-home-details-table">
             <tr>
-                <td class="small text-success text-uppercase text-normal fw-normal">{Lang::T('Usernames')}</td>
-                <td class="small mb15 mb-3">{$_user['username']}</td>
+                <td class="small text-success text-uppercase text-normal">{Lang::T('Usernames')}</td>
+                <td class="small mb15">
+                    <div class="input-group">
+                        <input type="text" id="account_username" value="{$_user['username']|escape:'html'}"
+                            class="form-control form-control-sm" readonly aria-label="{Lang::T('Usernames')|escape}"
+                            onclick="this.select()">
+                        <span class="input-group-btn">
+                            <button type="button" class="btn btn-outline-secondary btn-icon btn-sm copy-account-btn"
+                                data-clipboard-text="{$_user['username']|escape:'html'}"
+                                title="{Lang::T('Copy')}">
+                                <i class="ti ti-copy" aria-hidden="true"></i>
+                            </button>
+                        </span>
+                    </div>
+                </td>
             </tr>
             <tr>
-                <td class="small text-success text-uppercase text-normal fw-normal">{Lang::T('Password')}</td>
-                <td class="small mb15 mb-3"><input type="password" value="{$_user['password']}"
-                        style="width:100%; border: 0px;" onmouseleave="this.type = 'password'"
-                        onmouseenter="this.type = 'text'" onclick="this.select()"></td>
+                <td class="small text-success text-uppercase text-normal">{Lang::T('Password')}</td>
+                <td class="small mb15">
+                    <div class="input-group">
+                        <input type="password" id="account_password" value="{$_user['password']|escape:'html'}"
+                            class="form-control form-control-sm"
+                            readonly aria-label="{Lang::T('Password')|escape}" onmouseleave="this.type = 'password'" onmouseenter="this.type = 'text'"
+                            onclick="this.select()">
+                        <span class="input-group-btn">
+                            <button type="button" class="btn btn-outline-secondary btn-icon btn-sm copy-account-btn"
+                                data-clipboard-text="{$_user['password']|escape:'html'}"
+                                title="{Lang::T('Copy')}">
+                                <i class="ti ti-copy" aria-hidden="true"></i>
+                            </button>
+                        </span>
+                    </div>
+                </td>
             </tr>
             <tr>
-                <td class="small text-success text-uppercase text-normal fw-normal">{Lang::T('Service Type')}</td>
-                <td class="small mb15 mb-3">
+                <td class="small text-success text-uppercase text-normal">{Lang::T('Service Type')}</td>
+                <td class="small mb15">
                     {if $_user.service_type == 'Hotspot'}
                         Hotspot
                     {elseif $_user.service_type == 'PPPoE'}
@@ -31,15 +56,19 @@
 
             {if $_c['enable_balance'] == 'yes'}
                 <tr>
-                    <td class="small text-warning text-uppercase text-normal fw-normal">{Lang::T('Yours Balances')}</td>
-                    <td class="small mb15 mb-3 text-bold fw-bold">
+                    <td class="small text-warning text-uppercase text-normal">{Lang::T('Yours Balances')}</td>
+                    <td class="small mb15 text-bold">
                         {Lang::moneyFormat($_user['balance'])}
+                        <a class="btn btn-success btn-xs pull-right float-end"
+                            href="{Text::url('order/balance')}">{Lang::T('Top Up')}</a>
                         {if $_user['auto_renewal'] == 1}
-                            <a class="label badge label-success bg-success text-white pull-right float-end" href="{Text::url('home&renewal=0')}"
+                            <a class="label label-success pull-right badge float-end"
+                                href="{Text::url('home&renewal=0&stoken=', App::getToken())}"
                                 onclick="return ask(this, '{Lang::T('Disable auto renewal?')}')">{Lang::T('Auto Renewal
                                 On')}</a>
                         {else}
-                            <a class="label badge label-danger bg-danger text-white pull-right float-end" href="{Text::url('home&renewal=1')}"
+                            <a class="label label-danger pull-right badge float-end"
+                                href="{Text::url('home&renewal=1&stoken=', App::getToken())}"
                                 onclick="return ask(this, '{Lang::T('Enable auto renewal?')}')">{Lang::T('Auto Renewal
                                 Off')}</a>
                         {/if}
@@ -48,18 +77,25 @@
             {/if}
         </table>
     </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.ClipboardJS) {
+                new ClipboardJS('.copy-account-btn');
+            }
+        });
+    </script>
     {if $abills && count($abills)>0}
         <div class="box-header card-header">
-            <h3 class="box-title card-title">{Lang::T('Additional Billing')}</h3>
+            <h3 class="box-title">{Lang::T('Additional Billing')}</h3>
         </div>
 
-        <div class="table-responsive nux-plan-details">
-            <table class="table table-vcenter nux-customer-details-table mb-0 table-hover nux-data-table" style="margin-bottom: 0px;">
+        <div class="table-responsive nux-home-details">
+            <table class="table table-sm table-vcenter mb-0 nux-home-details-table">
                 {assign var="total" value=0}
                 {foreach $abills as $k => $v}
                     <tr>
-                        <td class="small text-success text-uppercase text-normal fw-normal">{str_replace(' Bill', '', $k)}</td>
-                        <td class="small mb15 mb-3">
+                        <td class="small text-success text-uppercase text-normal">{str_replace(' Bill', '', $k)}</td>
+                        <td class="small mb15">
                             {if strpos($v, ':') === false}
                                 {Lang::moneyFormat($v)}
                                 <sup title="recurring">∞</sup>
@@ -77,8 +113,8 @@
                     </tr>
                 {/foreach}
                 <tr>
-                    <td class="small text-success text-uppercase text-normal fw-normal"><b>{Lang::T('Total')}</b></td>
-                    <td class="small mb15 mb-3"><b>
+                    <td class="small text-success text-uppercase text-normal"><b>{Lang::T('Total')}</b></td>
+                    <td class="small mb15"><b>
                             {if $total==0}
                                 {ucwords(Lang::T('paid off'))}
                             {else}
@@ -87,6 +123,6 @@
                         </b></td>
                 </tr>
             </table>
-        </div> &nbsp;&nbsp;
+        </div>
     {/if}
 </div>

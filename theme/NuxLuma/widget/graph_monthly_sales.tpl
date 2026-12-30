@@ -1,3 +1,4 @@
+{if in_array($_admin['user_type'],['SuperAdmin','Admin', 'Report'])}
 <div class="card nux-chart-card">
     <div class="card-header">
         <div class="nux-chart-heading"><h3 class="card-title">{Lang::T('Total Monthly Sales')}</h3><div class="text-secondary small">{date("Y")}</div></div>
@@ -31,7 +32,7 @@
                 for (var i = 1; i <= 12; i++) {
                     var month = findMonthData(monthlySales, i);
                     labels.push(month ? monthNames[i - 1] : monthNames[i - 1].substring(0, 3));
-                    data.push(month ? month.totalSales : 0);
+                    data.push(month ? Number(month.totalSales) || 0 : 0);
                 }
 
                 var ctx = document.getElementById('salesChart').getContext('2d');
@@ -83,3 +84,4 @@
         {/literal}
     {/if}
 </script>
+{/if}

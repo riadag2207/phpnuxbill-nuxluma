@@ -3,14 +3,14 @@
 <div class="row">
     {if file_exists("$PAGES_PATH/Payment_Info.html")}
         <div class="col-md-6">
-            <div class="panel card panel-warning panel-hovered">
+            <div class="panel panel-warning panel-hovered card">
                 <div class="panel-heading card-header">{Lang::T('Payment Info')}</div>
                 <div class="panel-body card-body">{include file="$PAGES_PATH/Payment_Info.html"}</div>
             </div>
         </div>
     {/if}
     <div class="{if file_exists("$PAGES_PATH/Payment_Info.html")}col-md-6{else}col-md-6 col-md-offset-3{/if}">
-        <div class="panel card panel-success panel-hovered">
+        <div class="panel panel-success panel-hovered card">
             <div class="panel-heading card-header">{Lang::T('Make Payment')}</div>
 
             <div class="panel-body card-body">
@@ -22,10 +22,10 @@
                             <span class="pull-right float-end">{$plan['name_plan']}</span>
                         </li>
 
-                        {if $plan['is_radius'] or $plan['routers']}
+                        {if !$plan['is_radius'] && $plan['routers'] && $plan['routers'] != 'radius'}
                             <li class="list-group-item">
                                 <b>{Lang::T('Location')}</b>
-                                <span class="pull-right float-end">{if $plan['is_radius']}Radius{else}{$plan['routers']}{/if}</span>
+                                <span class="pull-right float-end">{$plan['routers']}</span>
                             </li>
                         {/if}
 
@@ -45,7 +45,7 @@
                                         {Lang::moneyFormat($plan['price_old'])}
                                     </sup>
                                 {/if}
-                                {Lang::moneyFormat($plan['price'])}
+                                {Lang::moneyFormat($sum.price)}
                             </span>
                         </li>
 
@@ -71,11 +71,11 @@
                         </li>
                     </ul>
                 {/if}
-                {if $discount == '' && $plan['type'] neq 'Balance' && $custom == '' && $_c['enable_coupons'] == 'yes'}
+                {if $custom == '' && !$sum.discount && $plan['type'] neq 'Balance' && $_c['enable_coupons'] == 'yes'}
                     <!-- Coupon Code Form -->
                     <form action="{Text::url('order/gateway/')}{$route2}/{$route3}" method="post">
-                        <div class="form-group mb-3 row">
-                            <label class="col-md-4 control-label form-label">{Lang::T('Coupon Code')}</label>
+                        <div class="form-group row">
+                            <label class="col-md-4 control-label">{Lang::T('Coupon Code')}</label>
                             <div class="col-md-8">
                                 <div class="input-group">
                                     <input type="text" class="form-control" name="coupon" id="coupon" maxlength="50"
@@ -93,50 +93,44 @@
                 <center><b>{Lang::T('Summary')}</b></center>
                 <ul class="list-group list-group-unbordered">
 
-                    {if $add_cost != 0}
-                        {foreach $bills as $k => $v}
-                            <li class="list-group-item">
-                                <b>{$k}</b>
-                                <span class="pull-right float-end">{Lang::moneyFormat($v)}</span>
-                            </li>
-                        {/foreach}
-                        <li class="list-group-item">
-                            <b>{Lang::T('Additional Cost')}</b>
-                            <span class="pull-right float-end">{Lang::moneyFormat($add_cost)}</span>
-                        </li>
-                    {/if}
-                    {if $discount}
-                        <li class="list-group-item">
-                            <b>{Lang::T('Discount Applied')}</b>
-                            <span class="pull-right float-end">{Lang::moneyFormat($discount)}</span>
-                        </li>
-                    {/if}
-
-                    {if $amount neq '' && $custom == '1'}
+                    {* $sum: Checkout::total(), which is also what is charged *}
+                    {if $custom == '1'}
                         <li class="list-group-item">
                             <b>{Lang::T('Total')}</b>
                             <span class="pull-right float-end" style="font-size: large; font-weight: bolder;">
                                 {Lang::moneyFormat($amount)}
                             </span>
                         </li>
-                    {elseif $plan['type'] eq 'Balance'}
-                        <li class="list-group-item">
-                            <b>{Lang::T('Total')}</b>
-                            <span class="pull-right float-end" style="font-size: large; font-weight: bolder;">
-                                {Lang::moneyFormat($plan['price'] + $add_cost)}
-                            </span>
-                        </li>
                     {else}
-                        {if $tax}
+                        {if $sum.discount}
+                            <li class="list-group-item">
+                                <b>{Lang::T('Discount Applied')}</b> ({$sum.coupon.code|escape},
+                                <a href="{Text::url('order/gateway/', $route2, '/', $route3, '&nocoupon=1')|escape}">{Lang::T('Remove')}</a>)
+                                <span class="pull-right float-end">-{Lang::moneyFormat($sum.discount)}</span>
+                            </li>
+                        {/if}
+                        {if $sum.add_cost != 0}
+                            {foreach $sum.bills as $k => $v}
+                                <li class="list-group-item">
+                                    <b>{$k|escape}</b>
+                                    <span class="pull-right float-end">{Lang::moneyFormat($v)}</span>
+                                </li>
+                            {/foreach}
+                            <li class="list-group-item">
+                                <b>{Lang::T('Additional Cost')}</b>
+                                <span class="pull-right float-end">{Lang::moneyFormat($sum.add_cost)}</span>
+                            </li>
+                        {/if}
+                        {if $sum.tax > 0}
                             <li class="list-group-item">
                                 <b>{Lang::T('Tax')}</b>
-                                <span class="pull-right float-end">{Lang::moneyFormat($tax)}</span>
+                                <span class="pull-right float-end">{Lang::moneyFormat($sum.tax)}</span>
                             </li>
                         {/if}
                         <li class="list-group-item">
                             <b>{Lang::T('Total')}</b>
                             <span class="pull-right float-end" style="font-size: large; font-weight: bolder;">
-                                {Lang::moneyFormat($plan['price'] + $add_cost + $tax)}
+                                {Lang::moneyFormat($sum.total)}
                             </span>
                         </li>
                     {/if}
@@ -144,17 +138,16 @@
 
                 <!-- Payment Gateway Form -->
                 <form method="post" action="{Text::url('order/buy/')}{$route2}/{$route3}">
-                    <input type="hidden" name="coupon" value="{$discount}">
                     {if $custom == '1' && $amount neq ''}
                         <input type="hidden" name="custom" value="1">
                         <input type="hidden" name="amount" value="{$amount}">
                     {/if}
-                    <div class="form-group mb-3 row">
+                    <div class="form-group row">
                         <label class="col-md-4">{Lang::T('Payment Gateway')}</label>
                         <div class="col-md-8">
-                            <select name="gateway" id="gateway" class="form-control form-select">
-                                {if $_c['enable_balance'] neq 'no' && $plan['type'] neq 'Balance' && $custom == '' &&
-                                $_user['balance'] >= $plan['price'] + $add_cost + $tax}
+                            <select name="gateway" id="gateway" class="form-control">
+                                {if $_c['enable_balance'] neq 'no' && $custom == '' && $plan['type'] neq 'Balance' &&
+                                $_user['balance'] >= $sum.total}
                                 <option value="balance">{Lang::T('Balance')} {Lang::moneyFormat($_user['balance'])}
                                 </option>
                                 {/if}

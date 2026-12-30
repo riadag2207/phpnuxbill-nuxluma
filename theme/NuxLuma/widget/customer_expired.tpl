@@ -30,20 +30,20 @@
                     <tr>
                         <td><a href="{Text::url('customers/view/',$expired['id'])}">
                                 {if $cookie['expdef'] == 'fullname'}
-                                    {$expired['fullname']}
+                                    {$expired['fullname']|escape:'html'}
                                 {elseif $cookie['expdef'] == 'phone'}
-                                    {$expired['phonenumber']}
+                                    {$expired['phonenumber']|escape:'html'}
                                 {elseif $cookie['expdef'] == 'email'}
-                                    {$expired['email']}
+                                    {$expired['email']|escape:'html'}
                                 {else}
-                                    {$expired['username']}
+                                    {$expired['username']|escape:'html'}
                                 {/if}
                             </a></td>
                         <td><small data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" data-bs-placement="top"
-                                title="{Lang::dateAndTimeFormat($expired['recharged_on'],$expired['recharged_time'])}">{Lang::timeElapsed($rem_started)}</small>
+                                title="{Lang::dateAndTimeFormat($expired['recharged_on'],$expired['recharged_time'])|escape:'html'}">{Lang::timeElapsed($rem_started)}</small>
                             /
                             <span data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" data-bs-placement="top"
-                                title="{Lang::dateAndTimeFormat($expired['expiration'],$expired['time'])}">{Lang::timeElapsed($rem_exp)}</span>
+                                title="{Lang::dateAndTimeFormat($expired['expiration'],$expired['time'])|escape:'html'}">{Lang::timeElapsed($rem_exp)}</span>
                         </td>
                         <td>{$expired['namebp']|escape:'html'}</td>
                         <td>{$expired['routers']|escape:'html'}</td>

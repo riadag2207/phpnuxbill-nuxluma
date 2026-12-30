@@ -5,7 +5,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{$_title} - {$_c['CompanyName']}</title>
-    <link rel="shortcut icon" href="{$app_url}/ui/ui/images/logo.png" type="image/x-icon" />
+    <link rel="icon" href="{$_favicon|escape}" />
+<link rel="apple-touch-icon" href="{$_apple_touch_icon|escape}" />
+<link rel="manifest" href="{$_manifest_admin|escape}" />
+{include file="theme-color.tpl"}
+{include file="sw-register.tpl"}
 
     <script>
         var appUrl = '{$app_url}';
@@ -26,12 +30,17 @@
     <link rel="stylesheet" href="{$app_url}/ui/ui/styles/select2.min.css">
     <link rel="stylesheet" href="{$_theme|escape}/assets/summernote-bs5.min.css">
     <link rel="stylesheet" href="{$_theme|escape}/assets/icons/tabler-icons.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/portal.css?v=12">
+    <link rel="stylesheet" href="{$_theme|escape}/assets/portal.css?v=2.0.3">
+    <link rel="stylesheet" href="{$_theme|escape}/assets/ultimate-components.css?v=2.0.5">
+    <link rel="stylesheet" href="{$app_url}/ui/ui/styles/fontawesome.css">
     <link rel="stylesheet" href="{$_theme|escape}/assets/motion.css?v=1">
     <link rel="stylesheet" href="{$_theme|escape}/assets/network-map.css?v=17.2">
+    <link rel="stylesheet" href="{$_theme|escape}/assets/marketplace.css?v=2.0.7">
+    <link rel="stylesheet" href="{$_theme|escape}/assets/dashboard-ultimate.css?v=2.0.2">
+    {if $nuxClassicDashboard|default:false}<link rel="stylesheet" href="{$_theme|escape}/assets/dashboard-classic.css?v=2.0.6">{/if}
     <script src="{$app_url}/ui/ui/scripts/jquery.min.js"></script>
     <script src="{$_theme|escape}/assets/tabler.min.js"></script>
-    <script src="{$_theme|escape}/assets/portal.js?v=10"></script>
+    <script src="{$_theme|escape}/assets/portal.js?v=11"></script>
     <script src="{$_theme|escape}/assets/motion.js?v=1" defer></script>
 {if isset($xheader)}
     {$xheader}
@@ -45,19 +54,19 @@
           <button class="btn btn-icon btn-ghost-secondary d-lg-none nux-horizontal-toggler" id="nuxSidebarToggle" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu" aria-expanded="false" aria-label="{Lang::T('Menu')}"><i class="ti ti-menu-2" aria-hidden="true"></i></button><a class="navbar-brand nux-horizontal-brand" href="{Text::url('dashboard')}"><span class="nux-brand-mark"><i class="ti ti-wifi" aria-hidden="true"></i></span><span>{$_c['CompanyName']|escape:'html'}</span></a>
           <ul class="navbar-nav flex-row align-items-center ms-auto nux-actions">
                         <li class="nav-item">
-                            <button id="openSearch" type="button" class="search" data-bs-toggle="modal" data-bs-target="#searchOverlay" aria-label="{Lang::T('Search Users')}" title="{Lang::T('Search Users')}"><i class="ti ti-search" aria-hidden="true"></i></button>
+                            <button id="openSearch" type="button" class="search" data-bs-toggle="modal" data-bs-target="#searchOverlay" aria-label="{Lang::T('Search customers, routers, plans...')}" title="{Lang::T('Search customers, routers, plans...')}"><i class="ti ti-search" aria-hidden="true"></i></button>
                         </li>
                         <div id="searchOverlay" class="modal modal-blur fade nux-search-modal" tabindex="-1" aria-labelledby="nux-search-title" aria-hidden="true">
                             <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document">
                                 <div class="modal-content">
                                     <div class="modal-header">
-                                        <h3 id="nux-search-title" class="modal-title">{Lang::T('Search Users')}</h3>
+                                        <h3 id="nux-search-title" class="modal-title">{Lang::T('Search customers, routers, plans...')}</h3>
                                         <button type="button" id="closeSearch" class="btn-close" data-bs-dismiss="modal" aria-label="{Lang::T('Close')}"></button>
                                     </div>
                                     <div class="modal-body">
                                         <div class="input-icon">
                                             <span class="input-icon-addon"><i class="ti ti-search" aria-hidden="true"></i></span>
-                                            <input type="search" id="searchTerm" class="form-control" placeholder="{Lang::T('Search Users')}" aria-label="{Lang::T('Search Users')}" autocomplete="off">
+                                            <input type="search" id="searchTerm" class="form-control" placeholder="{Lang::T('Search customers, routers, plans...')}" aria-label="{Lang::T('Search customers, routers, plans...')}" autocomplete="off">
                                         </div>
                                         <div id="searchResults" class="nux-search-results" aria-live="polite" data-empty="{Lang::T('No users found.')}" data-hint="{Lang::T('Please enter a search term.')}" data-error="{Lang::T('Unable to load results')}"></div>
                                     </div>
@@ -70,7 +79,9 @@
                                 <i class="toggle-icon" id="toggleIcon">🌜</i>
                             </a>
                         </li>
-                        <li class="nav-item dropdown user user-menu nux-account-menu">
+                        {if in_array($_admin['user_type'],['SuperAdmin','Admin'])}<li class="nav-item"><a class="nav-link" href="{Text::url('settings/notifications')}" title="{Lang::T('Notifications')}" aria-label="{Lang::T('Notifications')}"><i class="ti ti-bell" aria-hidden="true"></i></a></li>{/if}
+{include file="admin/lang-switch.tpl" ls_size=20 ls_wrap=false}
+<li class="nav-item dropdown user user-menu nux-account-menu">
                             <a href="#" class="nav-link dropdown-toggle nux-account-trigger" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{Lang::T('My Account')}">
                                 <span class="avatar avatar-sm nux-account-avatar" aria-hidden="true"><i class="ti ti-user"></i>{if $_admin['photo']|default:'' ne ''}<img src="{$app_url|escape}/{$UPLOAD_PATH|escape}{$_admin['photo']|escape}.thumb.jpg" alt="" onerror="this.hidden=true">{/if}</span>
                                 <span class="nux-account-trigger-name">{$_admin['fullname']|escape:'html'}</span>
@@ -152,6 +163,9 @@
                     </li>
                     {/if}
                     {$_MENU_AFTER_SERVICES}
+{if in_array($_admin['user_type'],['SuperAdmin','Admin']) && $_c['enable_balance'] eq 'yes'}
+<li {if $_routes[0] eq 'referrals' && $_routes[1] eq 'list'}class="active"{/if}><a class="nav-link" href="{Text::url('referrals/list')}"><i class="ti ti-affiliate" aria-hidden="true"></i>{Lang::T('Referrals')}</a></li>
+{/if}
                     {if in_array($_admin['user_type'],['SuperAdmin','Admin'])}
                     <li class="{if $_system_menu eq 'services'}active{/if} treeview">
                         <a class="nav-link" href="#">
@@ -232,7 +246,9 @@
                         <ul class="treeview-menu">
                             <li {if $_routes[0] eq 'radius' and $_routes[1] eq 'nas-list' }class="active" {/if}><a class="nav-link"
                                     href="{Text::url('radius/nas-list')}">{Lang::T('Radius NAS')}</a></li>
-                            {$_MENU_RADIUS}
+                            
+<li {if $_routes[0] eq 'radius' && $_routes[1] eq 'pppoe-accounts'}class="active"{/if}><a class="nav-link" href="{Text::url('radius/pppoe-accounts')}">{Lang::T('PPPoE accounts')}</a></li>
+{$_MENU_RADIUS}
                         </ul>
                     </li>
                     {/if}
@@ -258,7 +274,9 @@
                                     href="{Text::url('reports/activation')}">{Lang::T('Activation History')}</a></li>
                            {* <li {if $_routes[0] eq 'invoices' }class="active" {/if}><a class="nav-link"
                                     href="{Text::url('invoices')}">{Lang::T('Invoices')}</a></li> *}
-                            {$_MENU_REPORTS}
+                            
+<li {if $_routes[0] eq 'reports' && $_routes[1] eq 'data-usage'}class="active"{/if}><a class="nav-link" href="{Text::url('reports/data-usage')}">{Lang::T('Data Usage')}</a></li>
+{$_MENU_REPORTS}
                         </ul>
                     </li>
                     {$_MENU_AFTER_REPORTS}
@@ -294,10 +312,12 @@
                                     href="{Text::url('settings/miscellaneous')}">{Lang::T('Miscellaneous')}</a></li>
                             <li {if $_routes[1] eq 'maintenance' }class="active" {/if}><a class="nav-link"
                                     href="{Text::url('settings/maintenance')}">{Lang::T('Maintenance Mode')}</a></li>
+<li {if $_routes[0] eq 'settings' && $_routes[1] eq 'redis'}class="active"{/if}><a class="nav-link" href="{Text::url('settings/redis')}">{Lang::T('Redis Cache')}</a></li>
+
                             <li {if $_routes[0] eq 'widgets' }class="active" {/if}><a class="nav-link"
                                     href="{Text::url('widgets')}">{Lang::T('Widgets')}</a></li>
                             <li {if $_routes[1] eq 'notifications' }class="active" {/if}><a class="nav-link"
-                                    href="{Text::url('settings/notifications')}">{Lang::T('User Notification')}</a></li>
+                                    href="{Text::url('settings/notifications')}">{Lang::T('Notifications')}</a></li>
                             <li {if $_routes[1] eq 'devices' }class="active" {/if}><a class="nav-link"
                                     href="{Text::url('settings/devices')}">{Lang::T('Devices')}</a></li>
                             {/if}
@@ -316,7 +336,7 @@
                             {$_MENU_SETTINGS}
                             <li {if $_routes[0] eq 'pluginmanager' }class="active" {/if}>
                                 <a class="nav-link" href="{Text::url('pluginmanager')}"><i class="glyphicon glyphicon-tasks ti ti-list-details"></i>
-                                    {Lang::T('Plugin Manager')}</a>
+                                    {Lang::T('Plugin Manager (Legacy)')}</a>
                             </li>
                             {/if}
                         </ul></div>
@@ -376,7 +396,9 @@
                             {/if}
                             <li {if $_routes[1] eq 'message' }class="active" {/if}><a class="nav-link"
                                     href="{Text::url('logs/message')}">Message</a></li>
-                            {$_MENU_LOGS}
+                            
+<li {if $_routes[0] eq 'logs' && $_routes[1] eq 'radius-rest'}class="active"{/if}><a class="nav-link" href="{Text::url('logs/radius-rest')}">{Lang::T('Radius REST')}</a></li>
+{$_MENU_LOGS}
                         </ul>
                     </li>
                     {/if}
@@ -411,7 +433,7 @@
 
       <script>window.nuxTablerInitNavigation && window.nuxTablerInitNavigation(document.querySelector(".nux-topbar"));</script>
       <div class="page-header d-print-none">
-        <div class="container-xl"><div class="row g-2 align-items-center"><div class="col">{if $_system_menu eq 'dashboard'}<div class="page-pretitle">{if $_c['language'] eq 'indonesia'}Ringkasan{else}Overview{/if}</div>{/if}<h1 class="page-title">{$_title|escape:'html'}</h1></div></div></div>
+        <div class="container-xl"><div class="row g-2 align-items-center"><div class="col">{if $_system_menu eq 'dashboard' && !($nuxClassicDashboard|default:false)}<div class="page-pretitle">{if $_c['language'] eq 'indonesia'}Ringkasan{else}Overview{/if}</div>{/if}<h1 class="page-title">{$_title|escape:'html'}</h1></div>{if $nuxClassicDashboard|default:false}<div class="col-auto"><div class="dash-toolbar nux-classic-toolbar"><a href="{Text::url('dashboard')}&refresh=1" class="btn btn-outline-primary btn-sm" title="{Lang::T('Refresh Data')|escape}"><i class="ti ti-refresh" aria-hidden="true"></i><span>{Lang::T('Refresh')}</span></a>{include file="admin/dash-arrange.tpl" kind="widgets" btn="btn btn-outline-secondary btn-sm"}</div></div>{/if}</div></div>
       </div>
       <section class="page-body" data-nux-motion-content><div class="container-xl">
         {if $_c['maintenance_mode'] == 1}

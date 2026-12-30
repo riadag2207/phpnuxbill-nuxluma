@@ -1,44 +1,27 @@
 {include file="customer/header.tpl"}
 <!-- user-orderPlan -->
-<div class="row nux-price-page"><div class="col-12"><div class="mb-3 text-secondary">{Lang::T('Order Internet Package')}</div>
+<div class="nux-order-plans">
+    <div>
+        <p class="text-secondary">{Lang::T('Order Internet Package')}</p>
         {if $_c['radius_enable']}
             {if $_user['service_type'] == 'PPPoE'}
                 {if Lang::arrayCount($radius_pppoe)>0}
                     <ol class="breadcrumb">
-                        <li>{if $_c['radius_plan']==''}Radius Plan{else}{$_c['radius_plan']}{/if}</li>
+                        {if Package::plansLabel()}<li>{Package::plansLabel()|escape}</li>{/if}
                         <li>{if $_c['pppoe_plan']==''}PPPOE Plan{else}{$_c['pppoe_plan']}{/if}</li>
                     </ol>
                     <div class="nux-price-grid">
                         {foreach $radius_pppoe as $plan}
                             <div class="nux-price-col">
-                                <div class="card nux-price-card">
-                                    <div class="card-body nux-price-hero"><h3 class="card-title">{$plan['name_plan']}</h3><div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}
-                                                            {if !empty($plan['price_old'])}
-                                                                <sup
-                                                                    style="text-decoration: line-through; color: red">{Lang::moneyFormat($plan['price_old'])}</sup>
-                                                            {/if}
-                                                        </div><span class="badge bg-blue-lt text-blue"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']} {$plan['validity_unit']}</span></div>
-                                    <div class="nux-price-details">
-                                        <div>
-                                            <table class="table table-vcenter table-hover nux-data-table">
-                                                <tbody>
-                                                    <tr>
-                                                        <td>{Lang::T('Type')}</td>
-                                                        <td>{$plan['type']}</td>
-                                                    </tr>
-                                                    {if $_c['show_bandwidth_plan'] == 'yes'}
-                                                        <tr>
-                                                            <td>{Lang::T('Bandwidth')}</td>
-                                                            <td api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']}"></td>
-                                                        </tr>
-                                                    {/if}
-                                                    
-                                                    
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                    <div class="card-footer nux-price-actions">
+                                
+<div class="card nux-price-card">
+ <div class="card-body nux-price-hero">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2"><h3 class="card-title">{$plan['name_plan']|escape:'html'}</h3><span class="badge bg-blue-lt text-blue">{$plan['type']|escape:'html'}</span></div>
+  <div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}{if !empty($plan['price_old'])}<sup class="text-secondary"><del>{Lang::moneyFormat($plan['price_old'])}</del></sup>{/if}</div>
+  <div class="text-secondary small"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']|escape:'html'} {$plan['validity_unit']|escape:'html'}</div>
+  {if $_c['show_bandwidth_plan'] == 'yes'}<div class="nux-price-bandwidth mt-2"><span class="text-secondary">{Lang::T('Bandwidth')}</span><strong api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']|escape:'url'}"></strong></div>{/if}
+ </div>
+ <div class="card-footer nux-price-actions">
                                         <a href="{Text::url('order/gateway/radius/',$plan['id'],'&stoken=',App::getToken())}"
                                             onclick="return ask(this, '{Lang::T('Buy this? your active package will be overwrite')}')"
                                             class="btn btn-primary w-100">{Lang::T('Buy')}</a>
@@ -56,40 +39,21 @@
             {elseif $_user['service_type'] == 'Hotspot'}
                 {if Lang::arrayCount($radius_hotspot)>0}
                     <ol class="breadcrumb">
-                        <li>{if $_c['radius_plan']==''}Radius Plan{else}{$_c['radius_plan']}{/if}</li>
+                        {if Package::plansLabel()}<li>{Package::plansLabel()|escape}</li>{/if}
                         <li>{if $_c['hotspot_plan']==''}Hotspot Plan{else}{$_c['hotspot_plan']}{/if}</li>
                     </ol>
                     <div class="nux-price-grid">
                         {foreach $radius_hotspot as $plan}
                             <div class="nux-price-col">
-                                <div class="card nux-price-card">
-                                    <div class="card-body nux-price-hero"><h3 class="card-title">{$plan['name_plan']}</h3><div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}
-                                                            {if !empty($plan['price_old'])}
-                                                                <sup
-                                                                    style="text-decoration: line-through; color: red">{Lang::moneyFormat($plan['price_old'])}</sup>
-                                                            {/if}
-                                                        </div><span class="badge bg-blue-lt text-blue"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']} {$plan['validity_unit']}</span></div>
-                                    <div class="nux-price-details">
-                                        <div>
-                                            <table class="table table-vcenter table-hover nux-data-table">
-                                                <tbody>
-                                                    <tr>
-                                                        <td>{Lang::T('Type')}</td>
-                                                        <td>{$plan['type']}</td>
-                                                    </tr>
-                                                    {if $_c['show_bandwidth_plan'] == 'yes'}
-                                                        <tr>
-                                                            <td>{Lang::T('Bandwidth')}</td>
-                                                            <td api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']}"></td>
-                                                        </tr>
-                                                    {/if}
-                                                    
-                                                    
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                    <div class="card-footer nux-price-actions">
+                                
+<div class="card nux-price-card">
+ <div class="card-body nux-price-hero">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2"><h3 class="card-title">{$plan['name_plan']|escape:'html'}</h3><span class="badge bg-blue-lt text-blue">{$plan['type']|escape:'html'}</span></div>
+  <div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}{if !empty($plan['price_old'])}<sup class="text-secondary"><del>{Lang::moneyFormat($plan['price_old'])}</del></sup>{/if}</div>
+  <div class="text-secondary small"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']|escape:'html'} {$plan['validity_unit']|escape:'html'}</div>
+  {if $_c['show_bandwidth_plan'] == 'yes'}<div class="nux-price-bandwidth mt-2"><span class="text-secondary">{Lang::T('Bandwidth')}</span><strong api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']|escape:'url'}"></strong></div>{/if}
+ </div>
+ <div class="card-footer nux-price-actions">
                                         <a href="{Text::url('order/gateway/radius/',$plan['id'],'&stoken=',App::getToken())}"
                                             onclick="return ask(this, '{Lang::T('Buy this? your active package will be overwrite')}')"
                                             class="btn btn-primary w-100">{Lang::T('Buy')}</a>
@@ -107,41 +71,22 @@
                 {elseif $_user['service_type'] == 'Others' || $_user['service_type'] == '' && (Lang::arrayCount($radius_pppoe)>0
                                                                                                                     || Lang::arrayCount($radius_hotspot)>0)}
                 <ol class="breadcrumb">
-                    <li>{if $_c['radius_plan']==''}Radius Plan{else}{$_c['radius_plan']}{/if}</li>
+                    {if Package::plansLabel()}<li>{Package::plansLabel()|escape}</li>{/if}
                     <li>{if $_c['pppoe_plan']==''}PPPOE Plan{else}{$_c['pppoe_plan']}{/if}</li>
                 </ol>
                 {if Lang::arrayCount($radius_pppoe)>0}
                     <div class="nux-price-grid">
                         {foreach $radius_pppoe as $plan}
                             <div class="nux-price-col">
-                                <div class="card nux-price-card">
-                                    <div class="card-body nux-price-hero"><h3 class="card-title">{$plan['name_plan']}</h3><div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}
-                                                            {if !empty($plan['price_old'])}
-                                                                <sup
-                                                                    style="text-decoration: line-through; color: red">{Lang::moneyFormat($plan['price_old'])}</sup>
-                                                            {/if}
-                                                        </div><span class="badge bg-blue-lt text-blue"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']} {$plan['validity_unit']}</span></div>
-                                    <div class="nux-price-details">
-                                        <div>
-                                            <table class="table table-vcenter table-hover nux-data-table">
-                                                <tbody>
-                                                    <tr>
-                                                        <td>{Lang::T('Type')}</td>
-                                                        <td>{$plan['type']}</td>
-                                                    </tr>
-                                                    {if $_c['show_bandwidth_plan'] == 'yes'}
-                                                        <tr>
-                                                            <td>{Lang::T('Bandwidth')}</td>
-                                                            <td api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']}"></td>
-                                                        </tr>
-                                                    {/if}
-                                                    
-                                                    
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                    <div class="card-footer nux-price-actions">
+                                
+<div class="card nux-price-card">
+ <div class="card-body nux-price-hero">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2"><h3 class="card-title">{$plan['name_plan']|escape:'html'}</h3><span class="badge bg-blue-lt text-blue">{$plan['type']|escape:'html'}</span></div>
+  <div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}{if !empty($plan['price_old'])}<sup class="text-secondary"><del>{Lang::moneyFormat($plan['price_old'])}</del></sup>{/if}</div>
+  <div class="text-secondary small"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']|escape:'html'} {$plan['validity_unit']|escape:'html'}</div>
+  {if $_c['show_bandwidth_plan'] == 'yes'}<div class="nux-price-bandwidth mt-2"><span class="text-secondary">{Lang::T('Bandwidth')}</span><strong api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']|escape:'url'}"></strong></div>{/if}
+ </div>
+ <div class="card-footer nux-price-actions">
                                         <a href="{Text::url('order/gateway/pppoe/',$plan['id'],'&stoken=',App::getToken())}"
                                             onclick="return ask(this, '{Lang::T('Buy this? your active package will be overwritten')}')"
                                             class="btn btn-primary w-100">{Lang::T('Buy')}</a>
@@ -158,40 +103,21 @@
                 {/if}
                 {if Lang::arrayCount($radius_hotspot)>0}
                     <ol class="breadcrumb">
-                        <li>{if $_c['radius_plan']==''}Radius Plan{else}{$_c['radius_plan']}{/if}</li>
+                        {if Package::plansLabel()}<li>{Package::plansLabel()|escape}</li>{/if}
                         <li>{if $_c['hotspot_plan']==''}Hotspot Plan{else}{$_c['hotspot_plan']}{/if}</li>
                     </ol>
                     <div class="nux-price-grid">
                         {foreach $radius_hotspot as $plan}
                             <div class="nux-price-col">
-                                <div class="card nux-price-card">
-                                    <div class="card-body nux-price-hero"><h3 class="card-title">{$plan['name_plan']}</h3><div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}
-                                                            {if !empty($plan['price_old'])}
-                                                                <sup
-                                                                    style="text-decoration: line-through; color: red">{Lang::moneyFormat($plan['price_old'])}</sup>
-                                                            {/if}
-                                                        </div><span class="badge bg-blue-lt text-blue"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']} {$plan['validity_unit']}</span></div>
-                                    <div class="nux-price-details">
-                                        <div>
-                                            <table class="table table-vcenter table-hover nux-data-table">
-                                                <tbody>
-                                                    <tr>
-                                                        <td>{Lang::T('Type')}</td>
-                                                        <td>{$plan['type']}</td>
-                                                    </tr>
-                                                    {if $_c['show_bandwidth_plan'] == 'yes'}
-                                                        <tr>
-                                                            <td>{Lang::T('Bandwidth')}</td>
-                                                            <td api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']}"></td>
-                                                        </tr>
-                                                    {/if}
-                                                    
-                                                    
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                    <div class="card-footer nux-price-actions">
+                                
+<div class="card nux-price-card">
+ <div class="card-body nux-price-hero">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2"><h3 class="card-title">{$plan['name_plan']|escape:'html'}</h3><span class="badge bg-blue-lt text-blue">{$plan['type']|escape:'html'}</span></div>
+  <div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}{if !empty($plan['price_old'])}<sup class="text-secondary"><del>{Lang::moneyFormat($plan['price_old'])}</del></sup>{/if}</div>
+  <div class="text-secondary small"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']|escape:'html'} {$plan['validity_unit']|escape:'html'}</div>
+  {if $_c['show_bandwidth_plan'] == 'yes'}<div class="nux-price-bandwidth mt-2"><span class="text-secondary">{Lang::T('Bandwidth')}</span><strong api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']|escape:'url'}"></strong></div>{/if}
+ </div>
+ <div class="card-footer nux-price-actions">
                                         <a href="{Text::url('order/gateway/hotspot/',$plan['id'],'&stoken=',App::getToken())}"
                                             onclick="return ask(this, '{Lang::T('Buy this? your active package will be overwritten')}')"
                                             class="btn btn-primary w-100">{Lang::T('Buy')}</a>
@@ -214,48 +140,28 @@
                                                                                                                 $router['name']) || Validator::isRouterHasPlan($plans_vpn,
                                                                                                                 $router['name'])}
             <div class="card nux-price-section">
-                <div class="card-header nux-price-location fw-semibold">{$router['name']}</div>
+                <div class="card-header nux-price-location fw-semibold">{$router['name']|escape:'html'}</div>
                 {if $router['description'] != ''}
                     <div class="box-body card-body">
-                        {$router['description']}
+                        {$router['description']|escape:'html'}
                     </div>
                 {/if}
                 {if $_user['service_type'] == 'Hotspot' && Validator::countRouterPlan($plans_hotspot, $router['name'])>0}
                     <div class="card-header nux-price-section-heading fw-semibold">{if $_c['hotspot_plan']==''}Hotspot Plan{else}{$_c['hotspot_plan']}{/if}
                     </div>
-                    <div class="card-body nux-price-grid">
+                    <div class="nux-price-grid">
                         {foreach $plans_hotspot as $plan}
                             {if $router['name'] eq $plan['routers']}
                                 <div class="nux-price-col">
-                                    <div class="card nux-price-card">
-                                        <div class="card-body nux-price-hero"><h3 class="card-title">{$plan['name_plan']}</h3><div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}
-                                                                {if !empty($plan['price_old'])}
-                                                                    <sup
-                                                                        style="text-decoration: line-through; color: red">{Lang::moneyFormat($plan['price_old'])}</sup>
-                                                                {/if}
-                                                            </div><span class="badge bg-blue-lt text-blue"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']} {$plan['validity_unit']}</span></div>
-                                        <div class="nux-price-details">
-                                            <div>
-                                                <table class="table table-vcenter table-hover nux-data-table">
-                                                    <tbody>
-                                                        <tr>
-                                                            <td>{Lang::T('Type')}</td>
-                                                            <td>{$plan['type']}</td>
-                                                        </tr>
-                                                        {if $_c['show_bandwidth_plan'] == 'yes'}
-                                                            <tr>
-                                                                <td>{Lang::T('Bandwidth')}</td>
-                                                                <td api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']}">
-                                                                </td>
-                                                            </tr>
-                                                        {/if}
-                                                        
-                                                        
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                        <div class="card-footer nux-price-actions">
+                                    
+<div class="card nux-price-card">
+ <div class="card-body nux-price-hero">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2"><h3 class="card-title">{$plan['name_plan']|escape:'html'}</h3><span class="badge bg-blue-lt text-blue">{$plan['type']|escape:'html'}</span></div>
+  <div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}{if !empty($plan['price_old'])}<sup class="text-secondary"><del>{Lang::moneyFormat($plan['price_old'])}</del></sup>{/if}</div>
+  <div class="text-secondary small"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']|escape:'html'} {$plan['validity_unit']|escape:'html'}</div>
+  {if $_c['show_bandwidth_plan'] == 'yes'}<div class="nux-price-bandwidth mt-2"><span class="text-secondary">{Lang::T('Bandwidth')}</span><strong api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']|escape:'url'}"></strong></div>{/if}
+ </div>
+ <div class="card-footer nux-price-actions">
                                             <a href="{Text::url('order/gateway/', $router['id'],'/',$plan['id'], '&stoken=', App::getToken())}"
                                                 onclick="return ask(this, '{Lang::T('Buy this? your active package will be overwrite')}')"
                                                 class="btn btn-primary w-100">{Lang::T('Buy')}</a>
@@ -273,39 +179,19 @@
                 {/if}
                 {if $_user['service_type'] == 'PPPoE' && Validator::countRouterPlan($plans_pppoe,$router['name'])>0}
                     <div class="card-header nux-price-section-heading fw-semibold">{if $_c['pppoe_plan']==''}PPPOE Plan{else}{$_c['pppoe_plan']}{/if}</div>
-                    <div class="card-body nux-price-grid">
+                    <div class="nux-price-grid">
                         {foreach $plans_pppoe as $plan}
                             {if $router['name'] eq $plan['routers']}
                                 <div class="nux-price-col">
-                                    <div class="card nux-price-card">
-                                        <div class="card-body nux-price-hero"><h3 class="card-title">{$plan['name_plan']}</h3><div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}
-                                                                {if !empty($plan['price_old'])}
-                                                                    <sup
-                                                                        style="text-decoration: line-through; color: red">{Lang::moneyFormat($plan['price_old'])}</sup>
-                                                                {/if}
-                                                            </div><span class="badge bg-blue-lt text-blue"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']} {$plan['validity_unit']}</span></div>
-                                        <div class="nux-price-details">
-                                            <div>
-                                                <table class="table table-vcenter table-hover nux-data-table">
-                                                    <tbody>
-                                                        <tr>
-                                                            <td>{Lang::T('Type')}</td>
-                                                            <td>{$plan['type']}</td>
-                                                        </tr>
-                                                        {if $_c['show_bandwidth_plan'] == 'yes'}
-                                                            <tr>
-                                                                <td>{Lang::T('Bandwidth')}</td>
-                                                                <td api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']}">
-                                                                </td>
-                                                            </tr>
-                                                        {/if}
-                                                        
-                                                        
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                        <div class="card-footer nux-price-actions">
+                                    
+<div class="card nux-price-card">
+ <div class="card-body nux-price-hero">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2"><h3 class="card-title">{$plan['name_plan']|escape:'html'}</h3><span class="badge bg-blue-lt text-blue">{$plan['type']|escape:'html'}</span></div>
+  <div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}{if !empty($plan['price_old'])}<sup class="text-secondary"><del>{Lang::moneyFormat($plan['price_old'])}</del></sup>{/if}</div>
+  <div class="text-secondary small"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']|escape:'html'} {$plan['validity_unit']|escape:'html'}</div>
+  {if $_c['show_bandwidth_plan'] == 'yes'}<div class="nux-price-bandwidth mt-2"><span class="text-secondary">{Lang::T('Bandwidth')}</span><strong api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']|escape:'url'}"></strong></div>{/if}
+ </div>
+ <div class="card-footer nux-price-actions">
                                             <a href="{Text::url('order/gateway/', $router['id'], '/', $plan['id'], '&stoken=', App::getToken())}"
                                                 onclick="return ask(this, '{Lang::T('Buy this? your active package will be overwrite')}')"
                                                 class="btn btn-primary w-100">{Lang::T('Buy')}</a>
@@ -323,39 +209,19 @@
                 {/if}
                 {if $_user['service_type'] == 'VPN' && Validator::countRouterPlan($plans_vpn,$router['name'])>0}
                     <div class="card-header nux-price-section-heading fw-semibold">{if $_c['vpn_plan']==''}VPN Plan{else}{$_c['vpn_plan']}{/if}</div>
-                    <div class="card-body nux-price-grid">
+                    <div class="nux-price-grid">
                         {foreach $plans_vpn as $plan}
                             {if $router['name'] eq $plan['routers']}
                                 <div class="nux-price-col">
-                                    <div class="card nux-price-card">
-                                        <div class="card-body nux-price-hero"><h3 class="card-title">{$plan['name_plan']}</h3><div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}
-                                                                {if !empty($plan['price_old'])}
-                                                                    <sup
-                                                                        style="text-decoration: line-through; color: red">{Lang::moneyFormat($plan['price_old'])}</sup>
-                                                                {/if}
-                                                            </div><span class="badge bg-blue-lt text-blue"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']} {$plan['validity_unit']}</span></div>
-                                        <div class="nux-price-details">
-                                            <div>
-                                                <table class="table table-vcenter table-hover nux-data-table">
-                                                    <tbody>
-                                                        <tr>
-                                                            <td>{Lang::T('Type')}</td>
-                                                            <td>{$plan['type']}</td>
-                                                        </tr>
-                                                        {if $_c['show_bandwidth_plan'] == 'yes'}
-                                                            <tr>
-                                                                <td>{Lang::T('Bandwidth')}</td>
-                                                                <td api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']}">
-                                                                </td>
-                                                            </tr>
-                                                        {/if}
-                                                        
-                                                        
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                        <div class="card-footer nux-price-actions">
+                                    
+<div class="card nux-price-card">
+ <div class="card-body nux-price-hero">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2"><h3 class="card-title">{$plan['name_plan']|escape:'html'}</h3><span class="badge bg-blue-lt text-blue">{$plan['type']|escape:'html'}</span></div>
+  <div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}{if !empty($plan['price_old'])}<sup class="text-secondary"><del>{Lang::moneyFormat($plan['price_old'])}</del></sup>{/if}</div>
+  <div class="text-secondary small"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']|escape:'html'} {$plan['validity_unit']|escape:'html'}</div>
+  {if $_c['show_bandwidth_plan'] == 'yes'}<div class="nux-price-bandwidth mt-2"><span class="text-secondary">{Lang::T('Bandwidth')}</span><strong api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']|escape:'url'}"></strong></div>{/if}
+ </div>
+ <div class="card-footer nux-price-actions">
                                             <a href="{Text::url('order/gateway/',$router['id'],'/',$plan['id'],'&stoken=', App::getToken())}"
                                                 onclick="return ask(this, '{Lang::T('Buy this? your active package will be overwrite')}')"
                                                 class="btn btn-primary w-100">{Lang::T('Buy')}</a>
@@ -377,39 +243,19 @@
                                                             $router['name'])>0)}
                 <div class="card-header nux-price-section-heading fw-semibold">{if $_c['hotspot_plan']==''}Hotspot Plan{else}{$_c['hotspot_plan']}{/if}
                 </div>
-                <div class="card-body nux-price-grid">
+                <div class="nux-price-grid">
                     {foreach $plans_hotspot as $plan}
                         {if $router['name'] eq $plan['routers']}
                             <div class="nux-price-col">
-                                <div class="card nux-price-card">
-                                    <div class="card-body nux-price-hero"><h3 class="card-title">{$plan['name_plan']}</h3><div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}
-                                                            {if !empty($plan['price_old'])}
-                                                                <sup
-                                                                    style="text-decoration: line-through; color: red">{Lang::moneyFormat($plan['price_old'])}</sup>
-                                                            {/if}
-                                                        </div><span class="badge bg-blue-lt text-blue"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']} {$plan['validity_unit']}</span></div>
-                                    <div class="nux-price-details">
-                                        <div>
-                                            <table class="table table-vcenter table-hover nux-data-table">
-                                                <tbody>
-                                                    <tr>
-                                                        <td>{Lang::T('Type')}</td>
-                                                        <td>{$plan['type']}</td>
-                                                    </tr>
-                                                    {if $_c['show_bandwidth_plan'] == 'yes'}
-                                                        <tr>
-                                                            <td>{Lang::T('Bandwidth')}</td>
-                                                            <td api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']}">
-                                                            </td>
-                                                        </tr>
-                                                    {/if}
-                                                    
-                                                    
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                    <div class="card-footer nux-price-actions">
+                                
+<div class="card nux-price-card">
+ <div class="card-body nux-price-hero">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2"><h3 class="card-title">{$plan['name_plan']|escape:'html'}</h3><span class="badge bg-blue-lt text-blue">{$plan['type']|escape:'html'}</span></div>
+  <div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}{if !empty($plan['price_old'])}<sup class="text-secondary"><del>{Lang::moneyFormat($plan['price_old'])}</del></sup>{/if}</div>
+  <div class="text-secondary small"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']|escape:'html'} {$plan['validity_unit']|escape:'html'}</div>
+  {if $_c['show_bandwidth_plan'] == 'yes'}<div class="nux-price-bandwidth mt-2"><span class="text-secondary">{Lang::T('Bandwidth')}</span><strong api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']|escape:'url'}"></strong></div>{/if}
+ </div>
+ <div class="card-footer nux-price-actions">
                                         <a href="{Text::url('order/gateway/', $router['id'],'/', $plan['id'], '&stoken=',App::getToken())}"
                                             onclick="return ask(this, '{Lang::T('Buy this? your active package will be overwrite')}')"
                                             class="btn btn-primary w-100">{Lang::T('Buy')}</a>
@@ -425,39 +271,19 @@
                     {/foreach}
                 </div>
                 <div class="card-header nux-price-section-heading fw-semibold">{if $_c['pppoe_plan']==''}PPPOE Plan{else}{$_c['pppoe_plan']}{/if}</div>
-                <div class="card-body nux-price-grid">
+                <div class="nux-price-grid">
                     {foreach $plans_pppoe as $plan}
                         {if $router['name'] eq $plan['routers']}
                             <div class="nux-price-col">
-                                <div class="card nux-price-card">
-                                    <div class="card-body nux-price-hero"><h3 class="card-title">{$plan['name_plan']}</h3><div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}
-                                                            {if !empty($plan['price_old'])}
-                                                                <sup
-                                                                    style="text-decoration: line-through; color: red">{Lang::moneyFormat($plan['price_old'])}</sup>
-                                                            {/if}
-                                                        </div><span class="badge bg-blue-lt text-blue"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']} {$plan['validity_unit']}</span></div>
-                                    <div class="nux-price-details">
-                                        <div>
-                                            <table class="table table-vcenter table-hover nux-data-table">
-                                                <tbody>
-                                                    <tr>
-                                                        <td>{Lang::T('Type')}</td>
-                                                        <td>{$plan['type']}</td>
-                                                    </tr>
-                                                    {if $_c['show_bandwidth_plan'] == 'yes'}
-                                                        <tr>
-                                                            <td>{Lang::T('Bandwidth')}</td>
-                                                            <td api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']}">
-                                                            </td>
-                                                        </tr>
-                                                    {/if}
-                                                    
-                                                    
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                    <div class="card-footer nux-price-actions">
+                                
+<div class="card nux-price-card">
+ <div class="card-body nux-price-hero">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2"><h3 class="card-title">{$plan['name_plan']|escape:'html'}</h3><span class="badge bg-blue-lt text-blue">{$plan['type']|escape:'html'}</span></div>
+  <div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}{if !empty($plan['price_old'])}<sup class="text-secondary"><del>{Lang::moneyFormat($plan['price_old'])}</del></sup>{/if}</div>
+  <div class="text-secondary small"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']|escape:'html'} {$plan['validity_unit']|escape:'html'}</div>
+  {if $_c['show_bandwidth_plan'] == 'yes'}<div class="nux-price-bandwidth mt-2"><span class="text-secondary">{Lang::T('Bandwidth')}</span><strong api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']|escape:'url'}"></strong></div>{/if}
+ </div>
+ <div class="card-footer nux-price-actions">
                                         <a href="{Text::url('order/gateway/', $router['id'], '/', $plan['id'], '&stoken=', App::getToken())}"
                                             onclick="return ask(this, '{Lang::T('Buy this? your active package will be overwrite')}')"
                                             class="btn btn-primary w-100">{Lang::T('Buy')}</a>
@@ -473,39 +299,19 @@
                     {/foreach}
                 </div>
                 <div class="card-header nux-price-section-heading fw-semibold">{if $_c['vpn_plan']==''}VPN Plan{else}{$_c['vpn_plan']}{/if}</div>
-                <div class="card-body nux-price-grid">
+                <div class="nux-price-grid">
                     {foreach $plans_vpn as $plan}
                         {if $router['name'] eq $plan['routers']}
                             <div class="nux-price-col">
-                                <div class="card nux-price-card">
-                                    <div class="card-body nux-price-hero"><h3 class="card-title">{$plan['name_plan']}</h3><div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}
-                                                            {if !empty($plan['price_old'])}
-                                                                <sup
-                                                                    style="text-decoration: line-through; color: red">{Lang::moneyFormat($plan['price_old'])}</sup>
-                                                            {/if}
-                                                        </div><span class="badge bg-blue-lt text-blue"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']} {$plan['validity_unit']}</span></div>
-                                    <div class="nux-price-details">
-                                        <div>
-                                            <table class="table table-vcenter table-hover nux-data-table">
-                                                <tbody>
-                                                    <tr>
-                                                        <td>{Lang::T('Type')}</td>
-                                                        <td>{$plan['type']}</td>
-                                                    </tr>
-                                                    {if $_c['show_bandwidth_plan'] == 'yes'}
-                                                        <tr>
-                                                            <td>{Lang::T('Bandwidth')}</td>
-                                                            <td api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']}">
-                                                            </td>
-                                                        </tr>
-                                                    {/if}
-                                                    
-                                                    
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                    <div class="card-footer nux-price-actions">
+                                
+<div class="card nux-price-card">
+ <div class="card-body nux-price-hero">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2"><h3 class="card-title">{$plan['name_plan']|escape:'html'}</h3><span class="badge bg-blue-lt text-blue">{$plan['type']|escape:'html'}</span></div>
+  <div class="nux-price-amount">{Lang::moneyFormat($plan['price'])}{if !empty($plan['price_old'])}<sup class="text-secondary"><del>{Lang::moneyFormat($plan['price_old'])}</del></sup>{/if}</div>
+  <div class="text-secondary small"><i class="ti ti-clock" aria-hidden="true"></i> {$plan['validity']|escape:'html'} {$plan['validity_unit']|escape:'html'}</div>
+  {if $_c['show_bandwidth_plan'] == 'yes'}<div class="nux-price-bandwidth mt-2"><span class="text-secondary">{Lang::T('Bandwidth')}</span><strong api-get-text="{Text::url('autoload_user/bw_name/')}{$plan['id_bw']|escape:'url'}"></strong></div>{/if}
+ </div>
+ <div class="card-footer nux-price-actions">
                                         <a href="{Text::url('order/gateway/',$router['id'],'/', $plan['id'], '&stoken=', App::getToken())}"
                                             onclick="return ask(this, '{Lang::T('Buy this? your active package will be overwrite')}')"
                                             class="btn btn-primary w-100">{Lang::T('Buy')}</a>

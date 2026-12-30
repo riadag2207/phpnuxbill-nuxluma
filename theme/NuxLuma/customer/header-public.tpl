@@ -3,49 +3,31 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
     <title>{$_title} - {$_c['CompanyName']}</title>
-    <link rel="shortcut icon" href="{$app_url}/ui/ui/images/logo.png" type="image/x-icon" />
+    <link rel="icon" href="{$_favicon}" />
+    <link rel="apple-touch-icon" href="{$_apple_touch_icon}" />
+    <link rel="manifest" href="{$_manifest}" />
+    {include file="theme-color.tpl"}
+    {include file="sw-register.tpl"}
 
     <script>
         var appUrl = '{$app_url}';
     </script>
 
-    <link rel="stylesheet" href="{$app_url}/ui/ui/styles/sweetalert2.min.css" />
-    <script src="{$app_url}/ui/ui/scripts/sweetalert2.all.min.js"></script>
-
-
-
+    <link rel="stylesheet" href="{$app_url}/ui/ui/styles/fontawesome.css">
 <link rel="stylesheet" href="{$_theme|escape}/assets/tabler.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/fonts/font-awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/fonts/ionicons/css/ionicons.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/styles/select2.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/summernote-bs5.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/icons/tabler-icons.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/portal.css?v=12">
-    <script src="{$app_url}/ui/ui/scripts/jquery.min.js"></script>
-    <script src="{$_theme|escape}/assets/tabler.min.js"></script>
-    <script src="{$_theme|escape}/assets/portal.js?v=10"></script>
+<link rel="stylesheet" href="{$_theme|escape}/assets/portal.css?v=2.0.3">
+<link rel="stylesheet" href="{$_theme|escape}/assets/ultimate-components.css?v=2.0.5">
+<link rel="stylesheet" href="{$_theme|escape}/assets/icons/tabler-icons.min.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui/styles/fontawesome.css">
+<script src="{$app_url}/ui/ui/scripts/jquery.min.js"></script>
+<script src="{$_theme|escape}/assets/tabler.min.js"></script>
+<script src="{$_theme|escape}/assets/portal.js?v=11"></script>
 </head>
 
-<body id="app" class="nux-tabler nux-public">
-    <div class="container-xl py-4">
-        <div class="text-center mb-4"><a class="navbar-brand justify-content-center" href="{Text::url('login')}"><span class="nux-brand-mark"><i class="fa fa-wifi ti ti-wifi"></i></span> {$_c['CompanyName']}</a></div>
-        {if isset($notify)}
-            <script>
-                // Display SweetAlert toast notification
-                Swal.fire({
-                    icon: '{if $notify_t == "s"}success{else}warning{/if}',
-                    title: '{$notify}',
-                    toast: true,
-                    position: 'top-end',
-                    showConfirmButton: false,
-                    timer: 5000,
-                    timerProgressBar: true,
-                    didOpen: (toast) => {
-                        toast.addEventListener('mouseenter', Swal.stopTimer)
-                        toast.addEventListener('mouseleave', Swal.resumeTimer)
-                    }
-                });
-            </script>
-        {/if}
+<body class="nux-tabler nux-public" >
+    <div class="background"></div>
+    {if isset($notify) && $notify neq ''}
+        <div class="public-notice public-notice--{if $notify_t eq 's'}ok{elseif $notify_t eq 'e' or $notify_t eq 'd'}bad{else}info{/if}" role="alert">{$notify|escape|replace:'&lt;br&gt;':'<br>'}</div>
+    {/if}

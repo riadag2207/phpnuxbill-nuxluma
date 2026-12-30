@@ -1,0 +1,52 @@
+/* Native Tabler spacing for the customer dashboard; preserve configured widget order and actions. */
+.nux-home-dashboard{display:grid;gap:1rem;min-width:0}
+.nux-home-dashboard .nux-home-row{--tblr-gutter-y:1rem}
+.nux-home-dashboard .nux-home-column{display:flex;flex-direction:column;gap:1rem;min-width:0;flex-grow:1}
+.nux-home-dashboard .nux-home-column:empty{display:none}
+.nux-home-dashboard .nux-home-widget{min-width:0;max-width:100%}
+.nux-home-dashboard .nux-home-widget>.card,.nux-home-dashboard .nux-home-plan-list>.card{margin:0!important;min-width:0}
+.nux-home-dashboard .nux-home-plan-list{display:grid;gap:1rem}
+.nux-home-dashboard .card-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:1rem 1.125rem}
+.nux-home-dashboard .card-header :is(h3,h4,.box-title){font-size:.95rem;font-weight:600;margin:0;min-width:0;overflow-wrap:anywhere}
+.nux-home-dashboard .card-body{padding:1rem 1.125rem;min-width:0}
+.nux-home-dashboard .nux-home-details{margin:0}
+.nux-home-dashboard .nux-home-details-table{width:100%;table-layout:fixed}
+.nux-home-dashboard .nux-home-details-table td{padding:.65rem 1rem;vertical-align:middle;overflow-wrap:anywhere;white-space:normal}
+.nux-home-dashboard .nux-home-details-table tr>td:first-child{width:37%;color:var(--nux-muted)!important;text-transform:none!important;font-size:.76rem}
+.nux-home-dashboard .nux-home-details-table tr>td:last-child{width:63%;font-size:.81rem}
+.nux-home-dashboard .nux-home-details-table td :is(.badge,.btn){float:none!important;max-width:100%;margin:.2rem 0;white-space:normal}
+.nux-home-dashboard .nux-home-details-table .input-group{min-width:0;display:flex;flex-wrap:nowrap;align-items:center}
+.nux-home-dashboard .nux-home-details-table .input-group .form-control{min-width:0;flex:1 1 0;width:0;font-size:.8rem;padding:.4rem .5rem;min-height:34px}
+.nux-home-dashboard .input-group-btn{display:flex;flex:none;min-width:0}
+.nux-home-dashboard .copy-account-btn{min-width:34px;min-height:34px;margin:0!important}
+.nux-home-dashboard .nux-home-plan-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;padding:.85rem 1rem}
+.nux-home-dashboard .nux-home-plan-actions>a{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;white-space:normal;margin:0}
+.nux-home-dashboard .nux-home-inline-form{display:flex;align-items:stretch;gap:6px;flex-wrap:nowrap}
+.nux-home-dashboard .nux-home-field{min-width:0;flex:1 1 0}
+.nux-home-dashboard .nux-home-field .form-control{min-width:0;width:100%}
+.nux-home-dashboard .nux-home-submit{flex:none;display:flex}
+.nux-home-dashboard .nux-home-submit>.btn{height:100%;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.nux-home-dashboard .nux-home-balance-form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.nux-home-dashboard .nux-home-balance-form .btn{width:100%}
+.nux-home-dashboard .nux-home-voucher-input{display:flex;flex-wrap:nowrap;gap:0;align-items:stretch}
+.nux-home-dashboard .nux-home-voucher-input input{width:0;flex:1 1 0;min-width:0;font-size:.82rem;padding:.5rem}
+.nux-home-dashboard .nux-home-voucher-input .btn{display:flex;align-items:center;justify-content:center;min-width:38px;white-space:nowrap;padding:.5rem .6rem}
+.nux-home-dashboard .nux-home-voucher-actions,.nux-home-unpaid-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.nux-home-dashboard .nux-home-voucher-actions .btn,.nux-home-dashboard .nux-home-unpaid-actions .btn{width:100%;white-space:normal;display:flex;align-items:center;justify-content:center;gap:4px;min-height:36px}
+.nux-home-dashboard .nux-home-referral .referral-box{margin:.8rem 0}
+.nux-home-dashboard .nux-home-referral .input-group{display:flex;flex-wrap:nowrap;min-width:0}
+.nux-home-dashboard .nux-home-referral .input-group input{width:0;min-width:0;flex:1 1 0}
+.nux-home-dashboard .nux-home-referral-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:1rem 0}
+.nux-home-dashboard .nux-referral-stat{position:relative;padding:.75rem;border:1px solid var(--nux-line);border-radius:var(--tblr-border-radius);background:var(--tblr-bg-surface-secondary,var(--nux-surface));min-width:0}
+.nux-home-dashboard .nux-referral-stat strong{display:block;font-size:1.12rem;font-weight:600;margin-top:.25rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.nux-home-dashboard .nux-referral-stat strong small{font-size:.73rem;font-weight:500}
+.nux-home-dashboard .nux-referral-stat>.ti{position:absolute;right:.6rem;top:.65rem;font-size:1rem}
+.nux-home-dashboard .nux-referral-stat>.small{padding-right:1.1rem}
+.nux-home-dashboard .nux-home-share-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.nux-home-dashboard .nux-home-share-actions .btn{display:flex;align-items:center;justify-content:center;white-space:normal;gap:4px}
+.nux-home-dashboard .nux-home-share-actions .btn:last-child:nth-child(odd){grid-column:1/-1}
+.nux-home-dashboard .nux-home-referral .share-section{margin-top:.75rem}
+.nux-home-dashboard .nux-home-referral .share-section hr{margin:1rem 0}
+.nux-home-dashboard .nux-home-referral .share-section>p:last-child{margin-bottom:0}
+@media(max-width:767.98px){.nux-home-dashboard .nux-home-column{width:100%;flex:0 0 100%}}
+@media(max-width:360px){.nux-home-dashboard .card-header,.nux-home-dashboard .card-body{padding:.85rem}.nux-home-dashboard .nux-home-details-table td{padding:.6rem}.nux-home-dashboard .nux-home-inline-form{flex-wrap:wrap}.nux-home-dashboard .nux-home-inline-form .nux-home-field{flex-basis:100%}.nux-home-dashboard .nux-home-inline-form .nux-home-submit,.nux-home-dashboard .nux-home-inline-form .nux-home-submit>.btn{width:100%}}

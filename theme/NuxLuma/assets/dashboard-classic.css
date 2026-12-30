@@ -1,0 +1,39 @@
+/* Scope the recovered legacy presentation to the Classic dashboard only. */
+.nux-classic-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:0}
+.nux-classic-toolbar .btn{display:inline-flex;align-items:center;gap:5px;min-height:34px;text-decoration:none}
+.nux-classic-toolbar .btn svg{flex:none}
+.nux-classic-dashboard .dash-slot{display:grid;gap:1rem;min-width:0}
+.nux-classic-dashboard .dash-block{min-width:0}
+.nux-classic-dashboard .dash-block>.card{margin:0!important;min-width:0}
+.nux-classic-dashboard .dash-block[data-empty=true]{display:none}
+html.dash-arranging .nux-classic-dashboard .dash-block[data-empty=true]{display:block}
+.nux-classic-dashboard .nux-dashboard-status-card .card-body{padding:1rem 1.25rem}
+.nux-classic-dashboard .nux-dashboard-row{--tblr-gutter-y:1rem}
+.nux-classic-dashboard .nux-date-range{margin:0}
+.nux-classic-dashboard .dash-block[data-widget-name="graph_customers_insight"] .card-body{display:grid;grid-template-columns:minmax(105px,145px) minmax(0,1fr);align-items:center;gap:1rem;padding:1rem 1.25rem}
+.nux-classic-dashboard .dash-block[data-widget-name="graph_customers_insight"] .nux-donut-wrap{width:100%;max-width:145px;margin:0 auto}
+.nux-classic-dashboard .dash-block[data-widget-name="graph_customers_insight"] .nux-donut-center strong{font-size:1.3rem}
+.nux-classic-dashboard .dash-block[data-widget-name="graph_customers_insight"] .nux-donut-center span{font-size:.65rem}
+.nux-classic-dashboard .dash-block[data-widget-name="graph_customers_insight"] .nux-chart-legend{gap:.55rem}
+html:not(.dash-arranging) .nux-classic-dashboard .nux-classic-standard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0;align-items:stretch}
+html:not(.dash-arranging) .nux-classic-dashboard .nux-classic-standard>.nux-dashboard-column,
+html:not(.dash-arranging) .nux-classic-dashboard .nux-classic-standard .dash-slot{display:contents}
+html:not(.dash-arranging) .nux-classic-standard .dash-block:not([data-empty=true]){display:flex;flex-direction:column;min-width:0}
+html:not(.dash-arranging) .nux-classic-standard .dash-block>.card{flex:1}
+html:not(.dash-arranging) .nux-classic-standard [data-widget-name="cron_monitor"]{order:1}
+html:not(.dash-arranging) .nux-classic-standard [data-widget-name="info_payment_gateway"]{order:2}
+html:not(.dash-arranging) .nux-classic-standard [data-widget-name="graph_monthly_sales"]{order:3}
+html:not(.dash-arranging) .nux-classic-standard [data-widget-name="graph_monthly_registered_customers"]{order:4}
+html:not(.dash-arranging) .nux-classic-standard [data-widget-name="customer_expired"]{order:5}
+html:not(.dash-arranging) .nux-classic-standard [data-widget-name="graph_customers_insight"]{order:6}
+html:not(.dash-arranging) .nux-classic-standard [data-widget-name="mikrotik_cron_monitor"]{order:7}
+html:not(.dash-arranging) .nux-classic-standard [data-widget-name="voucher_stocks"]{order:8}
+html:not(.dash-arranging) .nux-classic-standard [data-widget-name="activity_log"]{order:9}
+@media(max-width:767.98px){
+ html:not(.dash-arranging) .nux-classic-dashboard .nux-classic-standard{grid-template-columns:minmax(0,1fr)}
+ .nux-classic-dashboard .dash-block[data-widget-name="graph_customers_insight"] .card-body{grid-template-columns:minmax(90px,119px) minmax(0,1fr);gap:.75rem;padding:1rem}
+ .nux-classic-toolbar .btn{min-height:36px}
+}
+@media(max-width:340px){
+ .nux-classic-dashboard .dash-block[data-widget-name="graph_customers_insight"] .card-body{grid-template-columns:1fr}
+}

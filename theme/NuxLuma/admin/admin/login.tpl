@@ -1,57 +1,191 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no">
     <title>{Lang::T('Login')} - {$_c['CompanyName']}</title>
-    <link rel="shortcut icon" href="{$app_url}/ui/ui/images/logo.png" type="image/x-icon" />
+    <link rel="icon" href="{$_favicon}" />
+    <link rel="apple-touch-icon" href="{$_apple_touch_icon}" />
+    <link rel="manifest" href="{$_manifest_admin}" />
+    {include file="theme-color.tpl"}
+    {include file="sw-register.tpl"}
 
+    <!-- Google Fonts -->
+    <!-- FontAwesome & Icons -->
+    <link rel="stylesheet" href="{$app_url}/ui/ui/styles/fontawesome.css">
 
-    
-<link rel="stylesheet" href="{$_theme|escape}/assets/tabler.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/fonts/font-awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/fonts/ionicons/css/ionicons.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/styles/select2.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/summernote-bs5.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/icons/tabler-icons.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/portal.css?v=12">
-    <script src="{$app_url}/ui/ui/scripts/jquery.min.js"></script>
-    <script src="{$_theme|escape}/assets/tabler.min.js"></script>
-    <script src="{$_theme|escape}/assets/portal.js?v=10"></script>
+    <link rel="stylesheet" href="{$_theme|escape}/assets/tabler.min.css">
+<link rel="stylesheet" href="{$_theme|escape}/assets/portal.css?v=2.0.3">
+<link rel="stylesheet" href="{$_theme|escape}/assets/ultimate-components.css?v=2.0.5">
+<link rel="stylesheet" href="{$_theme|escape}/assets/icons/tabler-icons.min.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui/styles/fontawesome.css">
+<script src="{$app_url}/ui/ui/scripts/jquery.min.js"></script>
+<script src="{$_theme|escape}/assets/tabler.min.js"></script>
+<script src="{$_theme|escape}/assets/portal.js?v=11"></script>
 </head>
 
-<body class="nux-tabler nux-login">
-    <div class="container container-tight py-4">
-        <div class="text-center mb-4 h1">
-            {$_c['CompanyName']}
-        </div>
-        <div class="card card-md"><div class="card-body">
-            <p class="h2 mb-4 text-center">{Lang::T('Enter Admin Area')}</p>
-            {if isset($notify)}
-                {$notify}
-            {/if}
-            <form action="{Text::url('admin/post')}" method="post">
-                <input type="hidden" name="csrf_token" value="{$csrf_token}">
-                <div class="form-group mb-3 has-feedback">
-                    <input type="text" required class="form-control" name="username" placeholder="{Lang::T('Username')}">
-                    <span class="glyphicon glyphicon-user form-control-feedback ti ti-user"></span>
-                </div>
-                <div class="form-group mb-3 has-feedback">
-                    <input type="password" required class="form-control" name="password" placeholder="{Lang::T('Password')}">
-                    <span class="glyphicon glyphicon-lock form-control-feedback ti ti-lock"></span>
-                </div>
-                {if $_c['turnstile_admin_enabled']=='1' && $_c['turnstile_site_key'] ne ''}
-                    <div class="form-group mb-3">
-                        <div class="cf-turnstile" data-sitekey="{$_c['turnstile_site_key']}" data-theme="auto" data-action="admin_login"></div>
+<body class="nux-tabler admin-login-body">
+
+
+    <!-- Main Login Card -->
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="card-header-wrap">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                    <div style="width: 36px;"></div>
+                    <div class="admin-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>{Lang::T('Administrator')}</span>
                     </div>
-                    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+                    <button type="button" class="theme-btn" id="adminThemeToggle" title="Toggle Theme" aria-label="Toggle Dark and Light Mode" style="width: 36px; height: 36px;">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                </div>
+                <h1 class="brand-title">
+                    {$_c['CompanyName']}
+                </h1>
+                <p class="brand-subtitle">{Lang::T('Enter Admin Area')}</p>
+            </div>
+
+            {if isset($notify)}
+                <div class="alert-message {if ($notify_t|default:'') == 's' || strpos($notify, 'alert-success') !== false}alert-success{else}alert-danger{/if}">
+                    <i class="fas fa-info-circle"></i>
+                    <div>{$notify|escape|replace:'&lt;br&gt;':'<br>'|replace:'&lt;b&gt;':'<b>'|replace:'&lt;/b&gt;':'</b>'}</div>
+                </div>
+            {/if}
+
+            <form action="{Text::url('admin/post')}" method="post" id="adminLoginForm">
+                <input type="hidden" name="csrf_token" value="{$csrf_token}">
+
+                <div class="form-group">
+                    <label class="input-label" for="username">{Lang::T('Username')}</label>
+                    <div class="input-box">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="username" name="username" class="custom-input"
+                            placeholder="{Lang::T('Enter your username')}" required autofocus autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="input-label" for="password">{Lang::T('Password')}</label>
+                    <div class="input-box">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="password" name="password" class="custom-input"
+                            placeholder="{Lang::T('Enter your password')}" required autocomplete="current-password">
+                        <button type="button" class="password-toggle-btn" id="togglePasswordBtn" aria-label="{Lang::T('Toggle Password Visibility')}">
+                            <i class="fas fa-eye" id="passwordToggleIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                {if !empty($captcha_widget)}
+                    <div class="captcha-wrapper">
+                        {$captcha_widget}
+                    </div>
                 {/if}
-                <button type="submit" class="btn btn-primary btn-block w-100 btn-flat">{Lang::T('Login')}</button>
-                <a href="{Text::url('login')}" class="back-link">{Lang::T('Go Back')}</a>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span class="btn-spinner" id="btnSpinner"></span>
+                    <span id="btnText">{Lang::T('Login')}</span>
+                    <i class="fas fa-arrow-right" id="btnArrow"></i>
+                </button>
+
+                <div class="back-link-wrap">
+                    <a href="{Text::url('login')}" class="back-link">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>{Lang::T('Go to Member Portal')}</span>
+                    </a>
+                </div>
             </form>
-        </div></div>
+        </div>
+
+        <div class="login-footer">
+            &copy; {date('Y')} {$_c['CompanyName']}. {Lang::T('All rights reserved.')}
+        </div>
     </div>
+
+    <script>
+        // Theme Toggle Implementation
+        (function() {
+            var themeToggleBtn = document.getElementById('adminThemeToggle');
+            var themeIcon = document.getElementById('themeIcon');
+            var currentTheme = localStorage.getItem('mode') || localStorage.getItem('phpnuxbill_admin_theme');
+
+            if (!currentTheme || currentTheme === 'system') {
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    currentTheme = 'dark';
+                } else {
+                    currentTheme = 'light';
+                }
+            }
+
+            function applyTheme(theme) {
+                var isDark = (theme === 'dark'); document.documentElement.dataset.bsTheme=isDark?'dark':'light'; document.documentElement.dataset.tblrTheme=isDark?'dark':'light';
+                if (isDark) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    document.body.setAttribute('data-theme', 'dark');
+                    document.body.classList.add('dark-mode');
+                    if (themeIcon) themeIcon.className = 'fas fa-sun';
+                } else {
+                    document.documentElement.removeAttribute('data-theme');
+                    document.body.removeAttribute('data-theme');
+                    document.body.classList.remove('dark-mode');
+                    if (themeIcon) themeIcon.className = 'fas fa-moon';
+                }
+                localStorage.setItem('mode', theme);
+                localStorage.setItem('phpnuxbill_admin_theme', theme);
+            }
+
+            applyTheme(currentTheme);
+
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var isDark = document.body.classList.contains('dark-mode') || document.documentElement.getAttribute('data-theme') === 'dark';
+                    var nextTheme = isDark ? 'light' : 'dark';
+                    applyTheme(nextTheme);
+                });
+            }
+
+            // Password Show/Hide Toggle
+            var togglePasswordBtn = document.getElementById('togglePasswordBtn');
+            var passwordInput = document.getElementById('password');
+            var passwordToggleIcon = document.getElementById('passwordToggleIcon');
+
+            if (togglePasswordBtn && passwordInput && passwordToggleIcon) {
+                togglePasswordBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (passwordInput.type === 'password') {
+                        passwordInput.type = 'text';
+                        passwordToggleIcon.className = 'fas fa-eye-slash';
+                    } else {
+                        passwordInput.type = 'password';
+                        passwordToggleIcon.className = 'fas fa-eye';
+                    }
+                });
+            }
+
+            // Form Submit Feedback State
+            var loginForm = document.getElementById('adminLoginForm');
+            var submitBtn = document.getElementById('submitBtn');
+            var btnSpinner = document.getElementById('btnSpinner');
+            var btnText = document.getElementById('btnText');
+            var btnArrow = document.getElementById('btnArrow');
+
+            if (loginForm && submitBtn) {
+                loginForm.addEventListener('submit', function() {
+                    if (btnSpinner) btnSpinner.style.display = 'inline-block';
+                    if (btnArrow) btnArrow.style.display = 'none';
+                    if (btnText) btnText.textContent = '{Lang::T("Authenticating...")}';
+                    setTimeout(function() {
+                        submitBtn.disabled = true;
+                    }, 20);
+                });
+            }
+        })();
+    </script>
 </body>
 
 </html>
+

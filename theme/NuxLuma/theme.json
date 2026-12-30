@@ -1,0 +1,14 @@
+{
+  "name": "NuxLuma",
+  "slug": "NuxLuma",
+  "version": "2.0.7",
+  "description": "Native Tabler-based community theme adapted for PHPNuxBill Ultimate 2027.1.1+.",
+  "author": "riadag2207",
+  "parent": "default",
+  "preview": "preview.png",
+  "requires_php": "8.2",
+  "requires_version": "2027.1.1",
+  "requires_license": false,
+  "github": "https://github.com/riadag2207/phpnuxbill-nuxluma",
+  "update_url": "https://api.github.com/repos/riadag2207/phpnuxbill-nuxluma/releases/latest"
+}

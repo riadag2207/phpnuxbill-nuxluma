@@ -1,0 +1,53 @@
+/* Customer Inbox, Buy Package, Usage and optional My WiFi integration. */
+.nux-inbox .card-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nux-inbox .card-header .card-title{margin:0}
+.nux-inbox-search{max-width:330px;flex:1 1 220px;margin:0 0 0 auto}
+.nux-inbox-search .input-group{display:flex;flex-wrap:nowrap}
+.nux-inbox-search input{min-width:0;flex:1 1 0;width:0}
+.nux-inbox-table{width:100%;table-layout:fixed}
+.nux-inbox-table th:first-child{width:52%}
+.nux-inbox-table th:nth-child(2){width:26%}
+.nux-inbox-table th:last-child{width:22%}
+.nux-inbox-table :is(th,td){white-space:normal;overflow-wrap:anywhere;padding:.8rem 1rem}
+.nux-inbox-subject{display:flex;align-items:center;gap:9px;color:var(--nux-ink);text-decoration:none}
+.nux-inbox-subject .ti{flex:none;font-size:1.15rem}
+.nux-inbox-empty{padding:2.5rem 1rem}
+.nux-inbox-empty .avatar{font-size:1.8rem}
+.nux-inbox-pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.nux-inbox .mailbox-read-message{overflow-wrap:anywhere;max-width:100%}
+.nux-inbox .mailbox-read-message img{max-width:100%;height:auto}
+.nux-order-plans .nux-price-grid{grid-template-columns:repeat(3,minmax(0,1fr));padding:1rem;gap:1rem}
+.nux-order-plans .nux-price-col{min-width:0}
+.nux-order-plans .nux-price-card{height:100%;display:flex;flex-direction:column;min-width:0;margin:0}
+.nux-order-plans .nux-price-hero{flex:1;min-width:0;padding:1.2rem}
+.nux-order-plans .nux-price-hero .card-title{min-width:0;overflow-wrap:anywhere;margin:0 0 .7rem}
+.nux-order-plans .nux-price-section-heading{color:var(--nux-ink)!important;background:var(--nux-canvas)!important}
+.nux-order-plans .nux-price-bandwidth{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;padding-top:.65rem;border-top:1px solid var(--nux-line)}
+.nux-order-plans .nux-price-actions{padding:0 1.2rem 1.1rem!important;gap:7px}
+.nux-order-plans .nux-price-actions .btn{min-height:38px}
+.nux-order-plans .nux-price-section{overflow:hidden;margin-bottom:1rem}
+.nux-order-plans .nux-price-grid:empty,.nux-order-plans .nux-price-grid:not(:has(.nux-price-col)),.nux-order-plans .nux-price-section-heading:has(+.nux-price-grid:not(:has(.nux-price-col))){display:none!important}
+body.nux-customer .du.du-page{--du-ink:var(--nux-ink);--du-muted:var(--nux-muted);--du-line:var(--nux-line);--du-surface:var(--nux-surface);--du-down:var(--tblr-primary)}
+body.nux-customer .nux-usage-page .du-ranges{gap:8px;margin-bottom:1rem}
+body.nux-customer .nux-usage-page .du-ranges a{border-radius:var(--tblr-border-radius);font-weight:500;color:var(--nux-ink)}
+body.nux-customer .nux-usage-page .du-ranges a.is-on{background:var(--tblr-primary);border-color:var(--tblr-primary);color:#fff}
+body.nux-customer .nux-usage-page .nux-usage-main{display:grid;gap:1rem;min-width:0}
+body.nux-customer .nux-usage-page .nux-usage-main>.card{margin:0!important;min-width:0}
+body.nux-customer .nux-usage-page .du-filter{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+body.nux-customer .nux-usage-page .du-filter :is(input,select){border-radius:var(--tblr-border-radius);min-height:38px;max-width:100%}
+body.nux-customer .nux-usage-page .du-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:.8rem 0;border-top:1px solid var(--du-line);border-bottom:1px solid var(--du-line)}
+body.nux-customer .nux-usage-page .du-stats>div{min-width:0;overflow-wrap:anywhere}
+body.nux-customer .gacs-wifi-portal{max-width:100%;--ga-radius:var(--tblr-border-radius,8px)}
+body.nux-customer .gacs-wifi-portal .gw-card{padding:1.15rem;border-color:var(--nux-line);border-radius:var(--tblr-border-radius,8px);box-shadow:var(--tblr-box-shadow-card)}
+body.nux-customer .gacs-wifi-portal .gw-network{border-radius:var(--tblr-border-radius,8px);border-color:var(--nux-line);display:flex;flex-direction:column;gap:6px;padding:1rem}
+body.nux-customer .gacs-wifi-portal .gw-network-heading{margin-bottom:.3rem}
+body.nux-customer .gacs-wifi-portal .gw-network .form-control,body.nux-customer .gacs-wifi-portal .ga-client-search-box{border-radius:var(--tblr-border-radius,8px);border-color:var(--nux-line)}
+body.nux-customer .gacs-wifi-portal .gw-network label{margin-bottom:4px;font-weight:500}
+body.nux-customer .gacs-wifi-portal .gw-password{display:flex;align-items:stretch;gap:6px;min-width:0}
+body.nux-customer .gacs-wifi-portal .gw-password input{flex:1;min-width:0;width:0;margin:0}
+body.nux-customer .gacs-wifi-portal .gw-password button{flex:none;margin:0;align-self:stretch;min-width:0;max-width:42%;min-height:42px;padding:.45rem .6rem;white-space:normal;line-height:1.25}
+body.nux-customer .gacs-wifi-portal .gw-network>.btn{margin-top:8px;align-self:flex-start;min-height:40px}
+body.nux-customer .gacs-wifi-portal .btn{border-radius:var(--tblr-border-radius,8px)}
+body.nux-customer .gacs-wifi-portal .ga-client-row summary{min-height:54px}
+@media(max-width:991px){.nux-order-plans .nux-price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.nux-customer .nux-usage-page .du-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:575px){.nux-inbox-search{max-width:none;flex-basis:100%}.nux-inbox-table th:first-child{width:46%}.nux-inbox-table th:nth-child(2){width:24%}.nux-inbox-table th:last-child{width:30%}.nux-inbox-table :is(th,td){padding:.6rem .5rem;font-size:.76rem}.nux-order-plans .nux-price-grid{grid-template-columns:minmax(0,1fr);padding:.75rem}body.nux-customer .nux-usage-page .du-stats{grid-template-columns:repeat(2,minmax(0,1fr))}body.nux-customer .gacs-wifi-portal .gw-card{padding:.9rem}body.nux-customer .gacs-wifi-portal .gw-network>.btn{align-self:stretch}}

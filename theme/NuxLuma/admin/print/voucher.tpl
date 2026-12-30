@@ -4,7 +4,7 @@
 <head>
     <title>{$_title}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" type="image/x-icon" href="{$app_url}/ui/ui/images/favicon.ico">
+    <link rel="icon" href="{$_favicon}">
     <style>
         .ukuran {
             size: A4;
@@ -57,21 +57,21 @@
         }
     </style>
 <link rel="stylesheet" href="{$_theme|escape}/assets/tabler.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/fonts/font-awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/fonts/ionicons/css/ionicons.min.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui/styles/select2.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/summernote-bs5.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/icons/tabler-icons.min.css">
-    <link rel="stylesheet" href="{$_theme|escape}/assets/portal.css?v=12">
-    <script src="{$app_url}/ui/ui/scripts/jquery.min.js"></script>
-    <script src="{$_theme|escape}/assets/tabler.min.js"></script>
-    <script src="{$_theme|escape}/assets/portal.js?v=10"></script>
+<link rel="stylesheet" href="{$_theme|escape}/assets/portal.css?v=2.0.3">
+<link rel="stylesheet" href="{$_theme|escape}/assets/ultimate-components.css?v=2.0.5">
+<link rel="stylesheet" href="{$_theme|escape}/assets/icons/tabler-icons.min.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui/styles/fontawesome.css">
+<script src="{$app_url}/ui/ui/scripts/jquery.min.js"></script>
+<script src="{$_theme|escape}/assets/tabler.min.js"></script>
+<script src="{$_theme|escape}/assets/portal.js?v=11"></script>
 </head>
 
-<body>
+<body class="nux-tabler" >
     <page size="A4">
         <form method="post" action="{Text::url('')}plan/print-voucher/" class="no-print">
-            <table width="100%" border="0" cellspacing="0" cellpadding="1" class="btn btn-default btn-outline-secondary btn-sm">
+            {* one Add Vouchers batch: kept when the print settings are changed, so only that batch is printed again *}
+            {if $made neq ''}<input type="hidden" name="made" value="{$made|escape}">{/if}
+            <table width="100%" border="0" cellspacing="0" cellpadding="1" class="btn btn-default btn-sm btn-outline-secondary">
                 <tr>
                     <td>From ID &gt; <input type="text" name="from_id" style="width:40px" value="{$from_id}"> limit
                         <input type="text" name="limit" style="width:40px" value="{$limit}">
@@ -121,7 +121,7 @@
             </table>
             <hr>
             <center><button type="button" onclick="window.print()"
-                    class="btn btn-default btn-outline-secondary btn-sm no-print">{Lang::T('Click
+                    class="btn btn-default btn-sm no-print btn-outline-secondary">{Lang::T('Click
                     Here to Print')}</button><br>
                 {Lang::T('Print side by side, it will easy to cut')}<br> show {$v|@count} vouchers from {$vc}
                 vouchers<br> from ID {$v[0]['id']} limit {$limit} vouchers
@@ -147,6 +147,7 @@
             {/foreach}
         </div>
     </page>
+    <script src="{$app_url}/ui/ui/scripts/jquery.min.js"></script>
     {if isset($xfooter)} {$xfooter} {/if}
     <script>
         jQuery(document).ready(function () {

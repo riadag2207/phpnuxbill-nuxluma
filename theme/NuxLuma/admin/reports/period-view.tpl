@@ -5,13 +5,13 @@
     <div class="col-md-12">
         <div class="invoice-wrap">
             <div class="clearfix invoice-head">
-                <h3 class="brand-logo text-uppercase text-bold fw-bold left mt15">
+                <h3 class="brand-logo text-uppercase text-bold left mt15">
                     <span class="text">{Lang::T('Daily Reports')}</span>
                 </h3>
             </div>
-            <div class="clearfix invoice-subhead mb20 mb-3">
+            <div class="clearfix invoice-subhead mb20">
                 <div class="group clearfix left">
-                    <p class="text-bold fw-bold mb5 mb-1">{Lang::T('All Transactions at Date')}:</p>
+                    <p class="text-bold mb5">{Lang::T('All Transactions at Date')}:</p>
                     <p class="small">{$stype} [{date( $_c['date_format'], strtotime($fdate))} -
                         {date( $_c['date_format'], strtotime($tdate))}]</p>
                 </div>
@@ -20,20 +20,20 @@
                         <input type="hidden" name="fdate" value="{$fdate}">
                         <input type="hidden" name="tdate" value="{$tdate}">
                         <input type="hidden" name="stype" value="{$stype}">
-                        <button type="submit" class="btn btn-default btn-outline-secondary"><i class="fa fa-print ti ti-printer"></i>
+                        <button type="submit" class="btn btn-default btn-outline-secondary"><i class="fa fa-print"></i>
                             {Lang::T('Export for Print')}</button>
                     </form>
                     <form method="post" action="{Text::url('')}export/pdf-by-period" target="_blank">
                         <input type="hidden" name="fdate" value="{$fdate}">
                         <input type="hidden" name="tdate" value="{$tdate}">
                         <input type="hidden" name="stype" value="{$stype}">
-                        <button type="submit" class="btn btn-default btn-outline-secondary"><i class="fa fa-file-pdf-o ti ti-file-type-pdf"></i>
+                        <button type="submit" class="btn btn-default btn-outline-secondary"><i class="fa fa-file-pdf-o"></i>
                             {Lang::T('Export to PDF')}</button>
                     </form>
                 </div>
             </div>
             <div class="table-responsive">
-                <table class="table table-sm table-vcenter table-hover nux-data-table">
+                <table class="table table-bordered table-striped table-condensed table-sm">
                     <thead>
                         <tr>
                             <th>{Lang::T('Username')}</th>
@@ -51,10 +51,10 @@
                         {foreach $d as $ds}
                             <tr>
                                 <td>{$ds['username']}</td>
-                                <td>{$ds['fullname']}</td>
+                                <td>{$ds['fullname']|escape}</td>
                                 <td>{$ds['type']}</td>
                                 <td>{$ds['plan_name']}</td>
-                                <td class="text-right text-end">{Lang::moneyFormat($ds['price'])}</td>
+                                <td class="text-right">{Lang::moneyFormat($ds['price'])}</td>
                                 <td>{Lang::dateAndTimeFormat($ds['recharged_on'],$ds['recharged_time'])}</td>
                                 <td>{Lang::dateAndTimeFormat($ds['expiration'],$ds['time'])}</td>
                                 <td>{$ds['method']}</td>
@@ -64,8 +64,8 @@
                     </tbody>
                 </table>
             </div>
-            <div class="clearfix text-right text-end total-sum mb10">
-                <h4 class="text-uppercase text-bold fw-bold">{Lang::T('Total Income')}:</h4>
+            <div class="clearfix text-right total-sum mb10">
+                <h4 class="text-uppercase text-bold">{Lang::T('Total Income')}:</h4>
                 <h3 class="sum">{Lang::moneyFormat($dr)}</h3>
             </div>
             <p class="text-center small text-info">{$stype} [{date( $_c['date_format'], strtotime($fdate))} -

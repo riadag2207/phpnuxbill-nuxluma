@@ -1,48 +1,59 @@
-{if $unpaid }
-    <div class="box card box-danger box-solid">
+{if $unpaids && count($unpaids) > 0}
+    <div class="card nux-home-unpaid">
         <div class="box-header card-header">
-            <h3 class="box-title card-title">{Lang::T('Unpaid Order')}</h3>
+            <h3 class="box-title">{Lang::T('Unpaid Order')}{if count($unpaids) > 1} ({count($unpaids)}){/if}</h3>
         </div>
-        <div style="margin-left: 5px; margin-right: 5px;">
-            <table class="table table-sm table-hover table-vcenter nux-data-table"
-                style="margin-bottom: 0px;">
-                <tbody>
+        <div class="card-body">
+            {assign var="total_unpaid" value=0}
+            {foreach $unpaids as $unpaid}
+                <table class="table table-condensed table-bordered table-striped table-hover table-sm"
+                    style="margin-bottom: 5px;">
+                    <tbody>
+                        <tr>
+                            <td>{Lang::T('expired')}</td>
+                            <td>{Lang::dateTimeFormat($unpaid['expired_date'])} </td>
+                        </tr>
+                        <tr>
+                            <td>{Lang::T('Package Name')}</td>
+                            <td>{$unpaid['plan_name']|escape:'html'}</td>
+                        </tr>
+                        <tr>
+                            <td>{Lang::T('Package Price')}</td>
+                            <td>{Lang::moneyFormat($unpaid['price'])}</td>
+                        </tr>
+                        {if $unpaid['routers'] != 'radius'}
+                        <tr>
+                            <td>{Lang::T('Location')}</td>
+                            <td>{$unpaid['routers']|escape:'html'}</td>
+                        </tr>
+                        {/if}
+                    </tbody>
+                </table>
+                <div class="nux-home-unpaid-actions">
+                    <div class="btn-group">
+                        <a href="{Text::url('order/view/', $unpaid['id'], '/cancel')}" class="btn btn-outline-danger btn-sm"
+                            onclick="return ask(this, '{Lang::T('Cancel it?')}')">
+                            <span class="glyphicon glyphicon-trash"></span>
+                            {Lang::T('Cancel')}
+                        </a>
+                    </div>
+                    <div class="btn-group">
+                        <a class="btn btn-primary btn-sm" href="{Text::url('order/view/',$unpaid['id'])}">
+                            <span class="icon"><i class="ion ion-card"></i></span>
+                            <span>{Lang::T('PAY NOW')}</span>
+                        </a>
+                    </div>
+                </div>
+                {assign var="total_unpaid" value=$total_unpaid+$unpaid['price']}
+            {/foreach}
+            {if count($unpaids) > 1}
+                <table class="table table-condensed table-sm" style="margin-bottom: 5px;">
                     <tr>
-                        <td>{Lang::T('expired')}</td>
-                        <td>{Lang::dateTimeFormat($unpaid['expired_date'])} </td>
+                        <td class="small text-danger text-uppercase text-normal"><b>{Lang::T('Total')}</b></td>
+                        <td class="small mb15 text-danger"><b>{Lang::moneyFormat($total_unpaid)}</b></td>
                     </tr>
-                    <tr>
-                        <td>{Lang::T('Package Name')}</td>
-                        <td>{$unpaid['plan_name']}</td>
-                    </tr>
-                    <tr>
-                        <td>{Lang::T('Package Price')}</td>
-                        <td>{$unpaid['price']}</td>
-                    </tr>
-                    <tr>
-                        <td>{Lang::T('Routers')}</td>
-                        <td>{$unpaid['routers']}</td>
-                    </tr>
-                </tbody>
-            </table> &nbsp;
+                </table>
+            {/if}
         </div>
-        <div class="box-footer card-footer p-2">
-            <div class="btn-group btn-group-justified w-100 mb15 mb-3">
-                <div class="btn-group">
-                    <a href="{Text::url('order/view/', $unpaid['id'], '/cancel')}" class="btn btn-danger btn-sm"
-                        onclick="return ask(this, '{Lang::T('Cancel it?')}')">
-                        <span class="glyphicon glyphicon-trash ti ti-trash"></span>
-                        {Lang::T('Cancel')}
-                    </a>
-                </div>
-                <div class="btn-group">
-                    <a class="btn btn-outline-primary btn-block w-100 btn-sm" href="{Text::url('order/view/',$unpaid['id'])}">
-                        <span class="icon"><i class="ion ion-card ti ti-credit-card"></i></span>
-                        <span>{Lang::T('PAY NOW')}</span>
-                    </a>
-                </div>
-            </div>
-
-        </div>&nbsp;&nbsp;
     </div>
 {/if}

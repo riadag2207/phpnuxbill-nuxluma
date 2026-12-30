@@ -1,12 +1,12 @@
 {include file="sections/header.tpl"}
 
-<div class="row">
+<div class="row st">
     <div class="col-sm-12 col-md-12">
-        <div class="panel card panel-primary panel-hovered panel-stacked mb30 mb-4">
+        <div class="panel panel-primary panel-hovered panel-stacked mb30 card">
             <div class="panel-heading card-header">
                 <div class="btn-group pull-right float-end">
-                    <button class="btn btn-primary btn-xs btn-sm" title="save" type="submit"><span
-                            class="glyphicon glyphicon-floppy-disk ti ti-device-floppy" aria-hidden="true"></span></button>
+                    <button class="btn btn-primary btn-xs" title="save" type="submit"><span
+                            class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span></button>
                 </div>
                 {Lang::T('Localisation')}
             </div>
@@ -15,10 +15,10 @@
                 <form class="form-horizontal" method="post" role="form"
                     action="{Text::url('')}settings/localisation-post">
                     <input type="hidden" name="csrf_token" value="{$csrf_token}">
-                    <div class="form-group mb-3">
-                        <label class="col-md-2 control-label form-label">{Lang::T('Timezone')}</label>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">{Lang::T('Timezone')}</label>
                         <div class="col-md-6">
-                            <select name="tzone" id="tzone" class="form-control form-select">
+                            <select name="tzone" id="tzone" class="form-control select2">
                                 {foreach $tlist as $value => $label}
                                     <option value="{$value}" {if $_c['timezone'] eq $value}selected="selected" {/if}>
                                         {$label}</option>
@@ -26,10 +26,10 @@
                             </select>
                         </div>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-2 control-label form-label">{Lang::T('Date Format')}</label>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">{Lang::T('Date Format')}</label>
                         <div class="col-md-6">
-                            <select class="form-control form-select" name="date_format" id="date_format">
+                            <select class="form-control select2" name="date_format" id="date_format">
                                 <option value="d/m/Y" {if $_c['date_format'] eq 'd/m/Y'} selected="selected" {/if}>
                                     {date('d/m/Y')}</option>
                                 <option value="d.m.Y" {if $_c['date_format'] eq 'd.m.Y'} selected="selected" {/if}>
@@ -51,10 +51,10 @@
                             </select>
                         </div>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-2 control-label form-label">{Lang::T('Default Language')}</label>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">{Lang::T('Default Language')}</label>
                         <div class="col-md-6">
-                            <select class="form-control form-select" name="lan" id="lan">
+                            <select class="form-control select2" name="lan" id="lan">
                                 {foreach $lani as $lanis}
                                     <option value="{$lanis@key}" {if $_c['language'] eq $lanis@key} selected="selected"
                                         {/if}>
@@ -73,31 +73,31 @@
                             <a href="{Text::url('')}settings/language">{Lang::T('Language Editor')}</a>
                         </div>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-2 control-label form-label">{Lang::T('Decimal Point')}</label>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">{Lang::T('Decimal Point')}</label>
                         <div class="col-md-6">
                             <input type="text" class="form-control" id="dec_point" name="dec_point"
                                 value="{$_c['dec_point']}">
                         </div>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-2 control-label form-label">{Lang::T('Thousands Separator')}</label>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">{Lang::T('Thousands Separator')}</label>
                         <div class="col-md-6">
                             <input type="text" class="form-control" id="thousands_sep" name="thousands_sep"
                                 value="{$_c['thousands_sep']}">
                         </div>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-2 control-label form-label">{Lang::T('Currency Code')}</label>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">{Lang::T('Currency Code')}</label>
                         <div class="col-md-6">
                             <input type="text" class="form-control" id="currency_code" name="currency_code"
                                 value="{$_c['currency_code']}">
                         </div>
                         <span
-                            class="help-block form-hint col-md-4">{Lang::T('Keep it blank if you do not want to show currency code')}</span>
+                            class="help-block col-md-4 form-hint">{Lang::T('Keep it blank if you do not want to show currency code')}</span>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-2 control-label form-label">{Lang::T('Country Code Phone')}</label>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">{Lang::T('Country Code Phone')}</label>
                         <div class="col-md-6">
                             <div class="input-group">
                                 <span class="input-group-addon input-group-text" id="basic-addon1">+</span>
@@ -107,40 +107,40 @@
                         </div>
                     </div>
                     <hr>
-                    <div class="form-group mb-3">
-                        <label class="col-md-2 control-label form-label">{Lang::T('Radius Package')}</label>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">{Lang::T('Radius Package')}</label>
                         <div class="col-md-6">
                             <input type="text" class="form-control" id="radius_plan" name="radius_plan"
                                 value="{if $_c['radius_plan']==''}Radius Plan{else}{$_c['radius_plan']}{/if}">
                         </div>
-                        <span class="help-block form-hint col-md-4">{Lang::T('Change title in user Plan order')}</span>
+                        <span class="help-block col-md-4 form-hint">{Lang::T('Change title in user Plan order')}</span>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-2 control-label form-label">{Lang::T('Hotspot Package')}</label>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">{Lang::T('Hotspot Package')}</label>
                         <div class="col-md-6">
                             <input type="text" class="form-control" id="hotspot_plan" name="hotspot_plan"
                                 value="{if $_c['hotspot_plan']==''}Hotspot Plan{else}{$_c['hotspot_plan']}{/if}">
                         </div>
-                        <span class="help-block form-hint col-md-4">{Lang::T('Change title in user Plan order')}</span>
+                        <span class="help-block col-md-4 form-hint">{Lang::T('Change title in user Plan order')}</span>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-2 control-label form-label">{Lang::T('PPPOE Package')}</label>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">{Lang::T('PPPOE Package')}</label>
                         <div class="col-md-6">
                             <input type="text" class="form-control" id="pppoe_plan" name="pppoe_plan"
                                 value="{if $_c['pppoe_plan']==''}PPPOE Plan{else}{$_c['pppoe_plan']}{/if}">
                         </div>
-                        <span class="help-block form-hint col-md-4">{Lang::T('Change title in user Plan order')}</span>
+                        <span class="help-block col-md-4 form-hint">{Lang::T('Change title in user Plan order')}</span>
                     </div>
-                    <div class="form-group mb-3">
-                        <label class="col-md-2 control-label form-label">{Lang::T('VPN Package')}</label>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">{Lang::T('VPN Package')}</label>
                         <div class="col-md-6">
                             <input type="text" class="form-control" id="vpn_plan" name="vpn_plan"
                                 value="{if $_c['vpn_plan']==''}VPN Plan{else}{$_c['vpn_plan']}{/if}">
                         </div>
-                        <span class="help-block form-hint col-md-4">{Lang::T('Change title in user Plan order')}</span>
+                        <span class="help-block col-md-4 form-hint">{Lang::T('Change title in user Plan order')}</span>
                     </div>
-                    <div class="form-group mb-3">
-                        <div class="col-lg-offset-2 offset-lg-2 col-lg-10">
+                    <div class="form-group">
+                        <div class="col-lg-offset-2 col-lg-10">
                             <button class="btn btn-primary" type="submit">{Lang::T('Save Changes')}</button>
                         </div>
                     </div>
