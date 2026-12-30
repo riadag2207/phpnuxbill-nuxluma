@@ -1,5 +1,16 @@
 # NuxLuma for PHPNuxBill
 
+## Choose the version for your installation
+
+| PHPNuxBill edition | NuxLuma release | Installation |
+| --- | --- | --- |
+| Ultimate 2027.1.1+ | [2.0.7](https://github.com/riadag2207/phpnuxbill-nuxluma/releases/tag/v2.0.7) | Marketplace > Themes & Skins; download the [Ultimate ZIP](https://github.com/riadag2207/phpnuxbill-nuxluma/releases/download/v2.0.7/NuxLuma-2.0.7-Ultimate-Installer.zip). |
+| Legacy 2025.10.25 | [1.0.0](https://github.com/riadag2207/phpnuxbill-nuxluma/releases/tag/v1.0.0) | Plugin Manager; use the Legacy installer or this master branch. |
+
+Ultimate source and previews are on the [ultimate branch](https://github.com/riadag2207/phpnuxbill-nuxluma/tree/ultimate). The master branch and Legacy release remain unchanged for Legacy installations. Do not cross-install the packages.
+
+## Legacy edition
+
 An independent, free community theme built with open-source Tabler UI. A clean, responsive admin and customer experience, without changes to the PHPNuxBill core or requiring extra plugins.
 
 ![NuxLuma dashboard in light mode, synthetic demonstration data](docs/dashboard-light.png)
