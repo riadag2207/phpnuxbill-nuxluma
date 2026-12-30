@@ -1,0 +1,14 @@
+# Never commit operational or local secrets.
+.env
+.env.*
+config.php
+*.sql
+*.sqlite
+*.log
+*.bak
+*.zip
+*.pem
+*.key
+*.pfx
+.DS_Store
+Thumbs.db

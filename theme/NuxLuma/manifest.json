@@ -1,0 +1,19 @@
+{
+  "name": "NuxLuma",
+  "slug": "NuxLuma",
+  "version": "1.0.0",
+  "description": "Independent community theme for PHPNuxBill, built with Tabler.",
+  "license": "GPL-2.0-or-later (adapted templates); see NOTICE.md for separate upstream asset licenses",
+  "tabler": "1.8.5",
+  "summernote": "0.9.1",
+  "source_templates": 159,
+  "template_files": 159,
+  "revision": 13,
+  "icons": "3.61.0",
+  "datatables": "1.11.3",
+  "network_map_compatibility": "17.2.0 (access inventory)",
+  "plugin_ui_compatibility": "HPN UI 1.0; Workflow 2.0; System Info 1.2.0; Backup 1.1.2",
+  "layout": "native horizontal two-row (admin and customer)",
+  "dashboard": "native grouped overview, responsive charts and status cards",
+  "dropdown_alignment": "start-aligned native menu rows, consistent icon column and retained submenu indentation"
+}

@@ -1,0 +1,36 @@
+/* PHPNuxBill native theme motion: standard navigations, no routing changes. */
+@keyframes nux-page-enter {
+  from { opacity: .72; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes nux-page-exit {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-nux-motion-content] { view-transition-name: nux-page-content; }
+  /* Header/sidebar remain still; only the content participates in the fade. */
+  ::view-transition-group(root),
+  ::view-transition-new(root) { animation: none; }
+  ::view-transition-old(root) { animation: none; display: none; }
+  ::view-transition-group(nux-page-content) {
+    animation-duration: 180ms;
+    animation-timing-function: cubic-bezier(.2,.75,.3,1);
+  }
+  ::view-transition-old(nux-page-content) {
+    animation: nux-page-exit 85ms ease-out both;
+    object-fit: cover; object-position: top;
+  }
+  ::view-transition-new(nux-page-content) {
+    animation: nux-page-enter 180ms cubic-bezier(.2,.75,.3,1) both;
+    object-fit: cover; object-position: top;
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  @view-transition { navigation: none; }
+  [data-nux-motion-content] { view-transition-name: none; animation: none !important; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}

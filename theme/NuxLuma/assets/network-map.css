@@ -1,0 +1,122 @@
+/* Network Map native theme adapter, including 17.2 access inventory. No network logic. */
+body.nux-tabler.nux-admin .page-body .nm {
+ --nm-theme-surface:var(--nux-surface);
+ --nm-theme-input:var(--tblr-bg-surface-secondary,var(--nux-canvas));
+ --nm-theme-ink:var(--nux-ink);
+ --nm-theme-muted:var(--nux-muted);
+ --nm-theme-line:var(--nux-line);
+ --nm-theme-link:var(--nux-accent);
+ --nm-theme-fill:#206bc4;
+ --nm-theme-on:#fff;
+ --nm-theme-soft:var(--nux-active);
+ --nm-theme-radius:var(--tblr-border-radius,4px);
+ --nm-theme-panel:var(--tblr-border-radius-lg,8px);
+ --nm-theme-shadow:0 1px 2px #1824330a;
+ --nm-theme-width:1px;
+ --nm-theme-title:inherit;
+ --nm-theme-hover:var(--nux-active);
+ --np-surface:var(--nm-theme-surface)!important;--np-input:var(--nm-theme-input)!important;--np-ink:var(--nm-theme-ink)!important;
+ --np-muted:var(--nm-theme-muted)!important;--np-border:var(--nm-theme-line)!important;--np-accent:var(--nm-theme-link)!important;
+ --np-fill:var(--nm-theme-fill)!important;--np-on-fill:var(--nm-theme-on)!important;--np-accent-soft:var(--nm-theme-soft)!important;
+ --np-soft:var(--nm-theme-input)!important;--ga-radius:var(--nm-theme-radius)!important;
+ --nusa-surface:var(--nm-theme-surface)!important;--nusa-input:var(--nm-theme-input)!important;--nusa-text:var(--nm-theme-ink)!important;
+ --nusa-border:var(--nm-theme-line)!important;--nusa-primary:var(--nm-theme-link)!important;--plugin-muted:var(--nm-theme-muted)!important;
+ --nm-paper:var(--nm-theme-surface)!important;--nm-line:var(--nm-theme-line)!important;--nm-ink:var(--nm-theme-ink)!important;
+ --nm-accent:var(--nm-theme-fill)!important;--nm-muted:var(--nm-theme-muted)!important;
+ color:var(--nm-theme-ink);font-family:inherit;min-width:0;
+}
+body.nux-tabler.nux-admin .page-body .nm :is(.nm-settings,.nm-directory,.nm-detail,.nm-map-shell,.nm-optical-dialog) {
+ background:var(--nm-theme-surface)!important;color:var(--nm-theme-ink)!important;
+ border:var(--nm-theme-width) solid var(--nm-theme-line)!important;border-radius:var(--nm-theme-panel)!important;
+ box-shadow:var(--nm-theme-shadow)!important;
+}
+body.nux-tabler.nux-admin .page-body .nm .nm-heading h2,body.nux-tabler.nux-admin .page-body .nm .nm-settings h3,body.nux-tabler.nux-admin .page-body .nm .nm-detail h3 {font-family:var(--nm-theme-title);color:var(--nm-theme-ink)}
+body.nux-tabler.nux-admin .page-body .nm .nm-navigation.np-adminlte {
+ --np-surface:var(--nm-theme-surface)!important;--np-ink:var(--nm-theme-ink)!important;--np-muted:var(--nm-theme-muted)!important;--np-border:var(--nm-theme-line)!important;--np-accent:var(--nm-theme-link)!important;
+ background:var(--nm-theme-surface)!important;border:var(--nm-theme-width) solid var(--nm-theme-line)!important;
+ border-radius:var(--nm-theme-panel)!important;box-shadow:var(--nm-theme-shadow)!important;
+}
+body.nux-tabler.nux-admin .page-body .nm .nm-navigation.np-adminlte>a {
+ color:var(--nm-theme-muted)!important;border-radius:var(--nm-theme-radius)!important;font-family:var(--nm-theme-title);font-weight:600;
+}
+body.nux-tabler.nux-admin .page-body .nm .nm-navigation.np-adminlte>a[aria-current=page] {
+ background:var(--nm-theme-fill)!important;color:var(--nm-theme-on)!important;border-color:var(--nm-theme-fill)!important;
+}
+body.nux-tabler.nux-admin .page-body .nm .nm-navigation.np-adminlte>a:not([aria-current=page]):hover {background:var(--nm-theme-hover)!important;color:var(--nm-theme-ink)!important}
+body.nux-tabler.nux-admin .page-body #network-map .nm-overview .nm-summary {
+ border:var(--nm-theme-width) solid var(--nm-theme-line)!important;border-radius:var(--nm-theme-panel)!important;
+ background:var(--nm-theme-surface)!important;box-shadow:var(--nm-theme-shadow)!important;
+}
+body.nux-tabler.nux-admin .page-body #network-map .nm-overview .nm-summary-action {
+ background:transparent!important;color:var(--nm-theme-ink)!important;border-radius:0!important;
+ min-height:66px!important;font-family:inherit;box-shadow:none!important;
+}
+body.nux-tabler.nux-admin .page-body #network-map .nm-overview .nm-summary-action[aria-pressed=true] {
+ background:var(--nm-theme-soft)!important;color:var(--nm-theme-ink)!important;box-shadow:inset 0 -3px var(--nm-theme-fill)!important;
+}
+body.nux-tabler.nux-admin .page-body #network-map .nm-overview .nm-summary-action:not([aria-pressed=true]):hover {background:var(--nm-theme-hover)!important}
+body.nux-tabler.nux-admin .page-body #network-map .nm-overview .nm-summary-action strong {font-family:var(--nm-theme-title);font-variant-numeric:tabular-nums}
+body.nux-tabler.nux-admin .page-body #network-map .nm-controls,body.nux-tabler.nux-admin .page-body #network-map .nm-workspace {border-radius:var(--nm-theme-panel)!important}
+body.nux-tabler.nux-admin .page-body .nm :is(.nm-toolbar,.nm-settings-fields,.nm-history-filter,.nm-odp-search,.nm-optical-filterbar,.nm-optical-dialog,.nm-odp-picker,.nm-quick-odp-form,.nm-detail) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea) {
+ background:var(--nm-theme-input)!important;color:var(--nm-theme-ink)!important;border:var(--nm-theme-width) solid var(--nm-theme-line)!important;
+ border-radius:var(--nm-theme-radius)!important;box-shadow:none!important;max-width:100%;
+}
+body.nux-tabler.nux-admin .page-body .nm :is(input,textarea)::placeholder {color:var(--nm-theme-muted)!important;opacity:1}
+body.nux-tabler.nux-admin .page-body .nm input[type=checkbox],body.nux-tabler.nux-admin .page-body .nm input[type=radio]{accent-color:var(--nm-theme-fill)}
+body.nux-tabler.nux-admin .page-body .nm :is(button,.nm-link-button,.nm-detail a):not(.nm-summary-action):not(.nm-point-name):not(.leaflet-popup-close-button) {
+ border-radius:var(--nm-theme-radius)!important;font-family:inherit;
+}
+body.nux-tabler.nux-admin .page-body #network-map .nm-map-actions>button {
+ background:var(--nm-theme-surface)!important;color:var(--nm-theme-ink)!important;
+ border:var(--nm-theme-width) solid var(--nm-theme-line)!important;min-height:40px!important;
+}
+body.nux-tabler.nux-admin .page-body #network-map .nm-map-actions>button:hover:not(:disabled) {background:var(--nm-theme-hover)!important;color:var(--nm-theme-ink)!important}
+body.nux-tabler.nux-admin .page-body .nm .nm-primary,body.nux-tabler.nux-admin .page-body #network-map .nm-map-actions>#nm-add-odp,body.nux-tabler.nux-admin .page-body #network-map .nm-popup-detail,body.nux-tabler.nux-admin .page-body #network-map .nm-inline-odp button[type=submit],body.nux-tabler.nux-admin .page-body #network-map .nm-quick-odp-form button[type=submit],body.nux-tabler.nux-admin .page-body #network-map .nm-odp-capacity-presets>button[aria-pressed=true] {
+ background:var(--nm-theme-fill)!important;color:var(--nm-theme-on)!important;border-color:var(--nm-theme-fill)!important;
+}
+body.nux-tabler.nux-admin .page-body #network-map .nm-map-actions>#nm-add-odp[aria-pressed=true] {background:var(--nm-theme-surface)!important;color:var(--nm-theme-ink)!important;border-color:var(--nm-theme-fill)!important}
+body.nux-tabler.nux-admin .page-body .nm :is(button,a,input,select,textarea,summary):focus-visible {outline:2px solid var(--nm-theme-link)!important;outline-offset:2px}
+body.nux-tabler.nux-admin .page-body #network-map .nm-freshness-row .nm-freshness {color:var(--nm-theme-muted)!important}
+body.nux-tabler.nux-admin .page-body #network-map .nm-freshness-row .nm-freshness-failed {color:var(--nm-theme-warning)!important}
+body.nux-tabler.nux-admin .page-body #network-map .nm-legend {background:var(--nm-theme-surface)!important;color:var(--nm-theme-ink)!important}
+body.nux-tabler.nux-admin .page-body #network-map .nm-search-results {background:var(--nm-theme-surface)!important;color:var(--nm-theme-ink)!important;border:var(--nm-theme-width) solid var(--nm-theme-line)!important;border-radius:var(--nm-theme-radius)!important}
+body.nux-tabler.nux-admin .page-body #network-map .nm-customer-popup {--popup-surface:var(--nm-theme-surface)!important;--popup-text:var(--nm-theme-ink)!important;--popup-input:var(--nm-theme-input)!important;--popup-line:var(--nm-theme-line)!important;--popup-accent:var(--nm-theme-fill)!important}
+body.nux-tabler.nux-admin .page-body #network-map .nm-customer-popup :is(.leaflet-popup-content-wrapper,.leaflet-popup-tip) {background:var(--nm-theme-surface)!important;color:var(--nm-theme-ink)!important;border-radius:var(--nm-theme-panel)!important}
+body.nux-tabler.nux-admin .page-body #network-map .nm-customer-popup .leaflet-popup-close-button {color:var(--nm-theme-ink)!important}
+body.nux-tabler.nux-admin .page-body #network-map .nm-customer-popup :is(.nm-popup-connection,.nm-rx-hero,.nm-inline-odp,.nm-parent-field,.nm-optic-meta,.nm-quick-odp-form details) {border-radius:var(--nm-theme-radius)!important}
+body.nux-tabler.nux-admin .page-body #network-map .nm-cable-editor {background:var(--nm-theme-surface)!important;color:var(--nm-theme-ink)!important;border:var(--nm-theme-width) solid var(--nm-theme-line)!important;border-radius:var(--nm-theme-radius)!important}
+body.nux-tabler.nux-admin .page-body .nm :is(.nm-history-table,.nm-odp-table,.nm-optical-table) th {background:var(--nm-theme-input)!important;color:var(--nm-theme-ink)!important;border-color:var(--nm-theme-line)!important}
+body.nux-tabler.nux-admin .page-body .nm :is(.nm-history-table,.nm-odp-table,.nm-optical-table) td {background:var(--nm-theme-surface)!important;color:var(--nm-theme-ink)!important;border-color:var(--nm-theme-line)!important}
+body.nux-tabler.nux-admin .page-body .nm :is(.nm-hint,.nm-history-table small,.nm-odp-summary small,.nm-optical-config>summary small) {color:var(--nm-theme-muted)!important}
+/* Base map tiles, customer state dots, Rx severity and cable colors are functional information;
+   keep those stable across light/dark and across all themes. */
+body.nux-tabler.nux-admin .page-body #network-map {--nm-theme-warning:#a65f09}
+html[data-bs-theme=dark] body.nux-tabler.nux-admin .page-body #network-map {--nm-theme-warning:#ffcb73}
+html[data-bs-theme=dark] body.nux-tabler.nux-admin .page-body #network-map .nm-rx-hero.safe {--rx-color:#58d49a;--rx-badge-bg:#174c36;--rx-badge-text:#c9f6df}
+html[data-bs-theme=dark] body.nux-tabler.nux-admin .page-body #network-map .nm-rx-hero.warning {--rx-color:#ffca70;--rx-badge-bg:#573c16;--rx-badge-text:#ffe5aa}
+html[data-bs-theme=dark] body.nux-tabler.nux-admin .page-body #network-map .nm-rx-hero.critical {--rx-color:#ff8c96;--rx-badge-bg:#682c36;--rx-badge-text:#ffd6d9}
+@container nm-shell (max-width:470px){body.nux-tabler.nux-admin .page-body #network-map .nm-overview .nm-summary-action{min-height:62px!important;padding:8px}}
+
+body.nux-tabler.nux-admin .page-body #network-map .nm-customer-card-popup .nm-popup-primary :is(a,button), body.nux-tabler.nux-admin .page-body #network-map .nm-customer-card-popup .nm-popup-secondary :is(a,button){
+ border-radius:var(--nm-theme-radius)!important;
+}
+body.nux-tabler.nux-admin .page-body #network-map #nm-map :is(.leaflet-control-zoom,.leaflet-control-layers){border:var(--nm-theme-width) solid var(--nm-theme-line)!important;border-radius:var(--nm-theme-radius)!important;background:var(--nm-theme-surface)!important;color:var(--nm-theme-ink)!important}
+body.nux-tabler.nux-admin .page-body #network-map #nm-map .leaflet-control-zoom a{background:var(--nm-theme-surface)!important;color:var(--nm-theme-ink)!important;border-color:var(--nm-theme-line)!important;border-radius:0!important}
+body.nux-tabler.nux-admin .page-body #network-map #nm-map .leaflet-control-zoom a:hover{background:var(--nm-theme-hover)!important;color:var(--nm-theme-ink)!important}
+body.nux-tabler.nux-admin .page-body #network-map #nm-map .leaflet-control-layers label{color:var(--nm-theme-ink)!important}
+body.nux-tabler.nux-admin .page-body #network-map #nm-map .leaflet-control-layers input{accent-color:var(--nm-theme-fill)}
+
+/* Current access inventory and directory-first workspace; marker/status colors
+   remain controlled by the plugin and never imply actual backup activation. */
+body.nux-tabler.nux-admin .page-body #network-map :is(.nm-secondary-filter,.nm-access-form) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){
+ background:var(--nm-theme-input)!important;color:var(--nm-theme-ink)!important;
+ border:var(--nm-theme-width) solid var(--nm-theme-line)!important;border-radius:var(--nm-theme-radius)!important;
+}
+body.nux-tabler.nux-admin .page-body #network-map .nm-work-mode button[aria-pressed=true]{background:var(--nm-theme-soft);color:var(--nm-theme-ink);border-color:var(--nm-theme-link);box-shadow:inset 0 -2px var(--nm-theme-link);}
+body.nux-tabler.nux-admin .page-body #network-map .nm-access-legend{background:var(--nm-theme-surface);color:var(--nm-theme-ink);border-color:var(--nm-theme-line);}
+body.nux-tabler.nux-admin .page-body #network-map :is(.nm-access-legend-items i,.nm-access-mini){background:var(--nm-theme-input);color:var(--nm-theme-ink);border-color:var(--nm-theme-line);}
+body.nux-tabler.nux-admin .page-body #network-map .nm-record-access .nm-list-backup{background:var(--nm-theme-input);color:var(--nm-theme-ink);border-color:var(--nm-theme-muted);}
+
+/* Map 17.2 mobile KPI and workspace state: only presentation changes. */
+body.nux-tabler.nux-admin .page-body #network-map .nm-work-mode button[aria-pressed=true]{background:var(--nm-theme-fill)!important;color:var(--nm-theme-on)!important;border-color:var(--nm-theme-fill)!important;box-shadow:none!important}
+@media(max-width:480px){body.nux-tabler.nux-admin .page-body #network-map .nm-overview .nm-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important}body.nux-tabler.nux-admin .page-body #network-map .nm-overview .nm-summary-action{min-height:68px!important;padding:8px 10px!important;border-bottom:1px solid var(--nm-theme-line)!important;border-right:1px solid var(--nm-theme-line)!important}body.nux-tabler.nux-admin .page-body #network-map .nm-overview .nm-summary-action:nth-child(2n){border-right:0!important}body.nux-tabler.nux-admin .page-body #network-map .nm-overview .nm-summary-action:nth-child(n+3){border-bottom:0!important}body.nux-tabler.nux-admin .page-body #network-map .nm-overview .nm-summary-action span{font-size:12px;overflow-wrap:normal}}

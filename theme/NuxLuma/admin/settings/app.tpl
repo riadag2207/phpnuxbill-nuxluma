@@ -1,0 +1,1240 @@
+{include file="sections/header.tpl"}
+
+
+<form class="form-horizontal nux-settings-form" method="post" role="form" action="{Text::url('')}settings/app-post"
+    enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{$csrf_token}">
+    <div class="panel card" >
+        <div class="card-header nux-settings-header" id="General"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseGeneral" aria-controls="collapseGeneral" aria-expanded="false"><span>{Lang::T('General')}</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3></div>
+        <div id="collapseGeneral" class="panel-collapse collapse" role="tabpanel" aria-labelledby="General">
+            <div class="panel-body card-body">
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Application Name / Company Name')}</label>
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" id="CompanyName" name="CompanyName"
+                            value="{$_c['CompanyName']}">
+                    </div>
+                    <span class="help-block form-hint col-md-4">{Lang::T('This Name will be shown on the Title')}</span>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Company Logo')}</label>
+                    <div class="col-md-5">
+                        <input type="file" class="form-control" id="logo" name="logo" accept="image/*">
+                        <span
+                            class="help-block form-hint">{Lang::T('For PDF Reports | Best size 1078 x 200 | uploaded image will be autosize')}</span>
+                    </div>
+                    <span class="help-block form-hint col-md-4">
+                        <a href="./{$logo}" target="_blank"><img src="./{$logo}" height="48" alt="logo for PDF"></a>
+                    </span>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Company Footer')}</label>
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" id="CompanyFooter" name="CompanyFooter"
+                            value="{$_c['CompanyFooter']}">
+                    </div>
+                    <span class="help-block form-hint col-md-4">{Lang::T('Will show below user pages')}</span>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Address')}</label>
+                    <div class="col-md-5">
+                        <textarea class="form-control" id="address" name="address"
+                            rows="3">{Lang::htmlspecialchars($_c['address'])}</textarea>
+                    </div>
+                    <span class="help-block form-hint col-md-4">{Lang::T('You can use html tag')}</span>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Phone Number')}</label>
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" id="phone" name="phone" value="{$_c['phone']}">
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Invoice Footer')}</label>
+                    <div class="col-md-5">
+                        <textarea class="form-control" id="note" name="note"
+                            rows="3">{Lang::htmlspecialchars($_c['note'])}</textarea>
+                        <span class="help-block form-hint">{Lang::T('You can use html tag')}</span>
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label"><i class="glyphicon glyphicon-print ti ti-printer"></i>
+                        {Lang::T('Print Max Char')}</label>
+                    <div class="col-md-5">
+                        <input type="number" class="form-control" id="printer_cols" placeholder="37"
+                            name="printer_cols" value="{if empty($_c['printer_cols'])}37{else}{$_c['printer_cols']}{/if}">
+                    </div>
+                    <span class="help-block form-hint col-md-4">{Lang::T('For invoice print using Thermal
+                        Printer')}</span>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Theme')}</label>
+                    <div class="col-md-5">
+                        <select name="theme" id="theme" class="form-control form-select">
+                            <option value="default" {if $_c['theme'] eq 'default' }selected="selected" {/if}>
+                                {Lang::T('Default')}
+                            </option>
+                            {foreach $themes as $theme}
+                                <option value="{$theme}" {if $_c['theme'] eq $theme}selected="selected" {/if}>
+                                    {Lang::ucWords($theme)}</option>
+                            {/foreach}
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4"><a href="https://github.com/hotspotbilling/phpnuxbill/wiki/Themes"
+                            target="_blank">{Lang::T('Theme Info')}</a></p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Recharge Using')}</label>
+                    <div class="col-md-5">
+                        <input type="text" name="payment_usings" class="form-control" value="{$_c['payment_usings']}"
+                            placeholder="{Lang::T('Cash')}, {Lang::T('Bank Transfer')}">
+                    </div>
+                    <p class="help-block form-hint col-md-4">
+                        {Lang::T('This used for admin to select payment in recharge, using comma for every new options')}
+                    </p>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Income reset date')}</label>
+                    <div class="col-md-5">
+                        <input type="number" class="form-control" id="reset_day" placeholder="20" min="1"
+                            max="28" step="1" name="reset_day" value="{$_c['reset_day']}">
+                    </div>
+                    <span class="help-block form-hint col-md-4">{Lang::T('Income will reset every this day')}</span>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Dashboard Structure')}</label>
+                    <div class="col-md-5">
+                        <input type="text" name="dashboard_cr" class="form-control" value="{$_c['dashboard_cr']}"
+                            placeholder="12.7,5.12">
+                    </div>
+                    <p class="help-block form-hint col-md-4">
+                        <a href="{$app_url}/docs/#Dashboard%20Structure"
+                            target="_blank">{Lang::T('Read documentation')}</a>
+                    </p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Pretty URL')}</label>
+                    <div class="col-md-5">
+                        <select name="url_canonical" id="url_canonical" class="form-control form-select">
+                            <option value="no" {if $_c['url_canonical']=='no' }selected="selected" {/if}>
+                                {Lang::T('No')}
+                            </option>
+                            <option value="yes" {if $_c['url_canonical']=='yes' }selected="selected" {/if}>
+                                {Lang::T('Yes')}
+                            </option>
+                        </select>
+                        <p class="help-block form-hint">
+                            <b>?_route=settings/app&foo=bar</b> will be <b>/settings/app?foo=bar</b>
+                        </p>
+                    </div>
+                    <span class="help-block form-hint col-md-4">{Lang::T('rename .htaccess_firewall to .htaccess')}</span>
+                </div>
+                <button class="btn btn-success btn-block w-100" name="general" type="submit">
+                    {Lang::T('Save Changes')}
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="panel card" >
+        <div class="card-header nux-settings-header" id="LoginPage"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseLoginPage" aria-controls="collapseLoginPage" aria-expanded="false"><span>{Lang::T('Customer Login Page')}</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3></div>
+        <div id="collapseLoginPage" class="panel-collapse collapse" role="tabpanel" aria-labelledby="LoginPage">
+            <div class="panel-body card-body">
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Choose Template')}</label>
+                    <div class="col-md-5">
+                        <select name="login_page_type" id="login_page_type" class="form-control form-select">
+                            <option value="default" {if $_c['login_page_type']=='default' }selected="selected" {/if}>
+                                {Lang::T('Default')}</option>
+                            <option value="custom" {if $_c['login_page_type']=='custom' }selected="selected" {/if}>
+                                {Lang::T('Custom')}</option>
+                        </select>
+                    </div>
+                    <span class="help-block form-hint col-md-4"><small>{Lang::T('Select your login template type')}</small></span>
+                </div>
+                <div id="customFields" style="display: none;">
+                    <div class="form-group mb-3">
+                        <label class="col-md-3 control-label form-label">{Lang::T('Select Login Page')}</label>
+                        <div class="col-md-5">
+                            <select name="login_Page_template" id="login_Page_template" class="form-control form-select">
+                                {foreach $template_files as $template}
+                                    <option value="{$template.value|escape}"
+                                        {if $_c['login_Page_template'] eq $template.value}selected="selected" {/if}>
+                                        {$template.name|escape}</option>
+                                {/foreach}
+                            </select>
+                        </div>
+                        <span
+                            class="help-block form-hint col-md-4"><small>{Lang::T('Select your preferred login template')}</small></span>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="col-md-3 control-label form-label">{Lang::T('Page Heading / Company Name')}</label>
+                        <div class="col-md-5">
+                            <input type="text" class="form-control" id="login_page_head" name="login_page_head"
+                                value="{$_c['login_page_head']}">
+                        </div>
+                        <span
+                            class="help-block form-hint col-md-4"><small>{Lang::T('This Name will be shown on the login wallpaper')}</small></span>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="col-md-3 control-label form-label">{Lang::T('Page Description')}</label>
+                        <div class="col-md-5">
+                            <textarea class="form-control" id="login_page_description" name="login_page_description"
+                                rows="3">{Lang::htmlspecialchars($_c['login_page_description'])}</textarea>
+                        </div>
+                        <span
+                            class="help-block form-hint col-md-4"><small>{Lang::T('This will also display on wallpaper, You can use html tag')}</small></span>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="col-md-3 control-label form-label">{Lang::T('Favicon')}</label>
+                        <div class="col-md-5">
+                            <input type="file" class="form-control" id="login_page_favicon" name="login_page_favicon"
+                                accept="image/*">
+                            <span
+                                class="help-block form-hint"><small>{Lang::T('Best size 30 x 30 | uploaded image will be autosize')}</small></span>
+                        </div>
+                        <span class="help-block form-hint col-md-4">
+                            <a href="./{$favicon}" target="_blank"><img src="./{$favicon}" height="48"
+                                    alt="Favicon"></a>
+                        </span>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="col-md-3 control-label form-label">{Lang::T('Login Page Logo')}</label>
+                        <div class="col-md-5">
+                            <input type="file" class="form-control" id="login_page_logo" name="login_page_logo"
+                                accept="image/*">
+                            <span
+                                class="help-block form-hint"><small>{Lang::T('Best size 300 x 60 | uploaded image will be autosize')}</small></span>
+                        </div>
+                        <span class="help-block form-hint col-md-4">
+                            <a href="./{$login_logo}" target="_blank"><img src="./{$login_logo}" height="48"
+                                    alt="Logo"></a>
+                        </span>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="col-md-3 control-label form-label">{Lang::T('Login Page Wallpaper')}</label>
+                        <div class="col-md-5">
+                            <input type="file" class="form-control" id="login_page_wallpaper"
+                                name="login_page_wallpaper" accept="image/*">
+                            <span
+                                class="help-block form-hint"><small>{Lang::T('Best size 1920 x 1080 | uploaded image will be autosize')}</small></span>
+                        </div>
+                        <span class="help-block form-hint col-md-4">
+                            <a href="./{$wallpaper}" target="_blank"><img src="./{$wallpaper}" height="48"
+                                    alt="Wallpaper"></a>
+                        </span>
+                    </div>
+                </div>
+
+                <button class="btn btn-success btn-block w-100" name="general" type="submit">
+                    {Lang::T('Save Changes')}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel card">
+        <div class="card-header nux-settings-header" id="Coupon"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseCoupon" aria-controls="collapseCoupon" aria-expanded="false"><span>{Lang::T('Coupons')}</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3></div>
+        <div id="collapseCoupon" class="panel-collapse collapse" role="tabpanel" aria-labelledby="Coupon">
+            <div class="panel-body card-body">
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Enable Coupon')}</label>
+                    <div class="col-md-5">
+                        <select name="enable_coupons" id="enable_coupons" class="form-control text-muted form-select">
+                            <option value="no">{Lang::T('No')}</option>
+                            <option value="yes" {if $_c['enable_coupons'] == 'yes'}selected="selected" {/if}>{Lang::T('Yes')}
+                            </option>
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4">
+                        <small>{Lang::T('Enable or disable coupons')}</small>
+                    </p>
+                </div>
+                <button class="btn btn-success btn-block w-100" type="submit">
+                    {Lang::T('Save Changes')}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel card">
+        <div class="card-header nux-settings-header" id="Registration"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseRegistration" aria-controls="collapseRegistration" aria-expanded="false"><span>{Lang::T('Registration')}</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3></div>
+        <div id="collapseRegistration" class="panel-collapse collapse" role="tabpanel" aria-labelledby="Registration">
+            <div class="panel-body card-body">
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Allow Registration')}</label>
+                    <div class="col-md-5">
+                        <select name="disable_registration" id="disable_registration" class="form-control form-select">
+                            <option value="no" {if $_c['disable_registration']=='no' }selected="selected" {/if}>
+                                {Lang::T('Yes')}
+                            </option>
+                            {if $_c['disable_voucher'] != 'yes'}
+                                <option value="yes" {if $_c['disable_registration']=='yes' }selected="selected" {/if}>
+                                    {Lang::T('Voucher Only')}
+                                </option>
+                            {/if}
+                            <option value="noreg" {if $_c['disable_registration']=='noreg' }selected="selected" {/if}>
+                                {Lang::T('No Registration')}
+                            </option>
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4">
+                        {Lang::T('Customer just Login with Phone number and Voucher Code, Voucher will be password')}
+                    </p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Registration Method')}</label>
+                    <div class="col-md-5">
+                        <select name="registration_username" id="voucher_format" class="form-control form-select">
+                            <option value="username" {if $_c['registration_username']=='username' }selected="selected"
+                                {/if}>{Lang::T('Usernames')}
+                            </option>
+                            <option value="email" {if $_c['registration_username']=='email' }selected="selected" {/if}>
+                                Email
+                            </option>
+                            <option value="phone" {if $_c['registration_username']=='phone' }selected="selected" {/if}>
+                                {Lang::T('Phone Number')}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Photo Required')}</label>
+                    <div class="col-md-5">
+                        <select name="photo_register" id="photo_register" class="form-control form-select">
+                            <option value="no">
+                                {Lang::T('No')}
+                            </option>
+                            <option value="yes" {if $_c['photo_register']=='yes' }selected="selected" {/if}>
+                                {Lang::T('Yes')}
+                            </option>
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4">
+                        {Lang::T('Customer Registration need to upload their photo')}
+                    </p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('SMS OTP Registration')}</label>
+                    <div class="col-md-5">
+                        <select name="sms_otp_registration" id="sms_otp_registration" class="form-control form-select">
+                            <option value="no">
+                                {Lang::T('No')}
+                            </option>
+                            <option value="yes" {if $_c['sms_otp_registration']=='yes' }selected="selected" {/if}>
+                                {Lang::T('Yes')}
+                            </option>
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4">
+                        {Lang::T('Customer Registration need to validate using OTP')}
+                    </p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('OTP Method')}</label>
+                    <div class="col-md-5">
+                        <select name="phone_otp_type" id="phone_otp_type" class="form-control form-select">
+                            <option value="sms" {if $_c['phone_otp_type']=='sms' }selected="selected" {/if}>
+                                {Lang::T('By SMS')}</option>
+                            <option value="whatsapp" {if $_c['phone_otp_type']=='whatsapp' }selected="selected" {/if}>
+                                {Lang::T('by WhatsApp')}</option>
+                            <option value="both" {if $_c['phone_otp_type']=='both' }selected="selected" {/if}>
+                                {Lang::T('By WhatsApp and SMS')}
+                            </option>
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4">{Lang::T('The method which OTP will be sent to user')}<br>
+                        {Lang::T('For Registration and Update Phone Number')}</p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Notify Admin')}</label>
+                    <div class="col-md-5">
+                        <select name="reg_nofify_admin" id="reg_nofify_admin" class="form-control form-select">
+                            <option value="no">
+                                {Lang::T('No')}
+                            </option>
+                            <option value="yes" {if $_c['reg_nofify_admin']=='yes' }selected="selected" {/if}>
+                                {Lang::T('Yes')}
+                            </option>
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4">
+                        {Lang::T('Notify Admin upon self registration')}
+                    </p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Mandatory Fields')}:</label><br>
+                    <label class="col-md-3 control-label form-label">
+                        <input type="checkbox" name="man_fields_email" value="yes"
+                            {if !isset($_c['man_fields_email']) || $_c['man_fields_email'] neq 'no'}checked{/if}>
+                        {Lang::T('Email')}
+                    </label>
+                    <label class="col-md-3 control-label form-label">
+                        <input type="checkbox" name="man_fields_fname" value="yes"
+                            {if !isset($_c['man_fields_fname']) || $_c['man_fields_fname'] neq 'no'}checked{/if}>
+                        {Lang::T('Full Name')}
+                    </label>
+                    <label class="col-md-3 control-label form-label">
+                        <input type="checkbox" name="man_fields_address" value="yes"
+                            {if !isset($_c['man_fields_address']) || $_c['man_fields_address'] neq 'no'}checked{/if}>
+                        {Lang::T('Address')}
+                    </label>
+                </div>
+                <button class="btn btn-success btn-block w-100" type="submit">
+                    {Lang::T('Save Changes')}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel card">
+        <div class="card-header nux-settings-header" id="Security"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseSecurity" aria-controls="collapseSecurity" aria-expanded="false"><span>{Lang::T('Security')}</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3></div>
+        <div id="collapseSecurity" class="panel-collapse collapse" role="tabpanel" aria-labelledby="Security">
+            <div class="panel-body card-body">
+                <hr class="clearfix">
+                <h4 class="col-md-12" style="margin-top:0">{Lang::T('Session & Timeout')}</h4>
+                <div class="form-group mb-3">
+                <label class="col-md-3 control-label form-label">{Lang::T('Enable Session Timeout')}</label>
+                <div class="col-md-5">
+                    <label class="switch">
+                    <input type="checkbox" id="enable_session_timeout" value="1" name="enable_session_timeout"
+                            {if $_c['enable_session_timeout']==1}checked{/if}>
+                    <span class="slider"></span>
+                    </label>
+                </div>
+                <p class="help-block form-hint col-md-4">{Lang::T('Logout Admin if not Available/Online a period of time')}</p>
+                </div>
+    
+                <div class="form-group mb-3" id="timeout_duration_input" style="display: none;">
+                <label class="col-md-3 control-label form-label">{Lang::T('Timeout Duration')}</label>
+                <div class="col-md-5">
+                    <input type="number" value="{$_c['session_timeout_duration']}" class="form-control"
+                        name="session_timeout_duration" id="session_timeout_duration"
+                        placeholder="{Lang::T('Enter the session timeout duration (minutes)')}" min="1">
+                </div>
+                <p class="help-block form-hint col-md-4">{Lang::T('Idle Timeout, Logout Admin if Idle for xx minutes')}</p>
+                </div>
+    
+                <div class="form-group mb-3">
+                <label class="col-md-3 control-label form-label">{Lang::T('Single Admin Session')}</label>
+                <div class="col-md-5">
+                    <select name="single_session" id="single_session" class="form-control form-select">
+                    <option value="no">{Lang::T('No')}</option>
+                    <option value="yes" {if $_c['single_session']=='yes' }selected="selected" {/if}>{Lang::T('Yes')}</option>
+                    </select>
+                </div>
+                <p class="help-block form-hint col-md-4">{Lang::T('Admin can only have single session login, it will logout another session')}</p>
+                </div>
+    
+                <hr class="clearfix">
+                <h4 class="col-md-12" style="margin-top:0">{Lang::T('Cross Site Request Forgery')}</h4>
+                <div class="form-group mb-3">
+                <label class="col-md-3 control-label form-label">{Lang::T('Enable CSRF Validation')}</label>
+                <div class="col-md-5">
+                    <select name="csrf_enabled" id="csrf_enabled" class="form-control form-select">
+                    <option value="no">{Lang::T('No')}</option>
+                    <option value="yes" {if $_c['csrf_enabled']=='yes' }selected="selected" {/if}>{Lang::T('Yes')}</option>
+                    </select>
+                </div>
+                <p class="help-block form-hint col-md-4">
+                    <a href="https://en.wikipedia.org/wiki/Cross-site_request_forgery" target="_blank">{Lang::T('Cross-site request forgery')}</a>
+                </p>
+                </div>
+    
+                <hr class="clearfix">
+                <h4 class="col-md-12" style="margin-top:0">{Lang::T('Cloudflare Turnstile')}</h4>
+    
+                <div class="form-group mb-3">
+                <label class="col-md-3 control-label form-label">Turnstile Site Key</label>
+                <div class="col-md-5">
+                    <input type="text" class="form-control" name="turnstile_site_key"
+                        value="{$_c['turnstile_site_key']|escape}" placeholder="1x0000..." autocomplete="off">
+                </div>
+                <p class="help-block form-hint col-md-4">{Lang::T('Public key used for verification on the client side.')}</p>
+                </div>
+    
+                <div class="form-group mb-3">
+                <label class="col-md-3 control-label form-label">Turnstile Secret Key</label>
+                <div class="col-md-5">
+                    <input type="password" class="form-control" name="turnstile_secret_key"
+                        onmouseleave="this.type = 'password'" onmouseenter="this.type = 'text'"
+                        value="{$_c['turnstile_secret_key']|escape}" placeholder="{Lang::T('Leave blank to keep unchanged')}" autocomplete="off">
+                </div>
+                <p class="help-block form-hint col-md-4"><a href="https://developers.cloudflare.com/turnstile/" target="_blank">{Lang::T('Learn more about Turnstile')}</a></p>
+                </div>
+    
+                <div class="form-group mb-3">
+                <label class="col-md-3 control-label form-label">{Lang::T('Enable on Admin Login')}</label>
+                <div class="col-md-5">
+                    <select name="turnstile_admin_enabled" id="turnstile_admin_enabled" class="form-control form-select">
+                    <option value="0">{Lang::T('No')}</option>
+                    <option value="1" {if $_c['turnstile_admin_enabled']=='1'}selected="selected"{/if}>{Lang::T('Yes')}</option>
+                    </select>
+                </div>
+                <p class="help-block form-hint col-md-4">{Lang::T('Enable Turnstile for admin login page.')}</p>
+                </div>
+    
+                <div class="form-group mb-3">
+                <label class="col-md-3 control-label form-label">{Lang::T('Enable on Customer Login')}</label>
+                <div class="col-md-5">
+                    <select name="turnstile_client_enabled" id="turnstile_client_enabled" class="form-control form-select">
+                    <option value="0">{Lang::T('No')}</option>
+                    <option value="1" {if $_c['turnstile_client_enabled']=='1'}selected="selected"{/if}>{Lang::T('Yes')}</option>
+                    </select>
+                </div>
+                <p class="help-block form-hint col-md-4">{Lang::T('Enable Turnstile for customer login page.')}</p>
+                </div>
+    
+                <button class="btn btn-success btn-block w-100" type="submit">
+                {Lang::T('Save Changes')}
+                </button>
+            </div>
+        </div>
+
+        <script>
+            (function ($) {
+                function toggleTimeoutInput() {
+                var isChecked = $('#enable_session_timeout').is(':checked');
+                $('#timeout_duration_input').toggle(isChecked);
+                $('#session_timeout_duration').prop('required', isChecked);
+                }
+                function requireTurnstileSiteKey() {
+                var anyEnabled = $('#turnstile_admin_enabled').val() === '1' ||
+                                $('#turnstile_client_enabled').val() === '1';
+                $('input[name="turnstile_site_key"]').prop('required', anyEnabled);
+                }
+                $(function(){
+                toggleTimeoutInput();
+                requireTurnstileSiteKey();
+                $('#enable_session_timeout').on('change', toggleTimeoutInput);
+                $('#turnstile_admin_enabled, #turnstile_client_enabled').on('change', requireTurnstileSiteKey);
+                });
+            })(jQuery);
+        </script>
+    </div>
+
+    <div class="panel card">
+        <div class="card-header nux-settings-header" id="Voucher"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseVoucher" aria-controls="collapseVoucher" aria-expanded="false"><span>Voucher</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3></div>
+        <div id="collapseVoucher" class="panel-collapse collapse" role="tabpanel" aria-labelledby="Voucher">
+            <div class="panel-body card-body">
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Disable Voucher')}</label>
+                    <div class="col-md-5">
+                        <select name="disable_voucher" id="disable_voucher" class="form-control form-select">
+                            <option value="no" {if $_c['disable_voucher']=='no' }selected="selected" {/if}>
+                                {Lang::T('No')}
+                            </option>
+                            <option value="yes" {if $_c['disable_voucher']=='yes' }selected="selected" {/if}>
+                                {Lang::T('Yes')}
+                            </option>
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4">{Lang::T('Voucher activation menu will be hidden')}</p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Voucher Format')}</label>
+                    <div class="col-md-5">
+                        <select name="voucher_format" id="voucher_format" class="form-control form-select">
+                            <option value="up" {if $_c['voucher_format']=='up' }selected="selected" {/if}>UPPERCASE
+                            </option>
+                            <option value="low" {if $_c['voucher_format']=='low' }selected="selected" {/if}>
+                                lowercase
+                            </option>
+                            <option value="rand" {if $_c['voucher_format']=='rand' }selected="selected" {/if}>
+                                RaNdoM
+                            </option>
+                            <option value="numbers" {if $_c['voucher_format']=='numbers' }selected="selected" {/if}>
+                                Numbers
+                            </option>
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4">UPPERCASE lowercase RaNdoM</p>
+                </div>
+                {if $_c['disable_voucher'] != 'yes'}
+                    <div class="form-group mb-3">
+                        <label class="col-md-3 control-label form-label">{Lang::T('Redirect URL after Activation')}</label>
+                        <div class="col-md-5">
+                            <input type="text" class="form-control" id="voucher_redirect" name="voucher_redirect"
+                                placeholder="https://192.168.88.1/status" value="{$_c['voucher_redirect']}">
+                        </div>
+                        <p class="help-block form-hint col-md-4">
+                            {Lang::T('After Customer activate voucher or login, customer will be redirected to this
+                        url')}
+                        </p>
+                    </div>
+                {/if}
+                <button class="btn btn-success btn-block w-100" type="submit">
+                    {Lang::T('Save Changes')}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel card">
+        <div class="card-header nux-settings-header" id="FreeRadius"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseFreeRadius" aria-controls="collapseFreeRadius" aria-expanded="false"><span>FreeRadius</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3></div>
+        <div id="collapseFreeRadius" class="panel-collapse collapse" role="tabpanel" aria-labelledby="FreeRadius">
+            <div class="panel-body card-body">
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Enable Radius')}</label>
+                    <div class="col-md-5">
+                        <select name="radius_enable" id="radius_enable" class="form-control text-muted form-select">
+                            <option value="0">{Lang::T('No')}</option>
+                            <option value="1" {if $_c['radius_enable']}selected="selected" {/if}>{Lang::T('Yes')}
+                            </option>
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4"><a
+                            href="https://github.com/hotspotbilling/phpnuxbill/wiki/FreeRadius"
+                            target="_blank">{Lang::T('Radius Instructions')}</a></p>
+                </div>
+                <button class="btn btn-success btn-block w-100" type="submit">
+                    {Lang::T('Save Changes')}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel card">
+        <div class="card-header nux-settings-header" id="ExtendPostpaidExpiration"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseExtendPostpaidExpiration" aria-controls="collapseExtendPostpaidExpiration" aria-expanded="false"><span>{Lang::T('Extend Postpaid Expiration')}</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3></div>
+        <div id="collapseExtendPostpaidExpiration" class="panel-collapse collapse" role="tabpanel" aria-labelledby="ExtendPostpaidExpiration">
+            <div class="panel-body card-body">
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Allow Extend')}</label>
+                    <div class="col-md-5">
+                        <select name="extend_expired" id="extend_expired" class="form-control text-muted form-select">
+                            <option value="0">{Lang::T('No')}</option>
+                            <option value="1" {if $_c['extend_expired']==1}selected="selected" {/if}>
+                                {Lang::T('Yes')}</option>
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4">{Lang::T('Customer can request to extend expirations')}</p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Extend Days')}</label>
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" name="extend_days" placeholder="3"
+                            value="{$_c['extend_days']}">
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Confirmation Message')}</label>
+                    <div class="col-md-5">
+                        <textarea type="text" rows="4" class="form-control" name="extend_confirmation"
+                            placeholder="{Lang::T('i agree to extends and will paid full after this')}">{$_c['extend_confirmation']}</textarea>
+                    </div>
+                </div>
+                <button class="btn btn-success btn-block w-100" type="submit">
+                    {Lang::T('Save Changes')}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel card">
+        <div class="card-header nux-settings-header" id="CustomerBalanceSystem"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseCustomerBalanceSystem" aria-controls="collapseCustomerBalanceSystem" aria-expanded="false"><span>{Lang::T('Customer Balance System')}</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3></div>
+        <div id="collapseCustomerBalanceSystem" class="panel-collapse collapse" role="tabpanel" aria-labelledby="CustomerBalanceSystem">
+            <div class="panel-body card-body">
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Enable System')}</label>
+                    <div class="col-md-5">
+                        <select name="enable_balance" id="enable_balance" class="form-control form-select">
+                            <option value="no" {if $_c['enable_balance']=='no' }selected="selected" {/if}>
+                                {Lang::T('No')}
+                            </option>
+                            <option value="yes" {if $_c['enable_balance']=='yes' }selected="selected" {/if}>
+                                {Lang::T('Yes')}
+                            </option>
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4">{Lang::T('Customer can deposit money to buy voucher')}</p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Allow Transfer')}</label>
+                    <div class="col-md-5">
+                        <select name="allow_balance_transfer" id="allow_balance_transfer" class="form-control form-select">
+                            <option value="no" {if $_c['allow_balance_transfer']=='no' }selected="selected" {/if}>
+                                {Lang::T('No')}</option>
+                            <option value="yes" {if $_c['allow_balance_transfer']=='yes' }selected="selected" {/if}>
+                                {Lang::T('Yes')}</option>
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4">{Lang::T('Allow balance transfer between customers')}</p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Minimum Balance Transfer')}</label>
+                    <div class="col-md-5">
+                        <input type="number" class="form-control" id="minimum_transfer" name="minimum_transfer"
+                            value="{$_c['minimum_transfer']}">
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Allow Balance Custom
+                        Amount')}</label>
+                    <div class="col-md-5">
+                        <select name="allow_balance_custom" id="allow_balance_custom" class="form-control form-select">
+                            <option value="no">
+                                {Lang::T('No')}
+                            </option>
+                            <option value="yes" {if $_c['allow_balance_custom']=='yes' }selected="selected" {/if}>
+                                {Lang::T('Yes')}
+                            </option>
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4"><small>
+                            {Lang::T('Allow Customer buy balance with any amount')}
+                        </small>
+                    </p>
+                </div>
+                <button class="btn btn-success btn-block w-100" type="submit">
+                    {Lang::T('Save Changes')}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel card">
+        <div class="card-header nux-settings-header" id="TelegramNotification"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseTelegramNotification" aria-controls="collapseTelegramNotification" aria-expanded="false"><span>{Lang::T('Telegram Notification')}</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3><div class="nux-settings-actions"><a class="btn btn-outline-primary btn-sm nux-settings-test" href="javascript:testTg()"><i class="ti ti-brand-telegram" aria-hidden="true"></i> Test TG</a></div></div>
+        <div id="collapseTelegramNotification" class="panel-collapse collapse" role="tabpanel" aria-labelledby="TelegramNotification">
+            <div class="panel-body card-body">
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Telegram Bot Token')}</label>
+                    <div class="col-md-5">
+                        <input type="password" class="form-control" id="telegram_bot" name="telegram_bot"
+                            onmouseleave="this.type = 'password'" onmouseenter="this.type = 'text'"
+                            value="{$_c['telegram_bot']}" placeholder="123456:asdasgdkuasghddlashdashldhalskdklasd">
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Telegram User/Channel/Group ID')}</label>
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" id="telegram_target_id" name="telegram_target_id"
+                            value="{$_c['telegram_target_id']}" placeholder="12345678">
+                    </div>
+                </div>
+                <small id="emailHelp" class="form-text text-muted">
+                    {Lang::T('You will get Payment and Error notification')}
+                </small>
+                <button class="btn btn-success btn-block w-100" type="submit">
+                    {Lang::T('Save Changes')}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel card">
+        <div class="card-header nux-settings-header" id="SMSNotification"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseSMSNotification" aria-controls="collapseSMSNotification" aria-expanded="false"><span>{Lang::T('SMS Notification')}</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3><div class="nux-settings-actions"><a class="btn btn-outline-primary btn-sm nux-settings-test" href="javascript:testSms()"><i class="ti ti-message" aria-hidden="true"></i> 
+                            {Lang::T('Test SMS')}
+                        </a></div></div>
+        <div id="collapseSMSNotification" class="panel-collapse collapse" role="tabpanel" aria-labelledby="SMSNotification">
+            <div class="panel-body card-body">
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('SMS Server URL')}</label>
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" id="sms_url" name="sms_url" value="{$_c['sms_url']}"
+                            placeholder="https://domain/?param_number=[number]&param_text=[text]&secret=">
+                    </div>
+                    <p class="help-block form-hint col-md-4">{Lang::T('Must include')} <b>[text]</b> &amp; <b>[number]</b>,
+                        {Lang::T('it will be replaced.')}
+                    </p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Or use Mikrotik SMS')}</label>
+                    <div class="col-md-5">
+                        <select class="form-control form-select" onchange="document.getElementById('sms_url').value = this.value">
+                            <option value="">{Lang::T('Select Router')}</option>
+                            {foreach $r as $rs}
+                                <option value="{$rs['name']}" {if $rs['name']==$_c['sms_url']}selected{/if}>
+                                    {$rs['name']}</option>
+                            {/foreach}
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4">{Lang::T('Must include')} <b>[text]</b> &amp; <b>[number]</b>,
+                        {Lang::T('it will be replaced.')}
+                    </p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Mikrotik SMS Command')}</label>
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" id="mikrotik_sms_command" name="mikrotik_sms_command"
+                            value="{$_c['mikrotik_sms_command']}" placeholder="mikrotik_sms_command">
+                    </div>
+                </div>
+                <small id="emailHelp" class="form-text text-muted">{Lang::T('You can use')} WhatsApp
+                    {Lang::T('in here too.')} <a href="https://wa.nux.my.id/login" target="_blank">{Lang::T('Free
+                        Server')}</a></small>
+
+                <button class="btn btn-success btn-block w-100" type="submit">
+                    {Lang::T('Save Changes')}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel card">
+        <div class="card-header nux-settings-header" id="WhatsappNotification"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseWhatsappNotification" aria-controls="collapseWhatsappNotification" aria-expanded="false"><span>{Lang::T('Whatsapp Notification')}</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3><div class="nux-settings-actions"><a class="btn btn-outline-primary btn-sm nux-settings-test" href="javascript:testWa()"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> Test WA</a></div></div>
+        <div id="collapseWhatsappNotification" class="panel-collapse collapse" role="tabpanel" aria-labelledby="WhatsappNotification">
+            <div class="panel-body card-body">
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('WhatsApp Server URL')}</label>
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" id="wa_url" name="wa_url" value="{$_c['wa_url']}"
+                            placeholder="https://domain/?param_number=[number]&param_text=[text]&secret=">
+                    </div>
+                    <p class="help-block form-hint col-md-4">{Lang::T('Must include')} <b>[text]</b> &amp; <b>[number]</b>,
+                        {Lang::T('it will be replaced.')}</p>
+                </div>
+                <small id="emailHelp" class="form-text text-muted">{Lang::T('You can use')} WhatsApp
+                    {Lang::T('in here too.')} <a href="https://wa.nux.my.id/login" target="_blank">{Lang::T('Free
+                        Server')}</a></small>
+                <button class="btn btn-success btn-block w-100" type="submit">
+                    {Lang::T('Save Changes')}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel card">
+        <div class="card-header nux-settings-header" id="EmailNotification"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseEmailNotification" aria-controls="collapseEmailNotification" aria-expanded="false"><span>{Lang::T('Email Notification')}</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3><div class="nux-settings-actions"><a class="btn btn-outline-primary btn-sm nux-settings-test" href="javascript:testEmail()"><i class="ti ti-mail" aria-hidden="true"></i> Test
+                            Email</a></div></div>
+        <div id="collapseEmailNotification" class="panel-collapse collapse" role="tabpanel" aria-labelledby="EmailNotification">
+            <div class="panel-body card-body">
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">SMTP Host : Port</label>
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" id="smtp_host" name="smtp_host"
+                            value="{$_c['smtp_host']}" placeholder="smtp.host.tld">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="number" class="form-control" id="smtp_port" name="smtp_port"
+                            value="{$_c['smtp_port']}" placeholder="465 587 port">
+                    </div>
+                    <p class="help-block form-hint col-md-4">{Lang::T('Empty this to use internal mail() PHP')}</p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('SMTP Username')}</label>
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" id="smtp_user" name="smtp_user"
+                            value="{$_c['smtp_user']}" placeholder="user@host.tld">
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('SMTP Password')}</label>
+                    <div class="col-md-5">
+                        <input type="password" class="form-control" id="smtp_pass" name="smtp_pass"
+                            value="{$_c['smtp_pass']}" onmouseleave="this.type = 'password'"
+                            onmouseenter="this.type = 'text'">
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('SMTP Security')}</label>
+                    <div class="col-md-5">
+                        <select name="smtp_ssltls" id="smtp_ssltls" class="form-control form-select">
+                            <option value="" {if $_c['smtp_ssltls']=='' }selected="selected" {/if}>Not Secure
+                            </option>
+                            <option value="ssl" {if $_c['smtp_ssltls']=='ssl' }selected="selected" {/if}>SSL
+                            </option>
+                            <option value="tls" {if $_c['smtp_ssltls']=='tls' }selected="selected" {/if}>TLS
+                            </option>
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4">UPPERCASE lowercase RaNdoM</p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">Mail {Lang::T('From')}</label>
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" id="mail_from" name="mail_from"
+                            value="{$_c['mail_from']}" placeholder="noreply@host.tld">
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Mail Reply To')}</label>
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" id="mail_reply_to" name="mail_reply_to"
+                            value="{$_c['mail_reply_to']}" placeholder="support@host.tld">
+                    </div>
+                    <p class="help-block form-hint col-md-4">
+                        {Lang::T('Customer will reply email to this address, empty if you want to use From
+                        Address')}
+                    </p>
+                </div>
+
+                <button class="btn btn-success btn-block w-100" type="submit">
+                    {Lang::T('Save Changes')}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel card">
+        <div class="card-header nux-settings-header" id="UserNotification"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseUserNotification" aria-controls="collapseUserNotification" aria-expanded="false"><span>{Lang::T('User Notification')}</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3></div>
+        <div id="collapseUserNotification" class="panel-collapse collapse" role="tabpanel" aria-labelledby="UserNotification">
+            <div class="panel-body card-body">
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Expired Notification')}</label>
+                    <div class="col-md-5">
+                        <select name="user_notification_expired" id="user_notification_expired" class="form-control form-select">
+                            <option value="none">{Lang::T('None')}</option>
+                            <option value="wa" {if $_c['user_notification_expired']=='wa' }selected="selected" {/if}>
+                                {Lang::T('By WhatsApp')}</option>
+                            <option value="sms" {if $_c['user_notification_expired']=='sms' }selected="selected" {/if}>
+                                {Lang::T('By SMS')}</option>
+                            <option value="email" {if $_c['user_notification_expired']=='email' }selected="selected"
+                                {/if}>{Lang::T('By Email')}</option>
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4">{Lang::T('User will get notification when package expired')}</p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Payment Notification')}</label>
+                    <div class="col-md-5">
+                        <select name="user_notification_payment" id="user_notification_payment" class="form-control form-select">
+                            <option value="none">{Lang::T('None')}</option>
+                            <option value="wa" {if $_c['user_notification_payment']=='wa' }selected="selected" {/if}>
+                                {Lang::T('By WhatsApp')}</option>
+                            <option value="sms" {if $_c['user_notification_payment']=='sms' }selected="selected" {/if}>
+                                {Lang::T('By SMS')}</option>
+                            <option value="email" {if $_c['user_notification_payment']=='email' }selected="selected"
+                                {/if}>{Lang::T('By Email')}</option>
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4">
+                        {Lang::T('User will get invoice notification when buy package or package refilled')}</p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Reminder Notification')}</label>
+                    <div class="col-md-5">
+                        <select name="user_notification_reminder" id="user_notification_reminder" class="form-control form-select">
+                            <option value="none">{Lang::T('None')}</option>
+                            <option value="wa" {if $_c['user_notification_reminder']=='wa' }selected="selected" {/if}>
+                                {Lang::T('By WhatsApp')}</option>
+                            <option value="sms" {if $_c['user_notification_reminder']=='sms' }selected="selected" {/if}>
+                                {Lang::T('By SMS')}</option>
+                            <option value="sms" {if $_c['user_notification_reminder']=='email' }selected="selected"
+                                {/if}>{Lang::T('By Email')}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Reminder Notify Intervals')}</label><br>
+                    <label class="col-md-3 control-label form-label">
+                        <input type="checkbox" name="notification_reminder_1day" value="yes"
+                            {if !isset($_c['notification_reminder_1day']) || $_c['notification_reminder_1day'] neq 'no'}checked{/if}>
+                        {Lang::T('1 Day')}
+                    </label>
+                    <label class="col-md-3 control-label form-label">
+                        <input type="checkbox" name="notification_reminder_3days" value="yes"
+                            {if !isset($_c['notification_reminder_3days']) || $_c['notification_reminder_3days'] neq 'no'}checked{/if}>
+                        {Lang::T('3 Days')}
+                    </label>
+                    <label class="col-md-3 control-label form-label">
+                        <input type="checkbox" name="notification_reminder_7days" value="yes"
+                            {if !isset($_c['notification_reminder_7days']) || $_c['notification_reminder_7days'] neq 'no'}checked{/if}>
+                        {Lang::T('7 Days')}
+                    </label>
+                </div>
+                <button class="btn btn-success btn-block w-100" type="submit">
+                    {Lang::T('Save Changes')}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel card">
+        <div class="card-header nux-settings-header" id="TawkToChatWidget"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseTawkToChatWidget" aria-controls="collapseTawkToChatWidget" aria-expanded="false"><span>{Lang::T('Tawk.to Chat Widget')}</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3></div>
+        <div id="collapseTawkToChatWidget" class="panel-collapse collapse" role="tabpanel" aria-labelledby="TawkToChatWidget">
+            <div class="panel-body card-body">
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">https://tawk.to/chat/</label>
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" id="tawkto" name="tawkto" value="{$_c['tawkto']}"
+                            placeholder="62f1ca7037898912e961f5/1ga07df">
+                    </div>
+                    <p class="help-block form-hint col-md-4">{Lang::T('From Direct Chat Link.')}</p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">Tawk.to Javascript API key</label>
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" id="tawkto_api_key" name="tawkto_api_key"
+                            value="{$_c['tawkto_api_key']}" placeholder="39e52264cxxxxxxxxxxxxxdd078af5342e8">
+                    </div>
+                </div>
+                <label class="col-md-2"></label>
+                <p class="col-md-5 help-block form-hint">/ip hotspot walled-garden<br>
+                    add dst-host=tawk.to<br>
+                    add dst-host=*.tawk.to</p>
+                <button class="btn btn-success btn-block w-100" type="submit">
+                    {Lang::T('Save Changes')}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel card">
+        <div class="card-header nux-settings-header" id="APIKey"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseAPIKey" aria-controls="collapseAPIKey" aria-expanded="false"><span>API Key</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3></div>
+        <div id="collapseAPIKey" class="panel-collapse collapse" role="tabpanel" aria-labelledby="APIKey">
+            <div class="panel-body card-body">
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Access Token')}</label>
+                    <div class="col-md-5">
+                        <input type="password" class="form-control" id="api_key" name="api_key" value="{$_c['api_key']}"
+                            placeholder="{Lang::T('Empty this to randomly created API key')}"
+                            onmouseleave="this.type = 'password'" onmouseenter="this.type = 'text'">
+                    </div>
+                    <p class="col-md-4 help-block form-hint">{Lang::T('This Token will act as SuperAdmin/Admin')}</p>
+                </div>
+                <button class="btn btn-success btn-block w-100" type="submit">
+                    {Lang::T('Save Changes')}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel card">
+        <div class="card-header nux-settings-header" id="Proxy"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseProxy" aria-controls="collapseProxy" aria-expanded="false"><span>{Lang::T('Proxy')}</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3></div>
+        <div id="collapseProxy" class="panel-collapse collapse" role="tabpanel" aria-labelledby="Proxy">
+            <div class="panel-body card-body">
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Proxy Server')}</label>
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" id="http_proxy" name="http_proxy"
+                            value="{$_c['http_proxy']}" placeholder="127.0.0.1:3128">
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Proxy Server Login')}</label>
+                    <div class="col-md-5">
+                        <input type="password" class="form-control" id="http_proxyauth" name="http_proxyauth"
+                            autocomplete="off" value="{$_c['http_proxyauth']}" placeholder="username:password"
+                            onmouseleave="this.type = 'password'" onmouseenter="this.type = 'text'">
+                    </div>
+                </div>
+                <button class="btn btn-success btn-block w-100" type="submit">
+                    {Lang::T('Save Changes')}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel card">
+        <div class="card-header nux-settings-header" id="TaxSystem"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseTaxSystem" aria-controls="collapseTaxSystem" aria-expanded="false"><span>{Lang::T('Tax System')}</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3></div>
+        <div id="collapseTaxSystem" class="panel-collapse collapse" role="tabpanel" aria-labelledby="TaxSystem">
+            <div class="panel-body card-body">
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Enable Tax System')}</label>
+                    <div class="col-md-5">
+                        <select name="enable_tax" id="enable_tax" class="form-control form-select">
+                            <option value="no" {if $_c['enable_tax']=='no' }selected="selected" {/if}>
+                                {Lang::T('No')}
+                            </option>
+                            <option value="yes" {if $_c['enable_tax']=='yes' }selected="selected" {/if}>
+                                {Lang::T('Yes')}
+                            </option>
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4">{Lang::T('Tax will be calculated in Internet Plan Price')}</p>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Tax Rate')}</label>
+                    <div class="col-md-5">
+                        <select name="tax_rate" id="tax_rate" class="form-control form-select">
+                            <option value="0.5" {if $_c['tax_rate']=='0.5' }selected="selected" {/if}>
+                                0.5
+                            </option>
+                            <option value="1" {if $_c['tax_rate']=='1' }selected="selected" {/if}>
+                                1
+                            </option>
+                            <option value="1.5" {if $_c['tax_rate']=='1.5' }selected="selected" {/if}>
+                                1.5
+                            </option>
+                            <option value="2" {if $_c['tax_rate']=='2' }selected="selected" {/if}>
+                                2
+                            </option>
+                            <option value="5" {if $_c['tax_rate']=='5' }selected="selected" {/if}>
+                                5
+                            </option>
+                            <option value="10" {if $_c['tax_rate']=='10' }selected="selected" {/if}>
+                                10
+                            </option>
+                            <!-- Custom tax rate option -->
+                            <option value="custom" {if $_c['tax_rate']=='custom' }selected="selected" {/if}>
+                                {Lang::T('Custome')}</option>
+                        </select>
+                    </div>
+                    <p class="help-block form-hint col-md-4">{Lang::T('Tax Rates by percentage')}</p>
+                </div>
+                <!-- Custom tax rate input field (initially hidden) -->
+                <div class="form-group mb-3" id="customTaxRate" style="display: none;">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Custome Tax Rate')}</label>
+                    <div class="col-md-5">
+                        <input type="text" value="{$_c['custom_tax_rate']}" class="form-control" name="custom_tax_rate"
+                            id="custom_tax_rate" placeholder="{Lang::T('Enter Custome Tax Rate')}">
+                    </div>
+                    <p class="help-block form-hint col-md-4">{Lang::T('Enter the custom tax rate (e.g., 3.75 for 3.75%)')}</p>
+                </div>
+
+                <button class="btn btn-success btn-block w-100" type="submit">
+                    {Lang::T('Save Changes')}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel card">
+        <div class="card-header nux-settings-header" id="GithubAuthentication"><h3 class="card-title nux-settings-title"><button type="button" class="nux-settings-toggle" data-bs-toggle="collapse" data-bs-target="#collapseAuthentication" aria-controls="collapseAuthentication" aria-expanded="false"><span>Github {Lang::T('Authentication')}</span><i class="ti ti-chevron-down nux-settings-chevron" aria-hidden="true"></i></button></h3></div>
+        <div id="collapseAuthentication" class="panel-collapse collapse" role="tabpanel" aria-labelledby="Authentication">
+            <div class="panel-body card-body">
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Github Username')}</label>
+                    <div class="col-md-5">
+                        <div class="input-group">
+                            <span class="input-group-addon input-group-text">https://github.com/</span>
+                            <input type="text" class="form-control" id="github_username" name="github_username"
+                                value="{$_c['github_username']}" placeholder="ibnux">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="col-md-3 control-label form-label">{Lang::T('Github Token')}</label>
+                    <div class="col-md-5">
+                        <input type="password" class="form-control" id="github_token" name="github_token"
+                            value="{$_c['github_token']}" placeholder="ghp_........"
+                            onmouseleave="this.type = 'password'" onmouseenter="this.type = 'text'">
+                    </div>
+                    <span class="help-block form-hint col-md-4"><a href="https://github.com/settings/tokens/new"
+                            target="_blank">{Lang::T('Create GitHub personal access token')} (classic)</a>,
+                        {Lang::T('only need repo
+                        scope')}</span>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label form-label col-md-offset-2 offset-md-2 col-md-8" style="text-align: left;">{Lang::T('This
+                        will allow
+                        you to download plugin from private/paid repository')}</label>
+                </div>
+                <button class="btn btn-success btn-block w-100" type="submit">
+                    {Lang::T('Save Changes')}
+                </button>
+            </div>
+        </div>
+    </div>
+</form>
+<div class="alert alert-info nux-help-alert" id="callout-navbar-role">
+    <h4><b>{Lang::T('Settings For Mikrotik')}</b></h4>
+    <p>/ip hotspot walled-garden <br>
+        add dst-host={$_domain} <br>
+        add dst-host=*.{$_domain}
+    </p>
+    <br>
+    <h4><b>{Lang::T('Settings For Cron Expired')}</b></h4>
+    <p>
+        # {Lang::T('Expired Cronjob Every 5 Minutes [Recommended]')}<br>
+        */5 * * * * cd {$dir} && {$php} cron.php
+        <br><br>
+        # {Lang::T('Expired Cronjob Every 1 Hour')}<br>
+        0 * * * * cd {$dir} && {$php} cron.php
+    </p>
+    <br>
+    <h4><b>{Lang::T('Settings For Cron Reminder')}</b></h4>
+    <p>
+        # {Lang::T('Reminder Cronjob Every 7 AM')}<br>
+        0 7 * * * cd {$dir} && {$php} cron_reminder.php
+    </p>
+</div>
+
+<script>
+    function testWa() {
+        var target = prompt("Phone number\nSave First before Test", "");
+        if (target != null) {
+            window.location.href = '{Text::url('settings/app&testWa=')}' + target;
+        }
+    }
+
+    function testSms() {
+        var target = prompt("Phone number\nSave First before Test", "");
+        if (target != null) {
+            window.location.href = '{Text::url('settings/app&testSms=')}' + target;
+        }
+    }
+
+
+    function testEmail() {
+        var target = prompt("Email\nSave First before Test", "");
+        if (target != null) {
+            window.location.href = '{Text::url('settings/app&testEmail=')}' + target;
+        }
+    }
+
+    function testTg() {
+        window.location.href = '{Text::url('settings/app&testTg=test')}';
+    }
+</script>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var sectionTimeoutCheckbox = document.getElementById('enable_session_timeout');
+        var timeoutDurationInput = document.getElementById('timeout_duration_input');
+        var timeoutDurationField = document.getElementById('session_timeout_duration');
+
+        if (sectionTimeoutCheckbox.checked) {
+            timeoutDurationInput.style.display = 'block';
+            timeoutDurationField.required = true;
+        }
+
+        sectionTimeoutCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                timeoutDurationInput.style.display = 'block';
+                timeoutDurationField.required = true;
+            } else {
+                timeoutDurationInput.style.display = 'none';
+                timeoutDurationField.required = false;
+            }
+        });
+
+        document.querySelector('form').addEventListener('submit', function(event) {
+            if (sectionTimeoutCheckbox.checked && (!timeoutDurationField.value || isNaN(
+                    timeoutDurationField.value))) {
+                event.preventDefault();
+                alert('Please enter a valid session timeout duration.');
+                timeoutDurationField.focus();
+            }
+        });
+    });
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Function to toggle visibility of custom tax rate input field
+        function toggleCustomTaxRate() {
+            var taxRateSelect = document.getElementById("tax_rate");
+            var customTaxRateInput = document.getElementById("customTaxRate");
+
+            if (taxRateSelect.value === "custom") {
+                customTaxRateInput.style.display = "block";
+            } else {
+                customTaxRateInput.style.display = "none";
+            }
+        }
+
+        // Call the function when the page loads
+        toggleCustomTaxRate();
+
+        // Call the function whenever the tax rate dropdown value changes
+        document.getElementById("tax_rate").addEventListener("change", toggleCustomTaxRate);
+    });
+</script>
+<script>
+    document.getElementById('login_page_type').addEventListener('change', function() {
+        var selectedValue = this.value;
+        var customFields = document.getElementById('customFields');
+
+        if (selectedValue === 'custom') {
+            customFields.style.display = 'block';
+        } else {
+            customFields.style.display = 'none';
+        }
+    });
+    document.getElementById('login_page_type').dispatchEvent(new Event('change'));
+</script>
+{include file="sections/footer.tpl"}

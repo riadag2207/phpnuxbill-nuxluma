@@ -1,0 +1,1 @@
+<div class="card nux-dashboard-status-card"><div class="card-body nux-system-status"><span class="avatar bg-blue-lt text-blue"><i class="ti ti-credit-card" aria-hidden="true"></i></span><div><div class="fw-medium">{Lang::T('Payment Gateway')}</div><div class="text-secondary small">{str_replace(',',', ',$_c['payment_gateway'])|escape:'html'}</div></div></div></div>
