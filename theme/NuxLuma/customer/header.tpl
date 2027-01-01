@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>{$_title} - {$_c['CompanyName']}</title>
 
     <script>
@@ -33,6 +33,7 @@
     <link rel="stylesheet" href="{$_theme|escape}/assets/portal.css?v=2.0.3">
     <link rel="stylesheet" href="{$_theme|escape}/assets/ultimate-components.css?v=2.0.5">
     <link rel="stylesheet" href="{$_theme|escape}/assets/customer-pages.css?v=2.0.6">
+    <link rel="stylesheet" href="{$_theme|escape}/assets/customer-app.css?v=2.0.8">
     <link rel="stylesheet" href="{$app_url}/ui/ui/styles/fontawesome.css">
     <link rel="stylesheet" href="{$_theme|escape}/assets/motion.css?v=1">
     <script src="{$app_url}/ui/ui/scripts/jquery.min.js"></script>
@@ -40,6 +41,7 @@
     <script src="{$_theme|escape}/assets/tabler.min.js"></script>
     <script src="{$_theme|escape}/assets/portal.js?v=11"></script>
     <script src="{$_theme|escape}/assets/motion.js?v=1" defer></script>
+    <script src="{$_theme|escape}/assets/customer-app.js?v=2.0.8" defer></script>
 {if isset($xheader)}
         {$xheader}
     {/if}
@@ -83,6 +85,62 @@
     </div>
     
 <div class="page">
+    <nav class="nux-mobile-nav d-print-none" aria-label="{Lang::T('Menu')}">
+        <div class="nux-mobile-shape" aria-hidden="true">
+            <i class="nux-mobile-side nux-mobile-side-start"></i>
+            <svg class="nux-mobile-notch" width="140">
+                <path class="nux-mobile-notch-fill" d="M0 0H5.5A22 22 0 0 1 27 17.33A44 44 0 0 0 113 17.33A22 22 0 0 1 134.5 0H140V240H0Z" />
+                <path class="nux-mobile-notch-line" d="M0 .5H5.5A22 22 0 0 1 27 17.83A44 44 0 0 0 113 17.83A22 22 0 0 1 134.5 .5H140" />
+            </svg>
+            <i class="nux-mobile-side nux-mobile-side-end"></i>
+            <i class="nux-mobile-glow"></i>
+        </div>
+        <a href="{Text::url('home')}" class="nux-mobile-item {if $_system_menu eq 'home' }active {/if}"{if $_system_menu eq 'home' } aria-current="page"{/if}>
+            <span class="nux-mobile-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M10.2 1.9a2.8 2.8 0 0 1 3.6 0l7.2 6.2a2.8 2.8 0 0 1 1 2.1V19a3 3 0 0 1 -3 3h-2a1.5 1.5 0 0 1 -1.5 -1.500V17a1.5 1.5 0 0 0 -1.5 -1.500h-4A1.5 1.5 0 0 0 8.5 17v3.500A1.5 1.5 0 0 1 7 22H5a3 3 0 0 1 -3 -3v-8.800a2.8 2.8 0 0 1 1 -2.100z" />
+                </svg></span>
+            <span class="nux-mobile-label">{Lang::T('Home')}</span>
+        </a>
+        <a href="{Text::url('order/history')}" class="nux-mobile-item {if $_system_menu eq 'history' }active {/if}"{if $_system_menu eq 'history' } aria-current="page"{/if}>
+            <span class="nux-mobile-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path class="nux-mobile-cut" d="M12 7v5.200l3.2 2" />
+                </svg></span>
+            <span class="nux-mobile-label">{Lang::T('History')}</span>
+        </a>
+        <div class="nux-mobile-item nux-mobile-fab-slot{if $_system_menu eq 'package' } active {/if}">
+            <a href="{Text::url('order/package')}" class="nux-mobile-fab" title="{Lang::T('Buy Package')}"
+                aria-label="{Lang::T('Buy Package')}"{if $_system_menu eq 'package' } aria-current="page"{/if}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                        d="M6 2a1 1 0 0 1 .993 .883l.007 .117v1.068l13.071 .935a1 1 0 0 1 .929 1.024l-.01 .114l-1 7a1 1 0 0 1 -.877 .853l-.113 .006h-12v2h10a3 3 0 1 1 -2.995 3.176l-.005 -.176l.005 -.176c.017 -.288 .074 -.564 .166 -.824h-5.342a3 3 0 1 1 -5.824 1.176l-.005 -.176l.005 -.176a3.002 3.002 0 0 1 1.995 -2.654v-12.17h-1a1 1 0 0 1 -.993 -.883l-.007 -.117a1 1 0 0 1 .883 -.993l.117 -.007h2zm0 16a1 1 0 1 0 0 2a1 1 0 0 0 0 -2zm11 0a1 1 0 1 0 0 2a1 1 0 0 0 0 -2z" />
+                </svg></a>
+        </div>
+        {if DataUsage::enabled()}
+        <a href="{Text::url('usage')}" class="nux-mobile-item {if $_system_menu eq 'usage' || $_routes[0]|default:'' eq 'usage' }active {/if}"{if $_system_menu eq 'usage' || $_routes[0]|default:'' eq 'usage' } aria-current="page"{/if}>
+            <span class="nux-mobile-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                    <path class="nux-mobile-cut" d="M7.5 16.500v-3M12 16.500v-9M16.5 16.500v-5.5" />
+                </svg></span>
+            <span class="nux-mobile-label">{Lang::T('Usage')}</span>
+        </a>
+        {else}
+        <a href="{Text::url('mail')}" class="nux-mobile-item {if $_system_menu eq 'inbox' }active {/if}"{if $_system_menu eq 'inbox' } aria-current="page"{/if}>
+            <span class="nux-mobile-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path class="nux-mobile-cut" d="M9.3 9.300a2.7 2.7 0 1 1 4 2.400c-.9 .5 -1.3 1 -1.3 1.900M12 17v.01" />
+                </svg></span>
+            <span class="nux-mobile-label">{Lang::T('Support')}</span>
+        </a>
+        {/if}
+        <button type="button" id="nuxMobileMore" class="nux-mobile-item" data-bs-toggle="collapse" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu" aria-expanded="false">
+            <span class="nux-mobile-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <circle cx="4" cy="12" r="2.9" />
+                    <circle cx="12" cy="12" r="2.9" />
+                    <circle cx="20" cy="12" r="2.9" />
+                </svg></span>
+            <span class="nux-mobile-label">{Lang::T('More')}</span>
+        </button>
+    </nav>
       <header class="navbar navbar-expand-md d-print-none nux-topbar">
         <div class="container-xl nux-top-container">
           <button class="btn btn-icon btn-ghost-secondary d-lg-none nux-horizontal-toggler" id="nuxSidebarToggle" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu" aria-expanded="false" aria-label="{Lang::T('Menu')}"><i class="ti ti-menu-2" aria-hidden="true"></i></button><a class="navbar-brand nux-horizontal-brand" href="{Text::url('home')}"><span class="nux-brand-mark"><i class="ti ti-wifi" aria-hidden="true"></i></span><span>{$_c['CompanyName']|escape:'html'}</span></a>
@@ -105,7 +163,7 @@
                         </li>
                         <li class="dropdown notifications-menu">
                             <a href="#" class="dropdown-toggle" data-toggle="dropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{Lang::T('Inbox')|escape}">
-                                <i class="fa fa-envelope-o ti ti-mail"></i>
+                                <i class="fa fa-envelope-o ti ti-mail nux-inbox-desktop" aria-hidden="true"></i><i class="ti ti-bell nux-inbox-mobile" aria-hidden="true"></i>
                                 <span class="label badge label-warning bg-warning text-white"
                                     api-get-text="{Text::url('autoload_user/inbox_unread')}"></span>
                             </a>

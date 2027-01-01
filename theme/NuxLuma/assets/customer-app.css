@@ -1,0 +1,145 @@
+/* Customer web app chrome: Ultimate's notch geometry, NuxLuma's own palette.
+   Mobile only; desktop, public pages and administrator templates are untouched. */
+.nux-mobile-nav,
+body.nux-customer .nux-inbox-mobile { display:none !important; }
+
+@media screen and (max-width:767.98px) {
+  body.nux-tabler.nux-customer.nux-horizontal-shell {
+    --nux-phone-nav-height:68px;
+    --nux-phone-safe:env(safe-area-inset-bottom,0px);
+    --nux-phone-nav-bg:var(--nux-surface);
+    --nux-phone-nav-line:var(--nux-line);
+    --nux-phone-fab:#206bc4;
+    --nux-phone-fab-shadow:0 6px 16px rgba(32,107,196,.30);
+  }
+  body.nux-customer .nux-mobile-nav {
+    position:fixed; z-index:1035; isolation:isolate; inset:auto 0 0;
+    display:flex !important; align-items:stretch; width:100%;
+    min-height:calc(var(--nux-phone-nav-height) + var(--nux-phone-safe));
+    padding:0 max(3px,env(safe-area-inset-right,0px)) 0 max(3px,env(safe-area-inset-left,0px));
+    box-sizing:border-box; background:none;
+  }
+  body.nux-customer .nux-mobile-shape {
+    position:absolute; inset:0; z-index:-1; pointer-events:none;
+    filter:drop-shadow(0 -3px 10px rgba(15,23,42,.10));
+  }
+  body.nux-customer .nux-mobile-side {
+    position:absolute; top:0; bottom:0; width:calc(50% - 69px);
+    background:var(--nux-phone-nav-bg); border-top:1px solid var(--nux-phone-nav-line);
+  }
+  body.nux-customer .nux-mobile-side-start { left:0; border-top-left-radius:20px; }
+  body.nux-customer .nux-mobile-side-end { right:0; border-top-right-radius:20px; }
+  body.nux-customer .nux-mobile-notch {
+    position:absolute; top:0; left:calc(50% - 70px); width:140px; height:100%; overflow:hidden;
+  }
+  body.nux-customer .nux-mobile-notch-fill { fill:var(--nux-phone-nav-bg); }
+  body.nux-customer .nux-mobile-notch-line { fill:none; stroke:var(--nux-phone-nav-line); }
+  body.nux-customer .nux-mobile-glow {
+    position:absolute; top:-8px; left:calc(50% - 44px); width:88px; height:68px;
+    background:radial-gradient(closest-side,var(--nux-phone-fab),transparent); opacity:.12;
+  }
+  body.nux-customer .nux-mobile-item {
+    flex:1 1 0; min-width:0; border:0; border-radius:0; background:none;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:5px; color:var(--nux-muted); text-decoration:none; font:inherit; font-weight:500;
+    padding:11px 2px calc(8px + var(--nux-phone-safe)); min-height:48px;
+    -webkit-tap-highlight-color:transparent; cursor:pointer;
+  }
+  body.nux-customer .nux-mobile-icon { display:grid; place-items:center; width:23px; height:23px; flex:none; }
+  body.nux-customer .nux-mobile-icon svg { display:block; width:23px; height:23px; }
+  body.nux-customer .nux-mobile-label {
+    font-size:.72rem; line-height:1.15; max-width:100%;
+    overflow-wrap:anywhere; text-align:center;
+  }
+  body.nux-customer .nux-mobile-cut {
+    fill:none; stroke:var(--nux-phone-nav-bg); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;
+  }
+  body.nux-customer .nux-mobile-item:is(.active,[aria-expanded="true"],:hover) { color:var(--nux-accent); }
+  body.nux-customer .nux-mobile-item:focus-visible {
+    outline:2px solid var(--nux-accent); outline-offset:-4px; border-radius:12px;
+  }
+  body.nux-customer .nux-mobile-fab-slot {
+    position:relative; flex:0 0 104px; padding:0; pointer-events:none;
+  }
+  body.nux-customer .nux-mobile-fab {
+    position:absolute; top:-20px; left:50%; transform:translateX(-50%);
+    display:grid; place-items:center; width:56px; height:56px; border-radius:50%;
+    color:#fff; background:var(--nux-phone-fab);
+    box-shadow:var(--nux-phone-fab-shadow); text-decoration:none; pointer-events:auto;
+  }
+  body.nux-customer .nux-mobile-fab svg { width:26px; height:26px; }
+  body.nux-customer .nux-mobile-fab:is(:hover,:focus) { color:#fff; background:var(--nux-phone-fab); }
+  body.nux-customer .nux-mobile-fab:focus-visible,
+  body.nux-customer .nux-mobile-fab-slot.active .nux-mobile-fab {
+    outline:0; box-shadow:0 0 0 3px var(--nux-phone-nav-bg),0 0 0 5px var(--nux-accent),var(--nux-phone-fab-shadow);
+  }
+
+  /* The native existing menu is the More panel, not a duplicate route list.
+     Its plugin hook entries, tree nodes, authorization and links are unchanged. */
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-nav-row {
+    position:fixed; z-index:1034; inset:auto 8px calc(var(--nux-phone-nav-height) + var(--nux-phone-safe) + 28px);
+    background:none; border:0; pointer-events:none;
+  }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-nav-row #sidebar-menu {
+    pointer-events:auto; max-height:calc(100vh - 180px - var(--nux-phone-safe));
+    max-height:calc(100dvh - 180px - var(--nux-phone-safe)); overflow:auto;
+    overscroll-behavior:contain; border-radius:16px; background:var(--nux-phone-nav-bg);
+    border:1px solid var(--nux-phone-nav-line); box-shadow:0 6px 25px rgba(15,23,42,.18);
+  }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-nav-row #sidebar-menu:not(.show):not(.collapsing) { display:none; }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-nav-row #sidebar-menu.collapsing { overflow:hidden; }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-horizontal-nav .container-xl { padding:0 8px; }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-horizontal-nav .nav-link { border-radius:8px; min-height:44px; }
+
+  /* Keep the header simple and room for the four familiar native actions. */
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-topbar {
+    position:sticky; top:0; z-index:1036;
+    padding:env(safe-area-inset-top,0px) 0 0; min-height:54px;
+  }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-top-container {
+    min-height:54px; padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px)); gap:4px;
+  }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-topbar .nux-horizontal-toggler,
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-horizontal-brand .nux-brand-mark,
+  body.nux-customer .nux-inbox-desktop { display:none !important; }
+  body.nux-customer .nux-inbox-mobile { display:inline-flex !important; }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-horizontal-brand { flex:1 1 0; min-width:0; margin:0; padding:0; font-size:1rem; }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-actions {
+    flex:0 0 auto; margin-inline-start:0!important; gap:0;
+  }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-actions>li>a {
+    padding:0 5px; min-width:36px; min-height:44px; display:flex; align-items:center; justify-content:center; gap:0;
+  }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-actions>li>a .ti { font-size:1.2rem; }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-actions .dropdown-toggle:after { display:none; }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-actions .nux-account-trigger { gap:4px; padding:0 2px; min-height:44px; max-width:105px; }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-actions .nux-account-trigger-name {
+    display:block; order:-1; flex:0 1 auto; min-width:0; max-width:65px;
+    padding:4px 7px; border-radius:999px; background:var(--nux-active); color:var(--nux-accent);
+    font-size:.72rem; line-height:1.4; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;
+  }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-actions .nux-account-trigger>.nux-account-avatar { width:29px; height:29px; }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .page-wrapper { padding-bottom:calc(var(--nux-phone-nav-height) + var(--nux-phone-safe) + 28px); }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .page-header { margin-top:1rem; }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .page-header .page-title { font-size:1.15rem; font-weight:600; }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .page-body { margin-top:.85rem; }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .page-body>.container-xl,
+  body.nux-tabler.nux-customer.nux-horizontal-shell .page-header>.container-xl { padding-inline:12px; }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-actions .dropdown-menu { max-width:calc(100vw - 24px); }
+}
+@media screen and (max-width:359.98px) {
+  body.nux-tabler.nux-customer.nux-horizontal-shell .nux-actions .nux-account-trigger>.nux-account-trigger-name { display:none; }
+  body.nux-customer .nux-mobile-icon,body.nux-customer .nux-mobile-icon svg { width:21px;height:21px; }
+  body.nux-customer .nux-mobile-fab-slot { flex-basis:90px; }
+  body.nux-customer .nux-mobile-label { font-size:.665rem; }
+}
+@media print {
+  body.nux-customer .nux-mobile-nav { display:none!important; }
+  body.nux-tabler.nux-customer.nux-horizontal-shell .page-wrapper { padding-bottom:0; }
+}
+
+@media screen and (max-width:767.98px) {
+  html.ios-app body.nux-tabler.nux-customer.nux-horizontal-shell .nux-topbar {
+    top:var(--ios-top,0px); padding-top:0;
+  }
+}

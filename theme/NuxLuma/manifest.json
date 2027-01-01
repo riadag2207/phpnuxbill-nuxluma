@@ -1,7 +1,7 @@
 {
   "name": "NuxLuma",
   "slug": "NuxLuma",
-  "version": "2.0.7",
+  "version": "2.0.8",
   "description": "Native Tabler-based community theme adapted for PHPNuxBill Ultimate 2027.1.1+.",
   "author": "riadag2207",
   "parent": "default",
@@ -14,5 +14,5 @@
   "tabler": "1.8.5",
   "native_templates": 204,
   "source_version": "2027.1.1",
-  "revision": 23
+  "revision": 24
 }

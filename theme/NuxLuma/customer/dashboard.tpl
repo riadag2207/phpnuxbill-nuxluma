@@ -1,6 +1,6 @@
 {include file="customer/header.tpl"}
 <!-- user-dashboard -->
-<link rel="stylesheet" href="{$_theme|escape}/assets/customer-dashboard.css?v=2.0.6">
+<link rel="stylesheet" href="{$_theme|escape}/assets/customer-dashboard.css?v=2.0.8">
 <div class="nux-home-dashboard">
 
 {function showWidget pos=0}

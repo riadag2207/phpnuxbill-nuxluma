@@ -132,10 +132,10 @@
                                     href="{Text::url('home&extend=', $_bill['id'], '&stoken=', App::getToken())}"
                                     onclick="return ask(this, '{Text::toHex($_c['extend_confirmation'])}')">{Lang::T('Extend')}</a>
                             {/if}
-                            <a class="btn btn-primary btn-sm"
+                            <a class="btn btn-primary btn-sm nux-home-recharge"
                                 href="{Text::url('home&recharge=', $_bill['id'], '&stoken=', App::getToken())}"
                                 onclick="return ask(this, '{Lang::T('Recharge')}?')">{Lang::T('Recharge')}</a>
-                            <a class="btn btn-outline-secondary btn-sm"
+                            <a class="btn btn-outline-secondary btn-sm nux-home-sync"
                                 href="{Text::url('home&sync=', $_bill['id'], '&stoken=', App::getToken())}"
                                 onclick="return ask(this, '{Lang::T('Sync account if you failed login to internet')}?')"
                                 data-toggle="tooltip" data-placement="top"
@@ -143,7 +143,7 @@
                                     class="ti ti-refresh" aria-hidden="true"></span> {Lang::T('Sync')}</a>
                 {if $_bill['status'] == 'on' && $_bill['prepaid'] != 'yes'}
                                 <a href="{Text::url('home&deactivate=', $_bill['id'], '&stoken=', App::getToken())}"
-                                    onclick="return ask(this, '{Lang::T('Deactivate')}?')" class="btn btn-outline-danger btn-sm"><i class="ti ti-trash" aria-hidden="true"></i> {Lang::T('Deactivate')}</a>
+                                    onclick="return ask(this, '{Lang::T('Deactivate')}?')" class="btn btn-outline-danger btn-sm nux-home-deactivate"><i class="ti ti-trash" aria-hidden="true"></i> {Lang::T('Deactivate')}</a>
                             {/if}
             </div>
             </div>

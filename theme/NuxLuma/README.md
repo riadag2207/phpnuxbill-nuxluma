@@ -1,8 +1,8 @@
-# NuxLuma Ultimate 2.0.7
+# NuxLuma Ultimate 2.0.8
 
 An independent Tabler-based community theme for PHPNuxBill Ultimate 2027.1.1 and later. Based on the complete set of 204 current Smarty templates, with native Tabler navigation and components; new forms and actions remain tied to the actual Ultimate controllers. No core modification, additional plugin, or database migration is needed for theme installation.
 
-Install `NuxLuma-2.0.7-Ultimate-Installer.zip` through Marketplace > Themes & Skins, then activate NuxLuma. Legacy installations should use their separate NuxLuma 1.x package. Test on a disposable instance first.
+Install `NuxLuma-2.0.8-Ultimate-Installer.zip` through Marketplace > Themes & Skins, then activate NuxLuma. Legacy installations should use their separate NuxLuma 1.x package. Test on a disposable instance first.
 
 See LICENSE and NOTICE.md for GPL and upstream MIT asset notices. This is not an official PHPNuxBill or Tabler product.
 
@@ -35,3 +35,7 @@ See LICENSE and NOTICE.md for GPL and upstream MIT asset notices. This is not an
 
 ## 2.0.7
 - Aligned Marketplace upload fields, native file picker and theme card actions; preserved form validation and confirmation.
+
+## 2.0.8
+- Adopted Ultimate customer mobile web app navigation: five destinations, native filled icons and a raised circular Buy button, with responsive safe-area spacing. More opens the existing registered menu, including optional plugin links.
+- Compact customer home cards, account controls and plan actions with the NuxLuma blue identity in light and dark modes. Desktop and administrator layout remain unchanged.

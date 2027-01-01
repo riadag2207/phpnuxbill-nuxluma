@@ -14,7 +14,7 @@
                         <span class="input-group-btn">
                             <button type="button" class="btn btn-outline-secondary btn-icon btn-sm copy-account-btn"
                                 data-clipboard-text="{$_user['username']|escape:'html'}"
-                                title="{Lang::T('Copy')}">
+                                title="{Lang::T('Copy')|escape}" aria-label="{Lang::T('Copy')|escape}">
                                 <i class="ti ti-copy" aria-hidden="true"></i>
                             </button>
                         </span>
@@ -27,12 +27,12 @@
                     <div class="input-group">
                         <input type="password" id="account_password" value="{$_user['password']|escape:'html'}"
                             class="form-control form-control-sm"
-                            readonly aria-label="{Lang::T('Password')|escape}" onmouseleave="this.type = 'password'" onmouseenter="this.type = 'text'"
+                            readonly aria-label="{Lang::T('Password')|escape}" onmouseleave="this.type = 'password'" onmouseenter="if (matchMedia('(hover:hover) and (pointer:fine)').matches) this.type = 'text'"
                             onclick="this.select()">
                         <span class="input-group-btn">
                             <button type="button" class="btn btn-outline-secondary btn-icon btn-sm copy-account-btn"
                                 data-clipboard-text="{$_user['password']|escape:'html'}"
-                                title="{Lang::T('Copy')}">
+                                title="{Lang::T('Copy')|escape}" aria-label="{Lang::T('Copy')|escape}">
                                 <i class="ti ti-copy" aria-hidden="true"></i>
                             </button>
                         </span>
